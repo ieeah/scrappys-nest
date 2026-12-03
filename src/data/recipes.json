@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-25T10:46:00.258Z",
-  "totalItemsWithData": 598,
+  "generatedAt": "2026-12-03T14:37:51.867Z",
+  "totalItemsWithData": 599,
   "totalCraftable": 166,
   "totalUpgradable": 158,
   "totalRepairable": 210,
-  "totalRecyclable": 584,
+  "totalRecyclable": 585,
   "recipes": {
     "acoustic-guitar": {
       "itemId": "acoustic-guitar",
@@ -7972,6 +7972,14 @@
         },
         "salvagesInto": {
           "metal-parts": 2
+        }
+      }
+    },
+    "offering-display-table": {
+      "itemId": "offering-display-table",
+      "recycling": {
+        "recyclesInto": {
+          "metal-parts": 10
         }
       }
     },

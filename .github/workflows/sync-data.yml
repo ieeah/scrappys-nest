@@ -70,6 +70,7 @@ jobs:
             Il merge di questa PR attiverà automaticamente il deploy su GitHub Pages.
 
       - name: Prepare email report
+        id: mail_cfg
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
@@ -78,7 +79,10 @@ jobs:
           PR_OP: ${{ steps.pr.outputs.pull-request-operation }}
           SYNC_OUTCOME: ${{ steps.sync.outcome }}
           CHANGED_FILES: ${{ steps.changes.outputs.changed_files }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
         run: |
+          echo "enabled=$([ -n "$SMTP_USERNAME" ] && [ -n "$MAIL_TO" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           REPORT="${{ runner.temp }}/mail-body.txt"
           {
             echo "Stato workflow: $JOB_STATUS"
@@ -101,7 +105,7 @@ jobs:
           } > "$REPORT"
 
       - name: Send email report
-        if: always() && secrets.SMTP_USERNAME != '' && secrets.MAIL_TO != ''
+        if: always() && steps.mail_cfg.outputs.enabled == 'true'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}

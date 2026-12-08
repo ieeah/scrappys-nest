@@ -103,6 +103,11 @@ describe('getItemPoolTier', () => {
     expect(getItemPoolTier(variantItem, 'reward')).toBe(1);
     // Ma il Base Item astratto/aggregatore ('anvil') non esiste come ricompensa in-game ed è quindi escluso
     expect(getItemPoolTier(baseItem, 'reward')).toBeNull();
+
+    // Un oggetto che condivide l'ID tra Base Item e variante (es. 'dolabra', 'canto') resta selezionabile in tutti i contesti
+    const sharedIdWeapon = mockItem({ id: 'dolabra', item_type: 'Weapon' });
+    expect(getItemPoolTier(sharedIdWeapon, 'raid')).toBe(2);
+    expect(getItemPoolTier(sharedIdWeapon, 'reward')).toBe(1);
   });
 });
 

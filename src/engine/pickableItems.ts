@@ -185,10 +185,11 @@ export function getItemPoolTier(
   // Nei contesti operativi (raid, custom list, azioni dev) le varianti specifiche
   // sono collassate nel rispettivo Base Item. Solo nelle ricompense è possibile
   // assegnare direttamente una variante specifica o livello IV.
-  if (context !== 'reward' && isVariantItem(item.id, variantsData)) return null;
+  if (context !== 'reward' && isVariantItem(item.id, variantsData) && !isBaseItem(item.id, variantsData)) return null;
   // Al contrario, nelle ricompense si ottiene sempre un livello o variante specifica (es. Anvil IV);
-  // il Base Item astratto/aggregatore non è un oggetto di gioco ottenibile ed è quindi escluso.
-  if (context === 'reward' && isBaseItem(item.id, variantsData)) return null;
+  // il Base Item astratto/aggregatore non è un oggetto di gioco ottenibile ed è quindi escluso
+  // (a meno che non sia anche una variante reale, come dolabra/canto/rascal/bantam/stiletto).
+  if (context === 'reward' && isBaseItem(item.id, variantsData) && !isVariantItem(item.id, variantsData)) return null;
 
   const config = CONTEXT_POOLS[context];
   if (!config) return null;

@@ -218,11 +218,13 @@ export const ItemsPage = ({
   );
 
   // Elementi esposti:
-  // - se collapseVariants è attivo, mostriamo i Base Items e nascondiamo le singole varianti
-  // - se collapseVariants è disattivato ("Tutte le varianti"), mostriamo le singole varianti e nascondiamo i Base Items
+  // - se collapseVariants è attivo, mostriamo i Base Items (anche se il loro ID compare in variantItemIds) e nascondiamo le altre varianti
+  // - se collapseVariants è disattivato ("Tutte le varianti"), mostriamo le singole varianti (anche se condividono l'ID col Base Item) e nascondiamo i Base Items virtuali
   const displayedItems = useMemo(() => {
-    if (!collapseVariants) return allItems.filter((item) => !isBaseItem(item.id));
-    return allItems.filter((item) => !isVariantItem(item.id));
+    if (!collapseVariants) {
+      return allItems.filter((item) => isVariantItem(item.id) || !isBaseItem(item.id));
+    }
+    return allItems.filter((item) => isBaseItem(item.id) || !isVariantItem(item.id));
   }, [allItems, collapseVariants]);
 
   // Pre-calcola i campi di ricerca multilingua (IT + EN + ID + varianti) una sola volta per catalogo

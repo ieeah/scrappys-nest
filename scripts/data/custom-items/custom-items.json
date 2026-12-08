@@ -1703,5 +1703,385 @@
     "workbench": null,
     "loot_area": "",
     "stack_size": null
+  },
+  "ragno-outfit": {
+    "id": "ragno-outfit",
+    "name": "Ragno (Outfit)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Outfits",
+    "subcategory": "Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Ragno (Completo)"
+      }
+    },
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "green-black-ragno-color": {
+    "id": "green-black-ragno-color",
+    "name": "Green Black (Ragno Color)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Color",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "orange-black-ragno-color": {
+    "id": "orange-black-ragno-color",
+    "name": "Orange Black (Ragno Color)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Color",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "blue-white-ragno-color": {
+    "id": "blue-white-ragno-color",
+    "name": "Blue White (Ragno Color)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Color",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "black-ragno-color": {
+    "id": "black-ragno-color",
+    "name": "Black (Ragno Color)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Color",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "vest-ragno-variant": {
+    "id": "vest-ragno-variant",
+    "name": "Vest (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "cape-ragno-variant": {
+    "id": "cape-ragno-variant",
+    "name": "Cape (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "gloves-ragno-variant": {
+    "id": "gloves-ragno-variant",
+    "name": "Gloves (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "tube-ragno-variant": {
+    "id": "tube-ragno-variant",
+    "name": "Tube (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "knife-ragno-variant": {
+    "id": "knife-ragno-variant",
+    "name": "Knife (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "pauldrons-ragno-variant": {
+    "id": "pauldrons-ragno-variant",
+    "name": "Pauldrons (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "tech-box-ragno-variant": {
+    "id": "tech-box-ragno-variant",
+    "name": "Tech Box (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "helmet-ragno-variant": {
+    "id": "helmet-ragno-variant",
+    "name": "Helmet (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "emissive-ragno-variant": {
+    "id": "emissive-ragno-variant",
+    "name": "Emissive (Ragno Variant)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Outfit Variant",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "iconFromItem": "ragno-outfit",
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "pat-on-shoulder-emote": {
+    "id": "pat-on-shoulder-emote",
+    "name": "Pat on Shoulder (Emote)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Emote",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Pacca sulla spalla (Emote)"
+      }
+    },
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "ornate-cottage-sofa-design": {
+    "id": "ornate-cottage-sofa-design",
+    "name": "Ornate Cottage Sofa Design",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Design",
+    "subcategory": "",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Design divano rustico decorato"
+      }
+    },
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "fulgurite-stencil": {
+    "id": "fulgurite-stencil",
+    "name": "Fulgurite Stencil",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Stencil",
+    "subcategory": "",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Stencil Fulgurite"
+      }
+    },
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
+  },
+  "ragno-scrappy-outfit": {
+    "id": "ragno-scrappy-outfit",
+    "name": "Ragno (Scrappy Outfit)",
+    "description": "",
+    "icon": "",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Scrappy Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Elmetto Ragno (Scartino)"
+      }
+    },
+    "review": [
+      "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
+      "Rarità provvisoria (Common): da verificare in gioco",
+      "Descrizione mancante",
+      "Icona assente: usa il fallback o l'outfit di base"
+    ]
   }
 }

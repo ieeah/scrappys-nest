@@ -1657,6 +1657,254 @@
           ]
         }
       ]
+    },
+    {
+      "id": "flickering-flames-pass",
+      "name": "Flickering Flames Reward Pass",
+      "translations": {
+        "it": {
+          "name": "Pass Ricompense Fiamme Tremolanti"
+        }
+      },
+      "listType": "pass",
+      "maxLevel": 12,
+      "extractionWiped": false,
+      "premiumCostTokens": 500,
+      "tracks": [
+        {
+          "id": "free",
+          "name": "Free",
+          "translations": {
+            "it": {
+              "name": "Gratuita"
+            }
+          }
+        },
+        {
+          "id": "premium",
+          "name": "Premium",
+          "translations": {
+            "it": {
+              "name": "Premium"
+            }
+          },
+          "locked": true
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "ragno-outfit",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "green-black-ragno-color",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "vest-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "renegade-iv",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "orange-black-ragno-color",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "propellant-valve-assembly",
+              "quantity": 3,
+              "track": "free"
+            },
+            {
+              "itemId": "cape-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            },
+            {
+              "itemId": "gloves-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            },
+            {
+              "itemId": "tube-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "pressure-regulator",
+              "quantity": 3,
+              "track": "free"
+            },
+            {
+              "itemId": "raider-tokens",
+              "quantity": 100,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "pat-on-shoulder-emote",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "blue-white-ragno-color",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "ornate-cottage-sofa-design",
+              "quantity": 1,
+              "track": "free"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "knife-ragno-variant",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "pauldrons-ragno-variant",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "tech-box-ragno-variant",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "helmet-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "stencil-parts",
+              "quantity": 7,
+              "track": "free"
+            },
+            {
+              "itemId": "fulgurite-stencil",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "ragno-scrappy-outfit",
+              "quantity": 1,
+              "track": "free"
+            },
+            {
+              "itemId": "emissive-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            },
+            {
+              "itemId": "helmet-ragno-variant",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "arc-data-module",
+              "quantity": 3,
+              "track": "free"
+            },
+            {
+              "itemId": "raider-tokens",
+              "quantity": 200,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 11,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "frigate-diagnostic-node",
+              "quantity": 2,
+              "track": "free"
+            },
+            {
+              "itemId": "black-ragno-color",
+              "quantity": 1,
+              "track": "premium"
+            }
+          ]
+        },
+        {
+          "level": 12,
+          "requirementItemIds": [],
+          "rewards": [
+            {
+              "itemId": "amplified-renegade-scoped",
+              "quantity": 1,
+              "track": "free"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

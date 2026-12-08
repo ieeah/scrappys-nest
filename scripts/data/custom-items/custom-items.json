@@ -2017,7 +2017,7 @@
     "name": "Ornate Cottage Sofa Design",
     "description": "",
     "icon": "",
-    "rarity": "Common",
+    "rarity": "Epic",
     "item_type": "Design",
     "subcategory": "",
     "value": null,
@@ -2031,7 +2031,6 @@
     },
     "review": [
       "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
-      "Rarità provvisoria (Common): da verificare in gioco",
       "Descrizione mancante",
       "Icona assente: usa il fallback o l'outfit di base"
     ]
@@ -2041,7 +2040,7 @@
     "name": "Fulgurite Stencil",
     "description": "",
     "icon": "",
-    "rarity": "Common",
+    "rarity": "Epic",
     "item_type": "Stencil",
     "subcategory": "",
     "value": null,
@@ -2055,7 +2054,6 @@
     },
     "review": [
       "Creato dalla tabella del pass Flickering Flames: da verificare in gioco/upstream",
-      "Rarità provvisoria (Common): da verificare in gioco",
       "Descrizione mancante",
       "Icona assente: usa il fallback o l'outfit di base"
     ]

@@ -26620,5 +26620,18 @@
         "name": "Barba"
       }
     }
+  },
+  "cast-iron-stove": {
+    "id": "cast-iron-stove",
+    "name": "Cast Iron Stove",
+    "description": "",
+    "icon": null,
+    "rarity": "Legendary",
+    "item_type": "Design",
+    "subcategory": "",
+    "value": 5000,
+    "workbench": null,
+    "loot_area": "",
+    "stack_size": null
   }
 }

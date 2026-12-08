@@ -757,6 +757,8 @@ export const en: LocaleSchema = {
     inactiveMessage: 'The pass "{name}" is no longer available, so it is no longer your active pass.',
     inactiveDescription: 'The level you reached stays saved.',
     inactiveOk: 'Got it',
+    stackDrawerTitle: 'Level {level} · {track}',
+    stackShowRewards: 'Show all {count} rewards',
   },
   raid: {
     title: 'Raid Plan',

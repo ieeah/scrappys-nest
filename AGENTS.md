@@ -21,6 +21,7 @@ npm run check:lock # Verifica che package-lock.json sia in sync (stesso check di
 cd scripts && npm install && node fetch-all.mjs              # Esegue l'intera pipeline di sincronizzazione dati (--refresh per riscaricare)
 # Singoli script modulari:
 cd scripts && node fetch-items.mjs                           # Rigenera items.json + icone da MetaForge
+cd scripts && node sync-custom-items.mjs                     # Sincronizza solo i custom items (custom-items.json + icone) in src/data/items.json senza chiamare MetaForge
 cd scripts && node fetch-translations.mjs                    # Sincronizza traduzioni IT degli oggetti da RaidTheory (passa --refresh per riscaricare)
 cd scripts && node fetch-skills.mjs                          # Estrae i nodi dello Skill Tree con traduzioni IT/EN e scarica le icone PNG
 cd scripts && node fetch-quests.mjs                          # Sincronizza le 123 quest da MetaForge + ARC Tracker (--refresh per riscaricare)

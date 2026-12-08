@@ -29,7 +29,7 @@ const SCRIPTS = join(__dirname, '..');
 const ROOT = join(SCRIPTS, '..');
 const PATHS = {
   table: join(SCRIPTS, 'data', 'frozen-trail-pass.json'),
-  customItems: join(SCRIPTS, 'data', 'custom-items', 'items.json'),
+  customItems: join(SCRIPTS, 'data', 'custom-items', 'custom-items.json'),
   atRaw: join(SCRIPTS, 'arctracker-raw.json'),
   cosmeticsRaw: join(SCRIPTS, 'arctracker-cosmetics-raw.json'),
   items: join(ROOT, 'src', 'data', 'items.json'),

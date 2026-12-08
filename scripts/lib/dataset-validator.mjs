@@ -671,7 +671,7 @@ function validateI18nAndQuality(dataset, items, col) {
         ? item.review.length > 0
         : typeof item?.review === 'string' && item.review.trim() !== '';
       if (hasReview) {
-        col.addWarning('VAL-I18N-001', 'scripts/data/custom-items/items.json', `Custom item "${id}" has open review notes (${Array.isArray(item.review) ? item.review.length : 1})`, { entityId: id, field: 'review' });
+        col.addWarning('VAL-I18N-001', 'scripts/data/custom-items/custom-items.json', `Custom item "${id}" has open review notes (${Array.isArray(item.review) ? item.review.length : 1})`, { entityId: id, field: 'review' });
       }
     }
   }

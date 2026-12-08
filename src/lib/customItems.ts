@@ -1,12 +1,12 @@
 /**
  * Oggetti custom: oggetti di gioco assenti da MetaForge (es. le valute di ricompensa) definiti in
- * `scripts/data/custom-items/items.json` e accodati al catalogo da `fetch-items.mjs`.
+ * `scripts/data/custom-items/custom-items.json` e accodati al catalogo da `fetch-items.mjs`.
  * Qui vivono tipi, validazione, bozza (localStorage) e merge a runtime usati dal Custom Items Studio.
  */
 import type { ItemInfo, ItemTranslation } from '@/types';
-import customItemsBaseline from '../../scripts/data/custom-items/items.json';
+import customItemsBaseline from '../../scripts/data/custom-items/custom-items.json';
 
-export const CUSTOM_ITEMS_FILE = 'scripts/data/custom-items/items.json';
+export const CUSTOM_ITEMS_FILE = 'scripts/data/custom-items/custom-items.json';
 export const CUSTOM_ITEMS_ICONS_DIR = 'scripts/data/custom-items';
 const DRAFT_KEY = 'dev_custom_items_draft';
 

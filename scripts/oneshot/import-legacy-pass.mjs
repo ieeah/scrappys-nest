@@ -31,7 +31,7 @@ const PATHS = {
   atRaw: join(SCRIPTS, 'arctracker-raw.json'),
   items: join(ROOT, 'src', 'data', 'items.json'),
   passes: join(ROOT, 'src', 'data', 'passes.json'),
-  customItems: join(SCRIPTS, 'data', 'custom-items', 'items.json'),
+  customItems: join(SCRIPTS, 'data', 'custom-items', 'custom-items.json'),
   report: join(SCRIPTS, 'reports', 'legacy-pass-import.json'),
 };
 const LEGACY_DECK = 'legacy-pass';

@@ -24,7 +24,7 @@ const rootDir = path.resolve(import.meta.dirname, '..');
 const dataDir = path.resolve(rootDir, getArgValue('--data-dir') ?? 'src/data');
 const customItemsPath = path.resolve(
   rootDir,
-  getArgValue('--custom-items') ?? 'scripts/data/custom-items/items.json'
+  getArgValue('--custom-items') ?? 'scripts/data/custom-items/custom-items.json'
 );
 
 const dataset = loadDatasetFromDir(dataDir, customItemsPath);

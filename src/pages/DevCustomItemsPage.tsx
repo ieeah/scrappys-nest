@@ -221,9 +221,9 @@ export function DevCustomItemsPage({ onBack }: DevCustomItemsPageProps) {
           onViewDiff={() => setShowDiff(true)}
           onCopyJson={copyJson}
           copied={copied}
-          onDownload={() => downloadTextFile('items.json', json, 'application/json')}
-          downloadLabel="items.json"
-          downloadTitle="Scarica items.json: va in scripts/data/custom-items/ insieme alle icone"
+          onDownload={() => downloadTextFile('custom-items.json', json, 'application/json')}
+          downloadLabel="custom-items.json"
+          downloadTitle="Scarica custom-items.json: va in scripts/data/custom-items/ insieme alle icone"
           downloadColor="blue"
           isModified={modified}
           applyArtifactIds={['custom-items']}
@@ -300,7 +300,7 @@ export function DevCustomItemsPage({ onBack }: DevCustomItemsPageProps) {
           </ul>
         </div>
       }
-      previewTitle="items.json"
+      previewTitle="custom-items.json"
       previewBadge={modified ? 'Modificato' : 'Invariato'}
       previewContent={<pre className="whitespace-pre-wrap">{json}</pre>}
     >
@@ -574,7 +574,7 @@ export function DevCustomItemsPage({ onBack }: DevCustomItemsPageProps) {
         isOpen={showDiff}
         onClose={() => setShowDiff(false)}
         title="Confronto Oggetti Custom"
-        filename="items.json"
+        filename="custom-items.json"
         originalValue={baselineCustomItems}
         modifiedValue={items}
       />

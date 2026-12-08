@@ -14,7 +14,7 @@
  * Pass --refresh to force a network re-fetch; delete public/icons/items to re-download icons.
  *
  * Items that don't exist upstream (reward currencies such as Reward Points / XP Points) live in
- * scripts/data/custom-items/ (items.json + source icons) and are appended to the catalog.
+ * scripts/data/custom-items/ (custom-items.json + source icons) and are appended to the catalog.
  *
  * Every run also writes src/data/overrides-conflicts.json: the list of local overrides that need
  * a manual review (upstream changed, override now redundant, item gone upstream). The Overrides
@@ -27,11 +27,11 @@ import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import sharp from 'sharp';
 import { resolveUnlocksItemId } from './lib/unlocks-resolver.mjs';
+import { THUMB_SIZE, processIconBuffer, buildThumbnailBuffer } from './lib/icon-processor.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const PAGE_SIZE = 100; // MetaForge caps limit at 100
-const THUMB_SIZE = 128; // miniature per righe di lista (<= ~56px a schermo); le card grandi usano l'originale 256px
 const RAW_CACHE = join(__dirname, 'metaforge-raw.json'); // full untrimmed source (gitignored)
 
 // Collect every itemId used in workbench level requirements (for a coverage sanity check)
@@ -67,23 +67,6 @@ async function fetchAllItems() {
     await new Promise(r => setTimeout(r, 150)); // be kind to the API
   } while (page <= totalPages);
   return all;
-}
-
-// Largest in-app rendering is 160px (detail sheet): 256px covers 2x retina
-async function processIconBuffer(originalBuffer) {
-  // 1. Trim transparent borders & scale inside 216x216
-  const trimmed = await sharp(originalBuffer)
-    .trim()
-    .resize(216, 216, { fit: 'inside', withoutEnlargement: false })
-    .toBuffer();
-
-  // 2. Composite onto centered 256x256 canvas with clean transparent background
-  const normalized = await sharp(trimmed)
-    .resize(256, 256, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .webp({ quality: 80, effort: 4, smartSubsample: true })
-    .toBuffer();
-
-  return normalized;
 }
 
 // Icone che su fondo trasparente sono invisibili sui temi chiari (glifo bianco): il glifo viene
@@ -357,7 +340,7 @@ async function main() {
   // Oggetti custom, assenti da MetaForge (valute di ricompensa): definizione + icona sorgente
   // in scripts/data/custom-items/. L'icona viene normalizzata come le altre e protetta dalla pulizia.
   const customDir = join(__dirname, 'data', 'custom-items');
-  const customItems = JSON.parse(readFileSync(join(customDir, 'items.json'), 'utf-8'));
+  const customItems = JSON.parse(readFileSync(join(customDir, 'custom-items.json'), 'utf-8'));
   for (const [id, def] of Object.entries(customItems)) {
     if (results[id]) {
       console.warn(`⚠ Custom item "${id}" ignored: the id already exists in the MetaForge catalog`);
@@ -387,10 +370,7 @@ async function main() {
     usedThumbs.add(file);
     const thumbPath = join(thumbsDir, file);
     if (!existsSync(thumbPath)) {
-      const thumb = await sharp(readFileSync(join(iconsDir, file)))
-        .resize(THUMB_SIZE, THUMB_SIZE, { fit: 'inside' })
-        .webp({ quality: 80, effort: 4, smartSubsample: true })
-        .toBuffer();
+      const thumb = await buildThumbnailBuffer(readFileSync(join(iconsDir, file)));
       writeFileSync(thumbPath, thumb);
     }
   }

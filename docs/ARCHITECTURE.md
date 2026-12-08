@@ -19,7 +19,8 @@ In produzione l'app non fa chiamate di rete per i dati di gioco: tutto è in `sr
 | `maps.json`, `nav.json`, `feature-flags.json`, `personalities.json` | Catalogo mappe, albero di navigazione, flag, Role Maker. |
 
 Pipeline (`scripts/`, pacchetto separato):
-- `fetch-items.mjs` → `items.json` e icone in `public/icons/items/`; unisce MetaForge, `scripts/data/custom-items/items.json` e gli override.
+- `fetch-items.mjs` → `items.json` e icone in `public/icons/items/`; unisce MetaForge, `scripts/data/custom-items/custom-items.json` e gli override.
+- `sync-custom-items.mjs` → sincronizza in locale i soli custom items (`custom-items.json` + icone) in `src/data/items.json` senza chiamare MetaForge.
 - `fetch-translations.mjs` (RaidTheory) e `fetch-category-icons.mjs`.
 - `fetch-arctracker.mjs` e `scripts/lib/arctracker*.mjs`: ARC Tracker come riscontro, **solo in locale**; cache e rapporti sono ignorati da git.
 - `scripts/oneshot/`: import una tantum dei pass (Frozen Trail, Legacy).

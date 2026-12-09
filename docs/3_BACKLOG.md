@@ -89,3 +89,5 @@ Ordine di lavoro vincolato (**#162, #163 e #141 prima del passaggio a Base UI**)
 - [x] #86 [Dati banchi al Lvl 3 (Frozen Trail)](https://github.com/ieeah/arc-benches/issues/86)
 - [x] #72 & #73 [Tipi liste: discriminated union completa su `listType`].
 - [x] #80 [Bug Stash: contatore quantità che torna a zero](https://github.com/ieeah/arc-benches/issues/80)
+
+- [ ] **Enhancement UI: griglia background Design su icone piccole** — in `ItemCardFrameV2`, la griglia di background per gli oggetti di tipo `Design` nelle icone piccole (es. vista lista nel catalogo) viene resa come una singola croce centrata invece di una griglia ripetuta; uniformare la scala/ripetizione del pattern rispetto alle icone standard.

@@ -1,0 +1,28 @@
+[
+  {
+    "file": "src/data/recipes.json",
+    "id": "unknown-1202968516",
+    "value": {
+      "itemId": "unknown-1202968516",
+      "recycling": {
+        "recyclesInto": {
+          "planks": 10
+        }
+      }
+    },
+    "savedAt": 1796827480996
+  },
+  {
+    "file": "src/data/recipes.json",
+    "id": "unknown-1420429334",
+    "value": {
+      "itemId": "unknown-1420429334",
+      "recycling": {
+        "recyclesInto": {
+          "sheet-metal": 15
+        }
+      }
+    },
+    "savedAt": 1796827490135
+  }
+]

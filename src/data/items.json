@@ -2074,6 +2074,19 @@
       }
     }
   },
+  "anchor-beard-facial-hair": {
+    "id": "anchor-beard-facial-hair",
+    "name": "Anchor Beard (Facial Hair)",
+    "description": "",
+    "icon": "icons/items/anchor-beard-facial-hair.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Facial Hair",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
   "anchor-outfit": {
     "id": "anchor-outfit",
     "name": "Anchor (Outfit)",
@@ -3672,6 +3685,19 @@
       }
     }
   },
+  "bell-bearer-raider-tool": {
+    "id": "bell-bearer-raider-tool",
+    "name": "Bell Bearer (Raider Tool)",
+    "description": "",
+    "icon": "icons/items/bell-bearer-raider-tool.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Raider Tool",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
   "bent-clothes-hanger": {
     "id": "bent-clothes-hanger",
     "name": "Bent Clothes Hanger",
@@ -4757,6 +4783,19 @@
       }
     }
   },
+  "caesar-cut-hair": {
+    "id": "caesar-cut-hair",
+    "name": "Caesar Cut (Hair)",
+    "description": "",
+    "icon": "icons/items/caesar-cut-hair.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Hair",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
   "cafeteria-table": {
     "id": "cafeteria-table",
     "name": "Cafeteria Table",
@@ -5064,6 +5103,33 @@
     "loot_area": null,
     "stack_size": null
   },
+  "cast-iron-stove": {
+    "id": "cast-iron-stove",
+    "name": "Cast Iron Stove",
+    "description": "",
+    "icon": "icons/items/cast-iron-stove.webp",
+    "rarity": "Legendary",
+    "item_type": "Furniture",
+    "subcategory": "Decoration",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
+  "cast-iron-stove-design": {
+    "id": "cast-iron-stove-design",
+    "name": "Cast Iron Stove Design",
+    "description": "",
+    "icon": "icons/items/cast-iron-stove.webp",
+    "rarity": "Legendary",
+    "item_type": "Design",
+    "subcategory": null,
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1,
+    "unlocks_item_id": "cast-iron-stove"
+  },
   "castaway-outfit": {
     "id": "castaway-outfit",
     "name": "Castaway (Outfit)",
@@ -5341,6 +5407,19 @@
         "description": "Usato per fabbricare forniture mediche, esplosivi e oggetti di utilità. Si usa per creare: Munizioni pesanti, Munizioni medie, Munizioni da fucile a pompa, Munizioni leggere, Granata a impatto leggera"
       }
     }
+  },
+  "chicken-taunt-emote": {
+    "id": "chicken-taunt-emote",
+    "name": "Chicken Taunt (Emote)",
+    "description": "",
+    "icon": "icons/items/chicken-taunt-emote.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Emote",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
   },
   "choo-choo-emote": {
     "id": "choo-choo-emote",
@@ -7473,6 +7552,25 @@
       }
     }
   },
+  "expired-override-code": {
+    "id": "expired-override-code",
+    "name": "Expired Override Code",
+    "description": "An expired override code. No longer works.",
+    "icon": "icons/items/expired-override-code.webp",
+    "rarity": "Common",
+    "item_type": "Key",
+    "subcategory": null,
+    "value": 100,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1,
+    "translations": {
+      "it": {
+        "name": "Codice di sblocco scaduto",
+        "description": "Un codice di sblocco scaduto. Non funziona più."
+      }
+    }
+  },
   "expired-pasta": {
     "id": "expired-pasta",
     "name": "Expired Pasta",
@@ -7814,6 +7912,19 @@
         "description": "Estende significativamente la capacità di munizioni dei fucili. Compatibile con: Il Toro, Vulcano"
       }
     }
+  },
+  "exuvia-stencil": {
+    "id": "exuvia-stencil",
+    "name": "Exuvia Stencil",
+    "description": "",
+    "icon": "icons/items/exuvia-stencil.webp",
+    "rarity": "Legendary",
+    "item_type": "Stencil",
+    "subcategory": null,
+    "value": 5000,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1
   },
   "eyebrow-bandaid-face-style": {
     "id": "eyebrow-bandaid-face-style",
@@ -8628,6 +8739,24 @@
       "it": {
         "name": "Padella",
         "description": "Si può riciclare in materiali da costruzione."
+      }
+    }
+  },
+  "fulgurite-stencil": {
+    "id": "fulgurite-stencil",
+    "name": "Fulgurite Stencil",
+    "description": "",
+    "icon": "icons/items/fulgurite-stencil.webp",
+    "rarity": "Epic",
+    "item_type": "Stencil",
+    "subcategory": null,
+    "value": 5000,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1,
+    "translations": {
+      "it": {
+        "name": "Stencil Fulgurite"
       }
     }
   },
@@ -13401,7 +13530,7 @@
     "value": 5000,
     "workbench": null,
     "loot_area": null,
-    "stack_size": null
+    "stack_size": 1
   },
   "gothic-graffiti-aviator-color": {
     "id": "gothic-graffiti-aviator-color",
@@ -15503,7 +15632,7 @@
     "value": 5000,
     "workbench": null,
     "loot_area": null,
-    "stack_size": null
+    "stack_size": 1
   },
   "marano-market-buisness-card": {
     "id": "marano-market-buisness-card",
@@ -16149,6 +16278,19 @@
     "loot_area": null,
     "stack_size": null
   },
+  "new-year-oil-lamp-backpack-charm": {
+    "id": "new-year-oil-lamp-backpack-charm",
+    "name": "New Year Oil Lamp (Backpack Charm)",
+    "description": "",
+    "icon": "icons/items/new-year-oil-lamp-backpack-charm.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Backpack Charm",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
   "noisemaker": {
     "id": "noisemaker",
     "name": "Noisemaker",
@@ -16398,6 +16540,38 @@
     "workbench": null,
     "loot_area": null,
     "stack_size": null
+  },
+  "ornate-cottage-sofa": {
+    "id": "ornate-cottage-sofa",
+    "name": "Ornate Cottage Sofa",
+    "description": "",
+    "icon": "icons/items/ornate-cottage-sofa.webp",
+    "rarity": "Epic",
+    "item_type": "Furniture",
+    "subcategory": "Seating",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
+  "ornate-cottage-sofa-design": {
+    "id": "ornate-cottage-sofa-design",
+    "name": "Ornate Cottage Sofa Design",
+    "description": "",
+    "icon": "icons/items/ornate-cottage-sofa.webp",
+    "rarity": "Epic",
+    "item_type": "Design",
+    "subcategory": null,
+    "value": 5000,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1,
+    "unlocks_item_id": "ornate-cottage-sofa",
+    "translations": {
+      "it": {
+        "name": "Design divano rustico decorato"
+      }
+    }
   },
   "ornate-den-bed": {
     "id": "ornate-den-bed",
@@ -16679,6 +16853,24 @@
       "it": {
         "name": "Scatola dipinta",
         "description": "Potrebbe valere qualcosina."
+      }
+    }
+  },
+  "pat-on-shoulder-emote": {
+    "id": "pat-on-shoulder-emote",
+    "name": "Pat On Shoulder (Emote)",
+    "description": "",
+    "icon": "icons/items/pat-on-shoulder-emote.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Emote",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Pacca sulla spalla (Emote)"
       }
     }
   },
@@ -17938,6 +18130,37 @@
     "workbench": null,
     "loot_area": "",
     "stack_size": null
+  },
+  "ragno-helmet": {
+    "id": "ragno-helmet",
+    "name": "Ragno Helmet (Scrappy Outfit)",
+    "description": "",
+    "icon": "icons/items/ragno-helmet.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Scrappy Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
+  "ragno-outfit": {
+    "id": "ragno-outfit",
+    "name": "Ragno (Outfit)",
+    "description": "",
+    "icon": "icons/items/ragno-outfit.webp",
+    "rarity": "Common",
+    "item_type": "Outfits",
+    "subcategory": "Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null,
+    "translations": {
+      "it": {
+        "name": "Ragno (Completo)"
+      }
+    }
   },
   "raider-flag": {
     "id": "raider-flag",
@@ -19641,6 +19864,19 @@
       }
     }
   },
+  "shepherd-outfit": {
+    "id": "shepherd-outfit",
+    "name": "Shepherd (Outfit)",
+    "description": "",
+    "icon": "icons/items/shepherd-outfit.webp",
+    "rarity": "Common",
+    "item_type": "Outfits",
+    "subcategory": "Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
   "sheriff-badge-backpack-charm": {
     "id": "sheriff-badge-backpack-charm",
     "name": "Sheriff Badge (Backpack Charm)",
@@ -20894,6 +21130,25 @@
       }
     }
   },
+  "storm-hut-override-code": {
+    "id": "storm-hut-override-code",
+    "name": "Storm Hut Override Code",
+    "description": "An emergency override code that opens locked Storm Huts.",
+    "icon": "icons/items/storm-hut-override-code.webp",
+    "rarity": "Rare",
+    "item_type": "Key",
+    "subcategory": null,
+    "value": 100,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1,
+    "translations": {
+      "it": {
+        "name": "Codice di sblocco rifugio anti-tempesta",
+        "description": "Un codice di sblocco di emergenza che apre i rifugi anti-tempesta chiusi a chiave."
+      }
+    }
+  },
   "straw": {
     "id": "straw",
     "name": "Straw (Scrappy Outfit)",
@@ -20902,6 +21157,19 @@
     "rarity": "Common",
     "item_type": "Cosmetic",
     "subcategory": "Scrappy Outfit",
+    "value": null,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": null
+  },
+  "straw-ram-backpack-attachment": {
+    "id": "straw-ram-backpack-attachment",
+    "name": "Straw Ram (Backpack Attachment)",
+    "description": "",
+    "icon": "icons/items/straw-ram-backpack-attachment.webp",
+    "rarity": "Common",
+    "item_type": "Cosmetic",
+    "subcategory": "Backpack Attachment",
     "value": null,
     "workbench": null,
     "loot_area": null,
@@ -21698,7 +21966,7 @@
     "value": 5000,
     "workbench": null,
     "loot_area": null,
-    "stack_size": null
+    "stack_size": 1
   },
   "surge-coil": {
     "id": "surge-coil",
@@ -22022,7 +22290,7 @@
     "value": 5000,
     "workbench": null,
     "loot_area": null,
-    "stack_size": null
+    "stack_size": 1
   },
   "telemetry-transceiver": {
     "id": "telemetry-transceiver",
@@ -22245,6 +22513,19 @@
         "description": "Si può riciclare in materiali da creazione."
       }
     }
+  },
+  "tiger-iron-stencil": {
+    "id": "tiger-iron-stencil",
+    "name": "Tiger Iron Stencil",
+    "description": "",
+    "icon": "icons/items/tiger-iron-stencil.webp",
+    "rarity": "Epic",
+    "item_type": "Stencil",
+    "subcategory": null,
+    "value": 5000,
+    "workbench": null,
+    "loot_area": null,
+    "stack_size": 1
   },
   "toaster": {
     "id": "toaster",
@@ -26621,37 +26902,6 @@
       }
     }
   },
-  "cast-iron-stove": {
-    "id": "cast-iron-stove",
-    "name": "Cast Iron Stove",
-    "description": "",
-    "icon": null,
-    "rarity": "Legendary",
-    "item_type": "Design",
-    "subcategory": "",
-    "value": 5000,
-    "workbench": null,
-    "loot_area": "",
-    "stack_size": null
-  },
-  "ragno-outfit": {
-    "id": "ragno-outfit",
-    "name": "Ragno (Outfit)",
-    "description": "",
-    "icon": null,
-    "rarity": "Common",
-    "item_type": "Outfits",
-    "subcategory": "Outfit",
-    "value": null,
-    "workbench": null,
-    "loot_area": "",
-    "stack_size": null,
-    "translations": {
-      "it": {
-        "name": "Ragno (Completo)"
-      }
-    }
-  },
   "green-black-ragno-color": {
     "id": "green-black-ragno-color",
     "name": "Green Black (Ragno Color)",
@@ -26833,60 +27083,6 @@
     "loot_area": "",
     "stack_size": null,
     "iconFromItem": "ragno-outfit"
-  },
-  "pat-on-shoulder-emote": {
-    "id": "pat-on-shoulder-emote",
-    "name": "Pat on Shoulder (Emote)",
-    "description": "",
-    "icon": null,
-    "rarity": "Common",
-    "item_type": "Cosmetic",
-    "subcategory": "Emote",
-    "value": null,
-    "workbench": null,
-    "loot_area": "",
-    "stack_size": null,
-    "translations": {
-      "it": {
-        "name": "Pacca sulla spalla (Emote)"
-      }
-    }
-  },
-  "ornate-cottage-sofa-design": {
-    "id": "ornate-cottage-sofa-design",
-    "name": "Ornate Cottage Sofa Design",
-    "description": "",
-    "icon": null,
-    "rarity": "Epic",
-    "item_type": "Design",
-    "subcategory": "",
-    "value": null,
-    "workbench": null,
-    "loot_area": "",
-    "stack_size": null,
-    "translations": {
-      "it": {
-        "name": "Design divano rustico decorato"
-      }
-    }
-  },
-  "fulgurite-stencil": {
-    "id": "fulgurite-stencil",
-    "name": "Fulgurite Stencil",
-    "description": "",
-    "icon": null,
-    "rarity": "Epic",
-    "item_type": "Stencil",
-    "subcategory": "",
-    "value": null,
-    "workbench": null,
-    "loot_area": "",
-    "stack_size": null,
-    "translations": {
-      "it": {
-        "name": "Stencil Fulgurite"
-      }
-    }
   },
   "ragno-scrappy-outfit": {
     "id": "ragno-scrappy-outfit",

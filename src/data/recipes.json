@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-03T14:37:51.867Z",
-  "totalItemsWithData": 599,
+  "generatedAt": "2026-12-09T14:19:44.970Z",
+  "totalItemsWithData": 601,
   "totalCraftable": 166,
   "totalUpgradable": 158,
   "totalRepairable": 210,
-  "totalRecyclable": 585,
+  "totalRecyclable": 587,
   "recipes": {
     "acoustic-guitar": {
       "itemId": "acoustic-guitar",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { suppressUnappliedWarning } from '@/lib/devUnapplied';
 import {
-  ArrowLeft, Home, Archive, Code2, Download, FileJson, Flag, Languages, PackagePlus, Trash2, Layers, RotateCcw, Route, Boxes,
+  ArrowLeft, Home, Archive, Code2, Download, FileJson, Flag, Languages, PackagePlus, Trash2, Layers, RotateCcw, Route, Boxes, RefreshCw,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AppRoute } from '@/router';
@@ -39,6 +39,7 @@ const DEV_TOOLS: DevTool[] = [
   { route: 'dev-translations', title: 'Traduzioni UI', description: 'Stringhe dell\'interfaccia in italiano e inglese', icon: <Languages size={20} className="text-blue-500" /> },
   { route: 'dev-nav', title: 'Menu di Navigazione', description: 'Editor drag & drop del menu', icon: <Route size={20} className="text-gray-500" /> },
   { route: 'dev-flags', title: 'Feature Flags', description: 'Moduli, rotte e sottomenu attivi', icon: <Flag size={20} className="text-purple-500" /> },
+  { route: 'dev-sync', title: 'Sync Dataset', description: 'Esegue fetch-all, validazione dataset e rollback src/data', icon: <RefreshCw size={20} className="text-sky-500" /> },
 ];
 
 function downloadBlob(filename: string, bytes: Uint8Array) {

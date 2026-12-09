@@ -26,7 +26,8 @@ export type AppRoute =
   | 'dev-flags'
   | 'dev-custom-items'
   | 'dev-trash'
-  | 'dev-base-items';
+  | 'dev-base-items'
+  | 'dev-sync';
 
 export const VALID_ROUTES: readonly AppRoute[] = [
   'stash',
@@ -51,6 +52,7 @@ export const VALID_ROUTES: readonly AppRoute[] = [
   'dev-custom-items',
   'dev-trash',
   'dev-base-items',
+  'dev-sync',
 ] as const;
 
 export const DEV_ROUTES: readonly AppRoute[] = [
@@ -63,6 +65,7 @@ export const DEV_ROUTES: readonly AppRoute[] = [
   'dev-custom-items',
   'dev-trash',
   'dev-base-items',
+  'dev-sync',
 ] as const;
 
 /** Feature non ancora pronte: raggiungibili solo in dev, escluse dalla build di produzione. */

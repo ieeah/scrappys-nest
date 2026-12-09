@@ -57,6 +57,9 @@ const DevCustomItemsPage = isDev
 const DevTrashPage = isDev
   ? lazy(() => import('@/pages/DevTrashPage').then(m => ({ default: m.DevTrashPage })))
   : () => null;
+const DevSyncPage = isDev
+  ? lazy(() => import('@/pages/DevSyncPage').then(m => ({ default: m.DevSyncPage })))
+  : () => null;
 const DevBaseItemsPage = isDev
   ? lazy(() => import('@/pages/DevBaseItemsPage').then(m => ({ default: m.DevBaseItemsPage })))
   : () => null;
@@ -301,6 +304,10 @@ export default function App() {
         ) : isDev && activeTab === 'dev-trash' ? (
           <Suspense fallback={<PageLoadingFallback />}>
             <DevTrashPage onBack={() => router.back()} />
+          </Suspense>
+        ) : isDev && activeTab === 'dev-sync' ? (
+          <Suspense fallback={<PageLoadingFallback />}>
+            <DevSyncPage onBack={() => router.back()} />
           </Suspense>
         ) : isDev && activeTab === 'dev-base-items' ? (
           <Suspense fallback={<PageLoadingFallback />}>

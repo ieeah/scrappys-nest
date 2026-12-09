@@ -91,3 +91,4 @@ Ordine di lavoro vincolato (**#162, #163 e #141 prima del passaggio a Base UI**)
 - [x] #80 [Bug Stash: contatore quantità che torna a zero](https://github.com/ieeah/arc-benches/issues/80)
 
 - [ ] **Enhancement UI: griglia background Design su icone piccole** — in `ItemCardFrameV2`, la griglia di background per gli oggetti di tipo `Design` nelle icone piccole (es. vista lista nel catalogo) viene resa come una singola croce centrata invece di una griglia ripetuta; uniformare la scala/ripetizione del pattern rispetto alle icone standard.
+- [ ] #186 [Liste: permettere di segnare come completato un prerequisito su lista scaduta](https://github.com/ieeah/scrappys-nest/issues/186) — ignorare il vincolo `ListLevel.requires` quando la lista prerequisito è scaduta e marcare il prerequisito come completato manualmente.

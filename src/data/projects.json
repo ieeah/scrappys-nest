@@ -1345,6 +1345,12 @@
               "itemId": "tactical-mk-3-revival",
               "quantity": 1
             }
+          ],
+          "requires": [
+            {
+              "listId": "flickering-flames-nov-26",
+              "level": 1
+            }
           ]
         },
         {

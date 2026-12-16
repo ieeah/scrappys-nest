@@ -636,7 +636,12 @@ export const validateRaidAction = (v: unknown): RaidAction | null => {
   const completed = typeof v.completed === 'boolean' ? v.completed : false;
   const createdAt = typeof v.createdAt === 'number' && Number.isFinite(v.createdAt) ? v.createdAt : Date.now();
   if (!id || text === null) return null;
-  return { id, text, completed, createdAt };
+  const src = isObject(v.source) ? v.source : null;
+  const listId = src ? asNonEmptyString(src.listId) : null;
+  const actionId = src ? asNonEmptyString(src.actionId) : null;
+  const level = src && typeof src.level === 'number' && Number.isFinite(src.level) ? Math.floor(src.level) : null;
+  const source = listId && actionId && level !== null ? { listId, level, actionId } : undefined;
+  return { id, text, completed, createdAt, ...(source ? { source } : {}) };
 };
 
 export const validateRaidItem = (v: unknown): RaidItem | null => {

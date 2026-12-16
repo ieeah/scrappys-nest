@@ -4,6 +4,7 @@ import { bootProfileState, bootSharedLists } from '@/store/boot';
 import { computeEffectiveItemsInfo, itemsInfo, levelsAbove, projects, REFINER_ID, workbenches } from '@/store/gameData';
 import { generateUUID } from '@/lib/uuid';
 import { isSectionActive } from '@/lib/sections';
+import { pruneStaleLinkedRaidActions } from '@/engine/raidPlan';
 import {
   getAllListsPure,
   getOrderedListsPure,
@@ -94,11 +95,14 @@ export const createListsSlice: StateCreator<AppState, [], [], ListsSlice> = (set
     const targetLevels = omitKey(s.targetLevels);
     const activeModules = omitKey(s.activeModules);
     const listOrder = s.listOrder.filter(listId => listId !== id);
+    // Le azioni della lista eliminata non si possono più completare: escono dalla Pianificazione Raid.
+    const actions = pruneStaleLinkedRaidActions(s.raidPlan.actions, [], currentLevels, [id]);
+    const raidPlan = actions === s.raidPlan.actions ? s.raidPlan : { ...s.raidPlan, actions, updatedAt: Date.now() };
 
     if (isShared) {
-      set({ sharedCustomLists: filter(s.sharedCustomLists), currentLevels, targetLevels, activeModules, listOrder });
+      set({ sharedCustomLists: filter(s.sharedCustomLists), currentLevels, targetLevels, activeModules, listOrder, raidPlan });
     } else {
-      set({ customLists: filter(s.customLists), currentLevels, targetLevels, activeModules, listOrder });
+      set({ customLists: filter(s.customLists), currentLevels, targetLevels, activeModules, listOrder, raidPlan });
     }
   },
 

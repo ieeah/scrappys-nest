@@ -18,7 +18,7 @@ import type {
   ProfileExportEntry,
 } from './export';
 import type { PersonalityProfile } from './personality';
-import type { RaidPlanState } from './raid';
+import type { RaidPlanState, RaidActionSource } from './raid';
 import type { SkillTreeState } from './skills';
 
 export type { AppLanguage };
@@ -187,10 +187,12 @@ export type AppState = ProgressState & SkillTreeState & {
   /** Raid Plan state for the active profile (#117) */
   raidPlan: RaidPlanState;
   setIsRaidRunning: (isRunning: boolean) => void;
-  addRaidAction: (text: string) => void;
+  addRaidAction: (text: string, source?: RaidActionSource) => void;
   toggleRaidAction: (id: string) => void;
   removeRaidAction: (id: string) => void;
   addRaidItem: (itemId: string, targetQuantity?: number, options?: { fromStash?: boolean }) => void;
+  /** Aggiunge l'oggetto solo se non è già in pianificazione (nessun duplicato, nessun cumulo). */
+  ensureRaidItem: (itemId: string, targetQuantity: number) => void;
   updateRaidItemFound: (id: string, delta: number) => void;
   setRaidItemFoundQuantity: (id: string, quantity: number) => void;
   setRaidItemFoundAll: (id: string) => void;

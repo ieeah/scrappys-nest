@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useAppStore } from './index';
+import { getRaidPlanTargetStatus, isRaidActionCompleted, raidActionSourceKey } from '@/engine/raidPlan';
 
 describe('raidPlanSlice — allineamento Stash <-> Raid', () => {
   beforeEach(() => {
@@ -139,3 +140,123 @@ describe('raidPlanSlice — allineamento Stash <-> Raid', () => {
     expect(useAppStore.getState().raidPlan.ignoredStashSnapshot).toBeUndefined();
   });
 });
+
+describe('raidPlanSlice — aggiunta da Stash, banchi, progetti e liste (#187, #188)', () => {
+  const source = { listId: 'expedition-damage', level: 1, actionId: 'a1' };
+
+  beforeEach(() => {
+    useAppStore.setState((s) => ({
+      ...s,
+      inventory: {},
+      checkedActions: {},
+      raidPlan: { isRaidRunning: false, actions: [], items: [], updatedAt: Date.now() },
+    }));
+  });
+
+  it('addRaidAction con source non crea duplicati', () => {
+    useAppStore.getState().addRaidAction('Recupera la batteria', source);
+    useAppStore.getState().addRaidAction('Recupera la batteria', source);
+    const { actions } = useAppStore.getState().raidPlan;
+    expect(actions).toHaveLength(1);
+    expect(actions[0].source).toEqual(source);
+  });
+
+  it('le azioni spot senza source restano indipendenti', () => {
+    useAppStore.getState().addRaidAction('Promemoria');
+    useAppStore.getState().addRaidAction('Promemoria');
+    expect(useAppStore.getState().raidPlan.actions).toHaveLength(2);
+  });
+
+  it('ensureRaidItem aggiunge la quantità mancante una sola volta', () => {
+    useAppStore.getState().ensureRaidItem('metal-parts', 7);
+    useAppStore.getState().ensureRaidItem('metal-parts', 7);
+    const { items } = useAppStore.getState().raidPlan;
+    expect(items).toHaveLength(1);
+    expect(items[0].targetQuantity).toBe(7);
+    expect(items[0].fromStash).toBeUndefined();
+  });
+
+  it('il completamento di un\'azione collegata vive in checkedActions (bidirezionale)', () => {
+    useAppStore.setState({
+      currentLevels: { 'expedition-damage': 0 },
+    });
+    useAppStore.getState().addRaidAction('Azione', source);
+    const planned = useAppStore.getState().raidPlan.actions[0];
+    expect(isRaidActionCompleted(planned, useAppStore.getState().checkedActions)).toBe(false);
+
+    // spunta dal Piano Raid -> si riflette nella lista
+    useAppStore.getState().toggleRaidAction(planned.id);
+    const key = raidActionSourceKey(source);
+    expect(useAppStore.getState().checkedActions[key]).toBe(true);
+    expect(isRaidActionCompleted(planned, useAppStore.getState().checkedActions)).toBe(true);
+    expect(useAppStore.getState().raidPlan.actions[0].completed).toBe(false);
+
+    // spunta dalla lista -> si riflette nel Piano Raid
+    useAppStore.getState().toggleAction(source.listId, source.level, source.actionId);
+    expect(isRaidActionCompleted(planned, useAppStore.getState().checkedActions)).toBe(false);
+  });
+
+  it('resetRaidPlanProgress non tocca lo stato delle azioni collegate', () => {
+    useAppStore.setState({ checkedActions: { [raidActionSourceKey(source)]: true } });
+    useAppStore.getState().addRaidAction('Azione', source);
+    useAppStore.getState().addRaidAction('Spot');
+    const spotId = useAppStore.getState().raidPlan.actions[1].id;
+    useAppStore.getState().toggleRaidAction(spotId);
+    useAppStore.getState().resetRaidPlanProgress();
+    expect(useAppStore.getState().checkedActions[raidActionSourceKey(source)]).toBe(true);
+    expect(useAppStore.getState().raidPlan.actions[1].completed).toBe(false);
+  });
+
+  it('applyRaidPlanToStash rimuove le azioni collegate già spuntate nella lista', () => {
+    useAppStore.setState({ checkedActions: { [raidActionSourceKey(source)]: true } });
+    useAppStore.getState().addRaidAction('Azione', source);
+    useAppStore.getState().addRaidAction('Ancora da fare', { ...source, actionId: 'a2' });
+    useAppStore.getState().applyRaidPlanToStash();
+    const { actions } = useAppStore.getState().raidPlan;
+    expect(actions.map(a => a.source?.actionId)).toEqual(['a2']);
+  });
+
+  it('getRaidPlanTargetStatus: oggetti (ignora quantità 0) e azioni', () => {
+    const plan = { items: [], actions: [] as ReturnType<typeof useAppStore.getState>['raidPlan']['actions'] };
+    const itemsTarget = {
+      kind: 'items' as const,
+      items: [
+        { itemId: 'a', quantity: 3 },
+        { itemId: 'b', quantity: 0 },
+        { itemId: 'c', quantity: 1 },
+      ],
+    };
+    expect(getRaidPlanTargetStatus(itemsTarget, plan)).toEqual({ total: 2, planned: 0 });
+
+    useAppStore.getState().ensureRaidItem('a', 3);
+    const { raidPlan } = useAppStore.getState();
+    expect(getRaidPlanTargetStatus(itemsTarget, raidPlan)).toEqual({ total: 2, planned: 1 });
+
+    const actionTarget = { kind: 'action' as const, text: 'x', source };
+    expect(getRaidPlanTargetStatus(actionTarget, raidPlan)).toEqual({ total: 1, planned: 0 });
+    useAppStore.getState().addRaidAction('x', source);
+    expect(getRaidPlanTargetStatus(actionTarget, useAppStore.getState().raidPlan)).toEqual({ total: 1, planned: 1 });
+  });
+});
+
+describe('raidPlanSlice — pulizia delle azioni di lista non più completabili', () => {
+  it('eliminando una lista custom escono dal piano le sue azioni collegate, non le altre', () => {
+    const custom = { id: 'custom-x', type: 'custom', levels: [], maxLevel: 0 };
+    useAppStore.setState((s) => ({
+      ...s,
+      customLists: [custom as never],
+      raidPlan: {
+        isRaidRunning: false,
+        items: [],
+        updatedAt: 1,
+        actions: [
+          { id: 'a', text: 'Collegata', completed: false, createdAt: 1, source: { listId: 'custom-x', level: 1, actionId: 'z' } },
+          { id: 'b', text: 'Spot', completed: false, createdAt: 1 },
+        ],
+      },
+    }));
+    useAppStore.getState().deleteCustomList('custom-x');
+    expect(useAppStore.getState().raidPlan.actions.map((a) => a.id)).toEqual(['b']);
+  });
+});
+

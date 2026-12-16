@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import type { RaidAction, RaidItem } from '@/types';
+import type { List, RaidAction, RaidItem } from '@/types';
 import {
   applyRaidPlanToStashPure,
   computeStashDiffPure,
   hasStashDiffPure,
+  pruneStaleLinkedRaidActions,
   syncRaidWithStashPure,
 } from './raidPlan';
 
@@ -202,6 +203,41 @@ describe('raidPlan engine', () => {
       expect(changedAfterIgnore.hasStashDiff).toBe(true);
       expect(changedAfterIgnore.isDiffIgnored).toBe(false);
       expect(changedAfterIgnore.showStashDiffBanner).toBe(true);
+    });
+  });
+
+  describe('pruneStaleLinkedRaidActions', () => {
+    const list = {
+      id: 'proj',
+      levels: [1, 2, 3].map(level => ({ level, requirementItemIds: [], actions: [{ id: `a${level}` }] })),
+    } as unknown as List;
+    const linked = (id: string, level: number, actionId = `a${level}`) =>
+      makeAction({ id, source: { listId: 'proj', level, actionId } });
+
+    it('mantiene le azioni nella finestra (corrente + 1) e quelle di livelli già superati', () => {
+      const actions = [linked('x2', 2), linked('x1', 1)];
+      expect(pruneStaleLinkedRaidActions(actions, [list], { proj: 1 })).toBe(actions);
+    });
+
+    it('toglie le azioni di livelli oltre la finestra (livello abbassato)', () => {
+      const actions = [linked('x3', 3), linked('x2', 2)];
+      expect(pruneStaleLinkedRaidActions(actions, [list], { proj: 1 }).map(a => a.id)).toEqual(['x2']);
+    });
+
+    it('toglie le azioni che non esistono più nel livello', () => {
+      const actions = [linked('gone', 2, 'a-removed'), linked('ok', 2)];
+      expect(pruneStaleLinkedRaidActions(actions, [list], { proj: 1 }).map(a => a.id)).toEqual(['ok']);
+    });
+
+    it('toglie le azioni di una lista eliminata, ma non quelle di una lista solo sconosciuta', () => {
+      const actions = [linked('x2', 2)];
+      expect(pruneStaleLinkedRaidActions(actions, [], { proj: 1 })).toBe(actions);
+      expect(pruneStaleLinkedRaidActions(actions, [], { proj: 1 }, ['proj'])).toEqual([]);
+    });
+
+    it('non tocca le azioni spot senza source', () => {
+      const actions = [makeAction({ id: 'spot' })];
+      expect(pruneStaleLinkedRaidActions(actions, [list], { proj: 1 }, ['proj'])).toBe(actions);
     });
   });
 });

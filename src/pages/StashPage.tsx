@@ -24,6 +24,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { InventoryCard } from '@/components/InventoryCard';
 import { InventoryListItem } from '@/components/InventoryListItem';
 import { StashItemDetailSheet } from '@/components/StashItemDetailSheet';
+import { AddToRaidPlanButton } from '@/components/AddToRaidPlanButton';
 import { ActionSlider } from '@/components/ActionSlider';
 import type { ItemInfo } from '@/types';
 
@@ -496,19 +497,35 @@ export const StashPage = ({
 
           {showActions && (
             <div className="space-y-2 pt-1">
-              {visibleActions.map(action => (
-                <ActionSlider
-                  key={`${action.listId}|${action.level}|${action.actionId}`}
-                  label={getActionLabel(action.action, language) || action.label}
-                  listName={getListName(action.list, language) || action.listName}
-                  level={action.level}
-                  maps={action.action?.maps}
-                  carryItems={action.action?.carryItems}
-                  isCompleted={action.isCompleted}
-                  onComplete={() => toggleAction(action.listId, action.level, action.actionId)}
-                  onToggle={() => toggleAction(action.listId, action.level, action.actionId)}
-                />
-              ))}
+              {visibleActions.map(action => {
+                const label = getActionLabel(action.action, language) || action.label;
+                return (
+                  <ActionSlider
+                    key={`${action.listId}|${action.level}|${action.actionId}`}
+                    label={label}
+                    listName={getListName(action.list, language) || action.listName}
+                    level={action.level}
+                    maps={action.action?.maps}
+                    carryItems={action.action?.carryItems}
+                    isCompleted={action.isCompleted}
+                    onComplete={() => toggleAction(action.listId, action.level, action.actionId)}
+                    onToggle={() => toggleAction(action.listId, action.level, action.actionId)}
+                    headerAction={
+                      isRaidActive ? (
+                        <AddToRaidPlanButton
+                          variant="chip"
+                          name={label}
+                          target={{
+                            kind: 'action',
+                            text: label,
+                            source: { listId: action.listId, level: action.level, actionId: action.actionId },
+                          }}
+                        />
+                      ) : undefined
+                    }
+                  />
+                );
+              })}
             </div>
           )}
         </div>

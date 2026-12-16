@@ -18,7 +18,7 @@ import { RaidItemCard } from '@/components/RaidItemCard';
 import { ConfirmActionModal } from '@/components/ConfirmActionModal';
 import { Button, Callout, EmptyState } from '@/components/ui';
 import { getAllListsPure, getTotalRequiredMaterialsPure, getActiveExpeditionPure } from '@/store/selectors';
-import { computeStashDiffPure } from '@/engine/raidPlan';
+import { computeStashDiffPure, isRaidActionCompleted } from '@/engine/raidPlan';
 import { getItemCraftStatus, getCraftTooltip } from '@/lib/craft';
 import { getTraderPurchase } from '@/lib/traders';
 import { isSectionActive } from '@/lib/sections';
@@ -550,7 +550,7 @@ export const RaidPlanPage = ({ action, onActionHandled }: RaidPlanPageProps = {}
               {t('raid.spotActions')}
             </h2>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-              {actions.filter(a => a.completed).length}/{actions.length}
+              {actions.filter(a => isRaidActionCompleted(a, checkedActions)).length}/{actions.length}
             </span>
           </div>
 
@@ -563,11 +563,13 @@ export const RaidPlanPage = ({ action, onActionHandled }: RaidPlanPageProps = {}
             ) : null
           ) : (
             <div className="space-y-2">
-              {actions.map(action => (
+              {actions.map(action => {
+                const actionCompleted = isRaidActionCompleted(action, checkedActions);
+                return (
                 <div
                   key={action.id}
                   className={`w-full flex items-center justify-between gap-2 p-2.5 rounded-2xl border transition-all ${
-                    action.completed
+                    actionCompleted
                       ? 'bg-gray-50/80 dark:bg-gray-900/40 border-gray-200/60 dark:border-gray-800/60 opacity-60'
                       : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 shadow-xs'
                   }`}
@@ -575,7 +577,7 @@ export const RaidPlanPage = ({ action, onActionHandled }: RaidPlanPageProps = {}
                   <div className="flex-1 min-w-0">
                     <ActionCheckbox
                       label={action.text}
-                      checked={action.completed}
+                      checked={actionCompleted}
                       onToggle={() => toggleRaidAction(action.id)}
                     />
                   </div>
@@ -591,7 +593,8 @@ export const RaidPlanPage = ({ action, onActionHandled }: RaidPlanPageProps = {}
                     </button>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>

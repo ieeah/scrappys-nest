@@ -6,6 +6,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { IconButton } from '@/components/IconButton';
 import { LevelPills } from '@/components/LevelPills';
 import { ActionCheckbox } from '@/components/ActionCheckbox';
+import { AddToRaidPlanButton } from '@/components/AddToRaidPlanButton';
 import { TieredActionTimeline } from '@/components/TieredActionTimeline';
 import { RewardBadge } from '@/components/RewardBadge';
 import { iconUrl } from '@/lib/icons';
@@ -191,17 +192,35 @@ const ListDetailBody = ({ list, onBack }: { list: List; onBack: () => void }) =>
 
               {(lvl.actions?.length ?? 0) > 0 && (
                 <div className={cn('space-y-1', lvl.requirementItemIds.length > 0 && 'mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-800')}>
-                  {lvl.actions!.map(action => (
-                    <ActionCheckbox key={action.id}
-                      label={getActionLabel(action, language)}
-                      checked={done || (store.checkedActions[`${list.id}|${lvl.level}|${action.id}`] ?? false)}
-                      onToggle={inWindow ? () => store.toggleAction(list.id, lvl.level, action.id) : undefined}
-                      disabled={!inWindow}
-                      rewards={action.rewards}
-                      maps={action.maps}
-                      carryItems={action.carryItems}
-                    />
-                  ))}
+                  {lvl.actions!.map(action => {
+                    const actionLabel = getActionLabel(action, language);
+                    const actionChecked = done || (store.checkedActions[`${list.id}|${lvl.level}|${action.id}`] ?? false);
+                    return (
+                      <div key={action.id} className="flex items-center gap-2">
+                        <div className="flex-1 min-w-0">
+                          <ActionCheckbox
+                            label={actionLabel}
+                            checked={actionChecked}
+                            onToggle={inWindow ? () => store.toggleAction(list.id, lvl.level, action.id) : undefined}
+                            disabled={!inWindow}
+                            rewards={action.rewards}
+                            maps={action.maps}
+                            carryItems={action.carryItems}
+                          />
+                        </div>
+                        {inWindow && !actionChecked && (
+                          <AddToRaidPlanButton
+                            name={actionLabel}
+                            target={{
+                              kind: 'action',
+                              text: actionLabel,
+                              source: { listId: list.id, level: lvl.level, actionId: action.id },
+                            }}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 

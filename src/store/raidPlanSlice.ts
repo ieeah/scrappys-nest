@@ -1,8 +1,13 @@
 import type { StateCreator } from 'zustand';
-import type { AppState, RaidPlanState } from '@/types';
+import type { AppState, RaidActionSource, RaidPlanState } from '@/types';
 import { bootProfileState } from '@/store/boot';
 import { generateUUID } from '@/lib/uuid';
-import { applyRaidPlanToStashPure, syncRaidWithStashPure } from '@/engine/raidPlan';
+import {
+  applyRaidPlanToStashPure,
+  findRaidActionBySource,
+  findRaidItemByItemId,
+  syncRaidWithStashPure,
+} from '@/engine/raidPlan';
 
 export type RaidPlanSlice = Pick<
   AppState,
@@ -12,6 +17,7 @@ export type RaidPlanSlice = Pick<
   | 'toggleRaidAction'
   | 'removeRaidAction'
   | 'addRaidItem'
+  | 'ensureRaidItem'
   | 'updateRaidItemFound'
   | 'setRaidItemFoundQuantity'
   | 'setRaidItemFoundAll'
@@ -47,15 +53,18 @@ export const createRaidPlanSlice: StateCreator<AppState, [], [], RaidPlanSlice> 
     });
   },
 
-  addRaidAction: (text: string) => {
+  addRaidAction: (text: string, source?: RaidActionSource) => {
     const trimmed = text.trim();
     if (!trimmed) return;
     const s = get();
+    // Un'azione di lista compare una sola volta nel piano
+    if (source && findRaidActionBySource(s.raidPlan.actions, source)) return;
     const newAction = {
       id: generateUUID(),
       text: trimmed,
       completed: false,
       createdAt: Date.now(),
+      ...(source ? { source: { ...source } } : {}),
     };
     set({
       raidPlan: {
@@ -68,6 +77,12 @@ export const createRaidPlanSlice: StateCreator<AppState, [], [], RaidPlanSlice> 
 
   toggleRaidAction: (id: string) => {
     const s = get();
+    const target = s.raidPlan.actions.find(a => a.id === id);
+    if (target?.source) {
+      // Azione collegata a una lista: lo stato vive in `checkedActions` (rispetta la finestra di validità)
+      s.toggleAction(target.source.listId, target.source.level, target.source.actionId);
+      return;
+    }
     set({
       raidPlan: {
         ...s.raidPlan,
@@ -132,6 +147,11 @@ export const createRaidPlanSlice: StateCreator<AppState, [], [], RaidPlanSlice> 
         updatedAt: Date.now(),
       },
     });
+  },
+
+  ensureRaidItem: (itemId: string, targetQuantity: number) => {
+    if (findRaidItemByItemId(get().raidPlan.items, itemId)) return;
+    get().addRaidItem(itemId, targetQuantity);
   },
 
   updateRaidItemFound: (id: string, delta: number) => {
@@ -220,7 +240,7 @@ export const createRaidPlanSlice: StateCreator<AppState, [], [], RaidPlanSlice> 
   applyRaidPlanToStash: () => {
     const s = get();
     const totalRequired = s.getTotalRequiredMaterials();
-    const result = applyRaidPlanToStashPure(s.raidPlan, s.inventory, totalRequired);
+    const result = applyRaidPlanToStashPure(s.raidPlan, s.inventory, totalRequired, s.checkedActions);
 
     set({
       inventory: result.inventory,
@@ -243,7 +263,8 @@ export const createRaidPlanSlice: StateCreator<AppState, [], [], RaidPlanSlice> 
     set({
       raidPlan: {
         ...s.raidPlan,
-        actions: s.raidPlan.actions.map(a => ({ ...a, completed: false })),
+        // Le azioni collegate a una lista non si azzerano: il loro stato appartiene alla lista
+        actions: s.raidPlan.actions.map(a => (a.source ? a : { ...a, completed: false })),
         items: s.raidPlan.items.map(i => ({ ...i, foundQuantity: 0 })),
         updatedAt: Date.now(),
       },

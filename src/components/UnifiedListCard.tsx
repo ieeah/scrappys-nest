@@ -17,6 +17,7 @@ import { useTranslation, getItemName, getListName, getActionLabel } from '@/i18n
 import { LevelBadge } from '@/components/LevelBadge';
 import { LevelPills } from '@/components/LevelPills';
 import { ActionCheckbox } from '@/components/ActionCheckbox';
+import { AddToRaidPlanButton } from '@/components/AddToRaidPlanButton';
 
 
 type ListTypeBadgeProps = {
@@ -128,6 +129,18 @@ const RequirementsGrid = ({
         );
       })}
     </div>
+    <AddToRaidPlanButton
+      variant="block"
+      className="mt-2"
+      name={`${t('benches.lvl')} ${currentLevelNum + 1}`}
+      target={{
+        kind: 'items',
+        items: levelData.requirementItemIds.map(req => ({
+          itemId: req.itemId,
+          quantity: Math.max(0, req.quantity - (inventory[req.itemId] ?? 0)),
+        })),
+      }}
+    />
   </div>
   );
 };
@@ -293,16 +306,33 @@ export const UnifiedListCard = ({
               </p>
               {(lvl.actions?.length ?? 0) > 0 && (
                 <div className="space-y-1">
-                  {lvl.actions!.map(action => (
-                    <ActionCheckbox
-                      key={action.id}
-                      label={getActionLabel(action, language)}
-                      checked={checkedActions?.[`${list.id}|${lvl.level}|${action.id}`] ?? false}
-                      onToggle={() => onToggleAction(lvl.level, action.id)}
-                      maps={action.maps}
-                      carryItems={action.carryItems}
-                    />
-                  ))}
+                  {lvl.actions!.map(action => {
+                    const actionLabel = getActionLabel(action, language);
+                    const isChecked = checkedActions?.[`${list.id}|${lvl.level}|${action.id}`] ?? false;
+                    return (
+                      <div key={action.id} className="flex items-center gap-2">
+                        <div className="flex-1 min-w-0">
+                          <ActionCheckbox
+                            label={actionLabel}
+                            checked={isChecked}
+                            onToggle={() => onToggleAction(lvl.level, action.id)}
+                            maps={action.maps}
+                            carryItems={action.carryItems}
+                          />
+                        </div>
+                        {!isChecked && (
+                          <AddToRaidPlanButton
+                            name={actionLabel}
+                            target={{
+                              kind: 'action',
+                              text: actionLabel,
+                              source: { listId: list.id, level: lvl.level, actionId: action.id },
+                            }}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
               {(lvl.tieredActions?.length ?? 0) > 0 && (

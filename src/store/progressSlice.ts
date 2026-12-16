@@ -6,6 +6,7 @@ import {
 } from '@/store/gameData';
 import { currentLevelOf, getBaseLevel, getCascadeLowering, isActionWindowOpen, levelActionKeys, maxReachableLevel, unmetRequirements } from '@/lib/lists';
 import { isListExpired } from '@/lib/expiration';
+import { pruneStaleLinkedRaidActions } from '@/engine/raidPlan';
 
 export type ProgressSlice = Pick<AppState,
   'currentLevels' | 'targetLevels' | 'activeModules' | 'checkedActions' | 'filterHideCompleted' | 'listOrder' |
@@ -94,7 +95,11 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       }
     }
 
-    set({ currentLevels, inventory, checkedActions, targetLevels });
+    // Le azioni di lista in pianificazione che dopo il cambio di livello non si possono più completare escono dal piano.
+    const actions = pruneStaleLinkedRaidActions(s.raidPlan.actions, allLists, currentLevels);
+    const raidPlan = actions === s.raidPlan.actions ? s.raidPlan : { ...s.raidPlan, actions, updatedAt: Date.now() };
+
+    set({ currentLevels, inventory, checkedActions, targetLevels, raidPlan });
   },
 
 

@@ -1,5 +1,6 @@
 import type { ExpeditionList, ItemInfo, List, PassList, TieredAction } from '@/types';
 import { getBaseLevel, isPass, pruneOutOfWindowChecks } from '@/lib/lists';
+import { pruneStaleLinkedRaidActions } from '@/engine/raidPlan';
 import { applyCustomItemsDraft } from '@/lib/customItems';
 import workbenchesData from '@/data/workbenches.json';
 import expeditionsData from '@/data/expeditions.json';
@@ -177,11 +178,12 @@ export const defaultActiveModules: Record<string, boolean> = {};
 export const hydrateProfile = (loaded: Partial<PersistedState>): PersistedState => {
   const currentLevels = { ...defaultCurrentLevels, ...loaded.currentLevels };
   // Le spunte di azioni di livelli oltre la finestra (corrente + 1) non valgono e non si conservano.
-  const checkedActions = pruneOutOfWindowChecks(
-    loaded.checkedActions ?? {},
-    [...workbenches, ...projects, ...expeditions, ...(loaded.customLists ?? [])],
-    currentLevels,
-  );
+  const knownLists = [...workbenches, ...projects, ...expeditions, ...(loaded.customLists ?? [])];
+  const checkedActions = pruneOutOfWindowChecks(loaded.checkedActions ?? {}, knownLists, currentLevels);
+  // Le azioni di lista in pianificazione che non si possono più completare (livello abbassato, azione sparita) si tolgono.
+  const raidPlan = loaded.raidPlan
+    ? { ...loaded.raidPlan, actions: pruneStaleLinkedRaidActions(loaded.raidPlan.actions, knownLists, currentLevels) }
+    : { isRaidRunning: false, actions: [], items: [], updatedAt: Date.now() };
   return {
   currentLevels,
   targetLevels: {
@@ -210,7 +212,7 @@ export const hydrateProfile = (loaded: Partial<PersistedState>): PersistedState 
   departureWindowActive: loaded.departureWindowActive ?? false,
   activeRewardPass: loaded.activeRewardPass ?? null,
   completedRewardPasses: loaded.completedRewardPasses ?? [],
-  raidPlan: loaded.raidPlan ?? { isRaidRunning: false, actions: [], items: [], updatedAt: Date.now() },
+  raidPlan,
   enabledSections: {
     ...getDefaultEnabledSections(),
     ...(loaded.enabledSections ?? {}),

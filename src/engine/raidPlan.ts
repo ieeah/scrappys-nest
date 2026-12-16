@@ -1,4 +1,90 @@
-import type { RaidAction, RaidItem, RaidPlanState } from '@/types';
+import type { List, RaidAction, RaidActionSource, RaidItem, RaidPlanState } from '@/types';
+import { actionWindowLevel, currentLevelOf, levelActionKeys } from '@/engine/lists';
+
+/** Chiave di un'azione di lista: la stessa usata in `checkedActions`. */
+export function raidActionSourceKey(source: RaidActionSource): string {
+  return `${source.listId}|${source.level}|${source.actionId}`;
+}
+
+/** Trova nel piano l'azione collegata alla stessa azione di lista (evita i duplicati). */
+export function findRaidActionBySource(
+  actions: RaidAction[],
+  source: RaidActionSource,
+): RaidAction | undefined {
+  const key = raidActionSourceKey(source);
+  return actions.find(a => a.source !== undefined && raidActionSourceKey(a.source) === key);
+}
+
+/** Trova nel piano l'oggetto con lo stesso `itemId` (un solo record per oggetto). */
+export function findRaidItemByItemId(items: RaidItem[], itemId: string): RaidItem | undefined {
+  return items.find(i => i.itemId === itemId);
+}
+
+/**
+ * Stato di completamento di un'azione del piano: per quelle collegate a una lista vale lo stato
+ * in `checkedActions` (unica fonte di verità), per le azioni spot il flag `completed`.
+ */
+export function isRaidActionCompleted(
+  action: RaidAction,
+  checkedActions: Record<string, boolean>,
+): boolean {
+  return action.source ? Boolean(checkedActions[raidActionSourceKey(action.source)]) : action.completed;
+}
+
+/**
+ * Toglie dal piano le azioni collegate a una lista che non possono più essere completate:
+ * lista eliminata (`removedListIds`), azione o livello che non esistono più, oppure livello oltre la
+ * finestra d'azione (corrente + 1), per esempio dopo aver abbassato il livello della lista.
+ * I livelli già superati restano: risultano completati e li toglie «Applica alla Stash».
+ * Una lista non nota (es. condivisa non caricata) non viene mai potata. Se non cambia nulla
+ * restituisce lo stesso array, così i chiamanti possono evitare di scrivere lo stato.
+ */
+export function pruneStaleLinkedRaidActions(
+  actions: RaidAction[],
+  lists: List[],
+  currentLevels: Record<string, number>,
+  removedListIds: string[] = [],
+): RaidAction[] {
+  const byId = new Map(lists.map(l => [l.id, l]));
+  const kept = actions.filter(a => {
+    if (!a.source) return true;
+    const { listId, level, actionId } = a.source;
+    if (removedListIds.includes(listId)) return false;
+    const list = byId.get(listId);
+    if (!list) return true;
+    if (level > actionWindowLevel(currentLevelOf(list, currentLevels))) return false;
+    return levelActionKeys(list, level).includes(raidActionSourceKey({ listId, level, actionId }));
+  });
+  return kept.length === actions.length ? actions : kept;
+}
+
+/** Cosa si vuole mettere in pianificazione: uno o più oggetti (con quantità) oppure un'azione di lista. */
+export type RaidPlanTarget =
+  | { kind: 'items'; items: { itemId: string; quantity: number }[] }
+  | { kind: 'action'; text: string; source: RaidActionSource };
+
+export type RaidPlanTargetStatus = {
+  /** Elementi da pianificare (oggetti con quantità > 0, oppure 1 per l'azione). */
+  total: number;
+  /** Quanti di questi sono già nel piano. */
+  planned: number;
+};
+
+/** Pure: quanti elementi del target ci sono già nel piano. `total === 0` => niente da pianificare. */
+export function getRaidPlanTargetStatus(
+  target: RaidPlanTarget,
+  plan: Pick<RaidPlanState, 'items' | 'actions'>,
+): RaidPlanTargetStatus {
+  if (target.kind === 'action') {
+    return { total: 1, planned: findRaidActionBySource(plan.actions, target.source) ? 1 : 0 };
+  }
+  const wanted = new Set(target.items.filter(i => i.quantity > 0).map(i => i.itemId));
+  let planned = 0;
+  for (const itemId of wanted) {
+    if (findRaidItemByItemId(plan.items, itemId)) planned++;
+  }
+  return { total: wanted.size, planned };
+}
 
 export type ApplyRaidPlanToStashResult = {
   inventory: Record<string, number>;
@@ -14,12 +100,14 @@ export type ApplyRaidPlanToStashResult = {
  * - Required items add `foundQuantity` to `inventory`; if `foundQuantity >= targetQuantity`,
  *   the item is removed from the raid plan; if partially found, `targetQuantity` and
  *   `stashBaseTarget` are scaled down and `foundQuantity` is reset to 0.
- * - Completed raid actions are removed; incomplete actions are preserved.
+ * - Completed raid actions are removed; incomplete actions are preserved. Actions linked to a list
+ *   (`source`) are completed according to `checkedActions`.
  */
 export function applyRaidPlanToStashPure(
   raidPlan: Pick<RaidPlanState, 'items' | 'actions'>,
   inventory: Record<string, number>,
   totalRequired: Record<string, number>,
+  checkedActions: Record<string, boolean> = {},
 ): ApplyRaidPlanToStashResult {
   const updatedInventory = { ...inventory };
   let addedItemsCount = 0;
@@ -62,8 +150,8 @@ export function applyRaidPlanToStashPure(
     }
   }
 
-  // Rimuove azioni completate, mantiene quelle incompiute
-  const remainingActions = raidPlan.actions.filter(a => !a.completed);
+  // Rimuove azioni completate (anche quelle spuntate nella lista di origine), mantiene quelle incompiute
+  const remainingActions = raidPlan.actions.filter(a => !isRaidActionCompleted(a, checkedActions));
 
   return {
     inventory: updatedInventory,

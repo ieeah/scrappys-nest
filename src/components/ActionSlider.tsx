@@ -1,4 +1,4 @@
-import { useState, useRef, type PointerEvent } from 'react';
+import { useState, useRef, type PointerEvent, type ReactNode } from 'react';
 import { Check, ChevronRight, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useTranslation } from '@/i18n';
@@ -13,6 +13,8 @@ type ActionSliderProps = ActionContext & {
   onComplete: () => void;
   onToggle?: () => void;
   disabled?: boolean;
+  /** Azione extra in alto a destra della card (es. «Pianifica»); sostituisce il suggerimento «scorri per completare», già ripetuto nella traccia. */
+  headerAction?: ReactNode;
 };
 
 const THUMB_WIDTH = 44;
@@ -30,6 +32,7 @@ export const ActionSlider = ({
   onComplete,
   onToggle,
   disabled = false,
+  headerAction,
   maps,
   carryItems,
 }: ActionSliderProps) => {
@@ -170,9 +173,13 @@ export const ActionSlider = ({
             </span>
           )}
         </div>
-        <span className="text-[10px] text-gray-400 dark:text-gray-500 shrink-0 font-medium">
-          {showCompletedState ? t('stash.actionCompleted') : t('stash.slideActionToComplete')}
-        </span>
+        {headerAction && !showCompletedState ? (
+          headerAction
+        ) : (
+          <span className="text-[10px] text-gray-400 dark:text-gray-500 shrink-0 font-medium">
+            {showCompletedState ? t('stash.actionCompleted') : t('stash.slideActionToComplete')}
+          </span>
+        )}
       </div>
 
       <p className="text-xs text-gray-600 dark:text-gray-300 font-medium leading-tight">

@@ -99,3 +99,4 @@ Il progetto adotta la convenzione **layered-docs**: file sintetici in radice per
 - [docs/adrs/008-reward-pass-come-lista-con-tracce-generiche.md](docs/adrs/008-reward-pass-come-lista-con-tracce-generiche.md) — Reward Pass come lista con tracce generiche (bozza).
 - [docs/adrs/009-schema-catalogo-postgres-e-seed-idempotente.md](docs/adrs/009-schema-catalogo-postgres-e-seed-idempotente.md) — Schema relazionale Postgres del catalogo e seed idempotente (Era 2 → Era 3).
 - [docs/adrs/010-pipeline-dati-validazione-e-tracciabilita-upstream.md](docs/adrs/010-pipeline-dati-validazione-e-tracciabilita-upstream.md) — Pipeline dati, validazione integrità e tracciabilità upstream (Era 2).
+- [docs/adrs/011-navigazione-interna-ai-drawer.md](docs/adrs/011-navigazione-interna-ai-drawer.md) — Navigazione interna ai Drawer: un solo overlay con viste a step.

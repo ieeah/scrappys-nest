@@ -79,6 +79,22 @@ Ordine di lavoro vincolato (**#162, #163 e #141 prima del passaggio a Base UI**)
 
 ---
 
+## 0.7.0 "Guida di Speranza" — Fix e rifiniture
+- [x] #184 [Reward Pass: sovrapposizione tra drawer lista ricompense stackate e dettaglio](https://github.com/ieeah/arc-benches/issues/184) — navigazione a due viste dentro un solo `Drawer` ([ADR 011](adrs/011-navigazione-interna-ai-drawer.md)).
+- [x] #186 [Liste: segnare come completato un prerequisito su lista scaduta](https://github.com/ieeah/arc-benches/issues/186) — la lista scaduta sale davvero al livello richiesto, senza detrarre materiali.
+- [x] #187 [Stash: aggiunta delle azioni alla Pianificazione Raid](https://github.com/ieeah/arc-benches/issues/187) — pillola «Pianifica» sulle card azione, con collegamento bidirezionale a `checkedActions`.
+- [x] #188 [Pianificazione Raid da requisiti di banchi, progetti e liste](https://github.com/ieeah/arc-benches/issues/188) — copre banchi, progetti, liste e dettaglio lista; il resto è nei punti aperti sotto.
+- [x] #189 [Skill Tree: modale su nodo multiplo fuori viewport su mobile](https://github.com/ieeah/arc-benches/issues/189) — `BottomSheet` con scroll interno e card compatte.
+- [ ] **#188, parte residua** — aggiungere «Pianifica» ai passi degli scaglioni (`TieredActionTimeline`) nelle card e nel dettaglio lista, alle Spedizioni, al Reward Pass, alle ricette e ai requisiti tra liste; riusare `AddToRaidPlanButton`.
+- [ ] **Pianificazione Raid: pulizia dopo cambi di livello fuori da `setModuleCurrentLevel`** — i cambi di livello del Reward Pass e il reset delle spedizioni non ripuliscono le azioni collegate non più completabili fino al prossimo avvio.
+- [ ] **`validateRaidItem` scarta `fromStash` e `stashBaseTarget`** — dopo un import o una ricarica la quota dallo Stash perde il collegamento al fabbisogno (problema preesistente).
+- [ ] **`MilestoneModal`: testi hardcoded in italiano** — spostarli in `it.ts` e `en.ts` e valutare la griglia a 2-3 colonne anche tra 640 e 767px.
+- [ ] **Accessibilità del «Indietro» del `Drawer` a step** — l'`aria-label` («Torna alla lista ricompense · Lvl N») non contiene il testo visibile (WCAG 2.5.3 «label in name»): far coincidere le due etichette.
+- [ ] **Test di componenti senza DOM** — manca la copertura del reset di `useItemDetailNavigation` al cambio di `initial.id`; richiede `jsdom` e Testing Library (decisione di progetto: nuova issue se si vuole iniziare).
+- [ ] **Scroll lock di `BottomSheet`/`Drawer`** — resta `useScrollLock` su `html`/`body` finché non entrano #121 e #122.
+
+---
+
 ## Completati di recente (0.5.0 / 0.5.1)
 - [x] #137, #138, #139, #140 [Fix scroll mobile ItemCard, computo materiali a scalare barre progresso (#130), pill "Completati" per azioni nello Stash e internazionalizzazione testi/a11y residui].
 - [x] #134 [Componente unificato `PageLayout` (header sticky, action bar e footer copyright)](https://github.com/ieeah/arc-benches/issues/134)
@@ -91,4 +107,3 @@ Ordine di lavoro vincolato (**#162, #163 e #141 prima del passaggio a Base UI**)
 - [x] #80 [Bug Stash: contatore quantità che torna a zero](https://github.com/ieeah/arc-benches/issues/80)
 
 - [ ] **Enhancement UI: griglia background Design su icone piccole** — in `ItemCardFrameV2`, la griglia di background per gli oggetti di tipo `Design` nelle icone piccole (es. vista lista nel catalogo) viene resa come una singola croce centrata invece di una griglia ripetuta; uniformare la scala/ripetizione del pattern rispetto alle icone standard.
-- [ ] #186 [Liste: permettere di segnare come completato un prerequisito su lista scaduta](https://github.com/ieeah/scrappys-nest/issues/186) — ignorare il vincolo `ListLevel.requires` quando la lista prerequisito è scaduta e marcare il prerequisito come completato manualmente.

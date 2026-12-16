@@ -51,5 +51,5 @@ Pagine `Dev*` (dashboard, liste, oggetti custom, override, traduzioni, flag, nav
 ## Convenzioni UI
 - Le pagine (`src/pages/`) leggono lo store; i componenti (`src/components/`) sono presentazionali, via `props`.
 - Card con superellisse: `rounded-[24px]` o `rounded-[28px]`.
-- Drawer aperto dal lato del trigger, con [useDialog](../src/hooks/useDialog.ts) ([ADR 003](adrs/003-regola-direzione-drawer.md)).
+- Drawer aperto dal lato del trigger, con [useDialog](../src/hooks/useDialog.ts) ([ADR 003](adrs/003-regola-direzione-drawer.md)). La navigazione interna (es. lista → dettaglio delle ricompense stackate del Pass) usa un solo `Drawer` con viste a step: `onBack`, `titleSlot`, `scrollBody` ([ADR 011](adrs/011-navigazione-interna-ai-drawer.md), [PassStackDrawer](../src/components/pass/PassStackDrawer.tsx)).
 - Convenzioni di codice: [STYLE_GUIDE.md](STYLE_GUIDE.md).

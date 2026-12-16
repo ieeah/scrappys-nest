@@ -236,3 +236,7 @@ export type SkillTreeSlice = {
    - 100% green su tutti i test unitari di logica e store.
    - Type-check e build di produzione esenti da errori.
    - Verifica visiva confermata tramite subagent browser su mobile e desktop.
+
+### Modale di scelta sui nodi multipli (milestone e apex) — #189
+
+Per i nodi con più abilità tra cui scegliere, [MilestoneModal](../../src/components/skills/MilestoneModal.tsx) usa lo shell condiviso `BottomSheet`: altezza massima `85dvh`, header fisso con chiusura, corpo scrollabile, bottom sheet su mobile e card centrata da `sm` (`panelClassName` per la larghezza). Ogni scheda ha icona e nome sulla stessa riga, descrizione e un pulsante da almeno 44px (Sblocca, Applicata, Rimuovi); la griglia passa a più colonne da `md`. I testi restano hardcoded in italiano (debito noto, vedi `3_BACKLOG.md`).

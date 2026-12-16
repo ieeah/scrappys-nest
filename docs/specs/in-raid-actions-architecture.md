@@ -205,3 +205,7 @@ Per rendere la complessità delle azioni intuitiva da smartphone:
 4. **Chips di Contesto (`ActionContextChips`)**:
    * Badge compatti con colore dedicato per le mappe (es. Buried City in ciano, Spaceport in arancio).
    * Badge con icona valigetta/chiave per gli oggetti da trasportare nello zaino (`carryItems`).
+
+## Collegamento con la Pianificazione Raid
+
+Un'azione di lista può entrare nella Pianificazione Raid (`RaidAction.source: { listId, level, actionId }`, stessa chiave di `checkedActions`). Per queste azioni il completamento non vive in `RaidAction.completed` ma in `checkedActions` (unica fonte di verità, bidirezionale con la lista, e quindi soggetta alla finestra di validità). I passi degli scaglioni entrano come azioni piatte con `actionId = tieredId:stepId`. Non ci sono duplicati, e il piano toglie da solo le azioni non più completabili (`pruneStaleLinkedRaidActions`). Componente e hook: [AddToRaidPlanButton](../../src/components/AddToRaidPlanButton.tsx) e [useRaidPlanTarget](../../src/hooks/useRaidPlanTarget.ts).

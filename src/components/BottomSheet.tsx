@@ -20,6 +20,7 @@ export const BottomSheet = ({
   children,
   bodyClassName,
   overlayZ = 'z-50',
+  panelClassName = 'max-w-md',
 }: {
   title?: string;
   titleSlot?: React.ReactNode;
@@ -30,6 +31,8 @@ export const BottomSheet = ({
   children: React.ReactNode;
   bodyClassName?: string;
   overlayZ?: string;
+  /** Max-width of the panel (default `max-w-md`); widen for multi-column content. */
+  panelClassName?: string;
 }) => {
   const { t } = useTranslation();
   useScrollLock();
@@ -44,7 +47,7 @@ export const BottomSheet = ({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="bg-white dark:bg-gray-900 w-full max-w-md rounded-t-[28px] sm:rounded-[28px] flex flex-col max-h-[85dvh] focus:outline-none touch-auto"
+        className={cn('bg-white dark:bg-gray-900 w-full rounded-t-[28px] sm:rounded-[28px] flex flex-col max-h-[85dvh] focus:outline-none touch-auto', panelClassName)}
         onClick={e => e.stopPropagation()}
       >
         <div className="flex justify-between items-start gap-2 p-4 pb-2 shrink-0">

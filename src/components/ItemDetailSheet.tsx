@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useMemo, type Ref } from "react";
 import { FileJson, Zap, FileText, ArrowLeft } from "lucide-react";
 import type { ItemInfo } from "@/types";
 import { getRarityStyles, getRarityText } from "@/lib/rarity";
@@ -19,51 +19,71 @@ import {
   baseItemToItemInfo,
 } from "@/lib/baseItems";
 import { ItemRecipeDetails } from "@/components/ItemRecipeDetails";
+import {
+  useItemDetailNavigation,
+  type ItemDetailNavigation,
+} from "@/hooks/useItemDetailNavigation";
 
-export const ItemDetailSheet = ({
-  item: initialItem,
+/** Intestazione del dettaglio: nome, rarità, stato deprecato e (solo DEV) scorciatoia agli Override. */
+export const ItemDetailHeader = ({
+  item,
   onClose,
   onOpenOverrides,
+  headingRef,
 }: {
   item: ItemInfo;
-  refinerLevel?: number;
   onClose: () => void;
   onOpenOverrides?: (itemId: string) => void;
+  /** Ref dell'`<h2>` (focalizzabile in modo programmatico) per chi gestisce il focus al cambio vista. */
+  headingRef?: Ref<HTMLHeadingElement>;
 }) => {
+  const { t, language } = useTranslation();
+  const displayName = getItemName(item, language);
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="flex items-center justify-between gap-2">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-xl font-bold truncate focus:outline-none"
+        >
+          {displayName}
+        </h2>
+        {import.meta.env.DEV && onOpenOverrides && (
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenOverrides(item.id);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer"
+            title={t("catalog.editInOverrides")}
+          >
+            <FileJson size={13} />
+            <span>Overrides</span>
+          </button>
+        )}
+      </div>
+      <div className="flex items-center gap-2">
+        <p
+          className={`text-xs font-bold uppercase tracking-wide ${getRarityText(item.rarity)}`}
+        >
+          {getRarityLabel(item.rarity, language)}
+        </p>
+        {item.deprecated && (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+            {t('common.deprecated')}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/** Corpo del dettaglio (cronologia, selettore varianti, hero, metadati, ricette): da mettere in un contenitore scrollabile con `px-5`. */
+export const ItemDetailContent = ({ nav }: { nav: ItemDetailNavigation }) => {
   const itemsInfo = useAppStore((s) => s.itemsInfo);
-
-  // Se l'oggetto iniziale è un Base Item astratto, apri di default il suo Livello 1 (es. anvil -> anvil-i)
-  const resolvedInitial = useMemo(() => {
-    const bDef = getBaseItem(initialItem.id);
-    if (bDef && bDef.variantItemIds?.length) {
-      const tier1Id =
-        bDef.variantItemIds.find((v) => v === bDef.id + '-i' || v.endsWith('-i')) ||
-        bDef.variantItemIds[0];
-      if (tier1Id && itemsInfo[tier1Id]) {
-        return itemsInfo[tier1Id];
-      }
-    }
-    return initialItem;
-  }, [initialItem, itemsInfo]);
-
-  const [history, setHistory] = useState<ItemInfo[]>([resolvedInitial]);
-  const [prevInitialId, setPrevInitialId] = useState<string>(initialItem.id);
-
-  if (initialItem.id !== prevInitialId) {
-    setPrevInitialId(initialItem.id);
-    setHistory([resolvedInitial]);
-  }
-
-  const activeItem = history[history.length - 1];
-  const prevItem = history.length > 1 ? history[history.length - 2] : null;
-
-  const navigateTo = (next: ItemInfo) => {
-    setHistory((prev) => [...prev, next]);
-  };
-
-  const handleBack = () => {
-    setHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
-  };
+  const { activeItem, prevItem, historyLength, navigateTo, goBack: handleBack } = nav;
 
   const { t, language } = useTranslation();
   const { glow } = getRarityStyles(activeItem.rarity);
@@ -116,44 +136,7 @@ export const ItemDetailSheet = ({
   }, [variantItems]);
 
   return (
-    <BottomSheet
-      title={displayName}
-      onClose={onClose}
-      bodyClassName="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-8"
-      titleSlot={
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-bold truncate">{displayName}</h2>
-            {import.meta.env.DEV && onOpenOverrides && (
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenOverrides(activeItem.id);
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer"
-                title={t("catalog.editInOverrides")}
-              >
-                <FileJson size={13} />
-                <span>Overrides</span>
-              </button>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <p
-              className={`text-xs font-bold uppercase tracking-wide ${getRarityText(activeItem.rarity)}`}
-            >
-              {getRarityLabel(activeItem.rarity, language)}
-            </p>
-            {activeItem.deprecated && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
-                {t('common.deprecated')}
-              </span>
-            )}
-          </div>
-        </div>
-      }
-    >
+    <>
       {/* ── BARRA CRONOLOGIA NAVIGAZIONE A RITROSO ── */}
       {prevItem && (
         <div className="flex items-center justify-between pb-2 mb-3 border-b border-gray-100 dark:border-gray-800">
@@ -166,7 +149,7 @@ export const ItemDetailSheet = ({
             <span>{t('itemDetail.backTo', { name: getItemName(prevItem, language) })}</span>
           </button>
           <span className="text-[10px] font-mono font-bold text-gray-400">
-            {t('itemDetail.historyStep', { current: history.length, total: history.length })}
+            {t('itemDetail.historyStep', { current: historyLength, total: historyLength })}
           </span>
         </div>
       )}
@@ -369,6 +352,33 @@ export const ItemDetailSheet = ({
           if (it) navigateTo(it);
         }}
       />
+    </>
+  );
+};
+
+export const ItemDetailSheet = ({
+  item: initialItem,
+  onClose,
+  onOpenOverrides,
+}: {
+  item: ItemInfo;
+  refinerLevel?: number;
+  onClose: () => void;
+  onOpenOverrides?: (itemId: string) => void;
+}) => {
+  const { language } = useTranslation();
+  const nav = useItemDetailNavigation(initialItem);
+
+  return (
+    <BottomSheet
+      title={getItemName(nav.activeItem, language)}
+      onClose={onClose}
+      bodyClassName="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-8"
+      titleSlot={
+        <ItemDetailHeader item={nav.activeItem} onClose={onClose} onOpenOverrides={onOpenOverrides} />
+      }
+    >
+      <ItemDetailContent nav={nav} />
     </BottomSheet>
   );
 };

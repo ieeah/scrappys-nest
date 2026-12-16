@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Check, ChevronRight, Lock } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import type { ItemInfo, PassList } from '@/types';
 import { useAppStore } from '@/store';
 import { useTranslation, getItemName } from '@/i18n';
@@ -7,20 +7,12 @@ import { ItemCardFrameV2 } from '@/components/ItemCardFrameV2';
 import { CategoryBadge } from '@/components/CategoryBadge';
 import { OutfitPartBadge } from '@/components/pass/OutfitPartBadge';
 import { CornerBadge } from '@/components/pass/CornerBadge';
-import { Drawer } from '@/components/Drawer';
+import { PassStackDrawer } from '@/components/pass/PassStackDrawer';
 import { getOutfitPart, outfitPartLabelKey, outfitPartFrameClass } from '@/lib/outfitParts';
 import { ItemDetailSheet } from '@/components/ItemDetailSheet';
 import { getTrackName } from '@/lib/rewardPass';
-import { getRarityText } from '@/lib/rarity';
+import { openStackDrawer, type PassRewardItem, type PassStackDrawerState } from '@/lib/passStackDrawer';
 import { cn } from '@/lib/cn';
-
-type PassTrackItem = PassList['tracks'][number];
-type PassRewardItem = NonNullable<PassList['levels'][number]['rewards']>[number];
-type StackDrawerState = {
-  level: number;
-  track: PassTrackItem;
-  rewards: PassRewardItem[];
-};
 
 type PassLevelsGridProps = {
   pass: PassList;
@@ -79,7 +71,7 @@ export const PassLevelsGrid = ({
   const itemsInfo = useAppStore((s) => s.itemsInfo);
   const refinerLevel = useAppStore((s) => s.getRefinerLevel());
   const [detail, setDetail] = useState<ItemInfo | null>(null);
-  const [stackDrawer, setStackDrawer] = useState<StackDrawerState | null>(null);
+  const [stackDrawer, setStackDrawer] = useState<PassStackDrawerState | null>(null);
   const tracks = useMemo(() => pass.tracks.filter((tr) => !hiddenTracks.has(tr.id)), [pass.tracks, hiddenTracks]);
   const levels = useMemo(() => [...pass.levels].sort((a, b) => a.level - b.level), [pass.levels]);
   const nextLevel = Math.min(reached + 1, pass.maxLevel);
@@ -241,7 +233,7 @@ export const PassLevelsGrid = ({
                     key={i}
                     type="button"
                     disabled={!isStack && !info}
-                    onClick={() => (isStack ? setStackDrawer({ level: lvl.level, track, rewards }) : info && setDetail(info))}
+                    onClick={() => (isStack ? setStackDrawer(openStackDrawer(lvl.level, track, rewards)) : info && setDetail(info))}
                     aria-label={
                       isStack
                         ? t('rewardPass.stackShowRewards', { count: rewards.length })
@@ -327,57 +319,7 @@ export const PassLevelsGrid = ({
         );
       })}
 
-      {stackDrawer && (
-        <Drawer
-          from="bottom"
-          title={t('rewardPass.stackDrawerTitle', { level: stackDrawer.level, track: getTrackName(stackDrawer.track, language) })}
-          onClose={() => setStackDrawer(null)}
-        >
-          <div className="space-y-2 pb-4">
-            {stackDrawer.rewards.map((reward, i) => {
-              const info = itemsInfo[reward.itemId];
-              const name = info ? getItemName(info, language) || reward.itemId : reward.itemId;
-              const part = getOutfitPart(info);
-              const partLabel = part ? t(outfitPartLabelKey(part)) : '';
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  disabled={!info}
-                  onClick={() => info && setDetail(info)}
-                  className="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 hover:border-purple-400/60 text-left cursor-pointer disabled:opacity-60 disabled:cursor-default transition-colors active:scale-[0.99]"
-                >
-                  <div className="relative w-12 h-12 shrink-0">
-                    <ItemCardFrameV2
-                      icon={info?.icon}
-                      alt={name}
-                      rarity={info?.rarity}
-                      itemType={info?.item_type}
-                      subcategory={info?.subcategory}
-                      fallbackText={reward.itemId}
-                      thumb
-                      borderRadius={12}
-                      className="w-full h-full bg-[#080a18]"
-                      categoryBadge={<CategoryBadge itemType={info?.item_type} subcategory={info?.subcategory} bare />}
-                      barRightSlot={reward.quantity > 1 ? `×${reward.quantity}` : undefined}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={cn('text-sm font-bold truncate', info?.rarity ? getRarityText(info.rarity) : 'text-gray-900 dark:text-white')}>
-                      {name}
-                    </p>
-                    <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                      {partLabel && <span>{partLabel}</span>}
-                      {reward.quantity > 1 && <span>×{reward.quantity}</span>}
-                    </div>
-                  </div>
-                  {info && <ChevronRight size={16} className="shrink-0 text-gray-400" />}
-                </button>
-              );
-            })}
-          </div>
-        </Drawer>
-      )}
+      {stackDrawer && <PassStackDrawer state={stackDrawer} onChange={setStackDrawer} onClose={() => setStackDrawer(null)} />}
 
       {detail && <ItemDetailSheet item={detail} refinerLevel={refinerLevel} onClose={() => setDetail(null)} />}
     </div>

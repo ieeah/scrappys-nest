@@ -755,7 +755,10 @@ export const it = {
     "inactiveMessage": "Il pass «{name}» non è più disponibile, quindi non è più il tuo pass attivo.",
     "inactiveDescription": "Il livello raggiunto resta salvato.",
     "inactiveOk": "Ho capito",
-    "stackDrawerTitle": "Livello {level} · {track}",
+    "stackDrawerTitle": "Lvl {level} · {track}",
+    "stackBackToList": "Torna alla lista ricompense · Lvl {level}",
+    "stackViewList": "Lista ricompense · Lvl {level}",
+    "stackViewDetail": "Dettaglio: {name}",
     "stackShowRewards": "Mostra tutte le {count} ricompense",
   },
   "raid": {

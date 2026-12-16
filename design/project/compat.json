@@ -26,6 +26,16 @@
       "kind": "page"
     },
     {
+      "path": "Scrappy's Nest - v4 Impostazioni.dc.html",
+      "title": "Scrappy's Nest - v4 Impostazioni",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - v4 Auth.dc.html",
+      "title": "Scrappy's Nest - v4 Auth",
+      "kind": "page"
+    },
+    {
       "path": "ItemCard.dc.html",
       "title": "ItemCard",
       "kind": "component"

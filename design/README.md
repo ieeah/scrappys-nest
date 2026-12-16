@@ -23,27 +23,28 @@ Questa cartella è una copia: in caso di divergenza fa fede l'artifact/Figma. Sn
 | `project/public/`, `project/src/data/` | Copia degli asset/dati referenziati dalle pagine (icone, `items/recipes/passes/skills/traders.json`). Duplicati di quelli del progetto: servono solo perché i percorsi relativi delle pagine restino validi |
 | `project/uploads/` | Design book di riferimento, disegni annotati (`draw-*`) e screenshot della beta (`pasted-*`) |
 | `figma/README.md` | Mappa del file Figma (id, variabili, componenti, mockup, lacune) |
-| `_tools/` | `gen.py` + `data.js`: generatore della pagina Skill tree (vedi sotto) |
+| `_tools/` | Generatori delle pagine Skill tree e Impostazioni (`gen_*.py`); `data.js` = nodi dello Skill tree per Figma |
 
 ## Aprire le pagine
 
 I `.dc.html` richiedono il runtime Claude Design/artifact (`support.js` carica React/Babel da CDN): non si aprono come HTML statico. Per consultarli usare l'artifact collegato, oppure ricaricare la cartella `project/` in un artifact di tipo Design.
 
-## Rigenerare la pagina Skill tree
+## Flusso di lavoro (repo = sorgente)
+
+Il repo è la sorgente di verità; l'artifact Claude Design è la vista derivata. Si modifica in `design/project/` (a mano o con i generatori) e poi si pubblica sull'artifact: nessuna copia manuale in direzione opposta.
+
+Generatori (Python 3, nessuna dipendenza; leggono `project/src/data/skills.json`, scrivono in `project/`):
 
 ```powershell
-cd design/_tools
-Copy-Item ../project/src/data/skills.json .   # gen.py legge skills.json dalla cwd
-python gen.py                                  # scrive skilltree.dc.html nella cwd
+python design/_tools/gen_skilltree.py   # -> "Scrappy's Nest - v4 Skill tree.dc.html"
+python design/_tools/gen_settings.py    # -> "Scrappy's Nest - v4 Impostazioni.dc.html"
 ```
 
-Poi copiare `skilltree.dc.html` in `project/` con il nome `Scrappy's Nest - v4 Skill tree.dc.html`. (`skills.json` copiato in `_tools/` e l'output vanno cancellati/ignorati dopo l'uso.)
+Ogni nuova pagina va aggiunta anche a `project/compat.json` (`pages`).
 
-## Aggiornare lo snapshot
+## Aggiornare lo snapshot (solo se si lavora fuori dal repo)
 
-1. Scaricare da artifact i file cambiati in `project/` (stessa struttura di percorsi).
-2. Aggiornare `figma/README.md` se cambia il file Figma.
-3. Committare le sole modifiche in `design/`.
+Scaricare da artifact i file cambiati in `project/` con gli stessi percorsi.
 
 ## Decisioni di design ancora ipotetiche
 

@@ -36,6 +36,16 @@
       "kind": "page"
     },
     {
+      "path": "Scrappy's Nest - v4 Stati e overlay.dc.html",
+      "title": "Scrappy's Nest - v4 Stati e overlay",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - v4 Catalogo e dettaglio.dc.html",
+      "title": "Scrappy's Nest - v4 Catalogo e dettaglio",
+      "kind": "page"
+    },
+    {
       "path": "ItemCard.dc.html",
       "title": "ItemCard",
       "kind": "component"

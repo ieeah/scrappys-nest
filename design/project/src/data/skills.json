@@ -1,0 +1,1359 @@
+[
+  {
+    "id": "cond_1",
+    "name": {
+      "en": "Used To The Weight",
+      "it": "Abitudine al peso"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "Wearing a shield doesn't slow you down as much.",
+      "it": "Indossare uno scudo non ti rallenta più come prima."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Movement Speed",
+      "it": "Velocità di Movimento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 25,
+      "y": 75
+    },
+    "prerequisiteNodeIds": [],
+    "iconName": "used_to_the_weight.png",
+    "icon": "icons/skills/used_to_the_weight.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_2r",
+    "name": {
+      "en": "Gentle Pressure",
+      "it": "Leggera pressione"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "You make less noise when breaching.",
+      "it": "Fai meno rumore durante gli scassinamenti."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Noise Reduction",
+      "it": "Riduzione Rumore"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "surv_7r",
+      "surv_quick_roll"
+    ],
+    "iconName": "gentle_pressure.png",
+    "icon": "icons/skills/gentle_pressure.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_3l",
+    "name": {
+      "en": "Fight Or Flight",
+      "it": "Fuggi o combatti"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "When you're hurt in combat, regain a fixed amount of stamina. Has a cooldown between uses.",
+      "it": "Quando subisci un ferimento durante un combattimento, recuperi una quantità fissa di energia. Ha un tempo di ricarica tra un utilizzo e l'altro."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Stamina Regeneration",
+      "it": "Rigenerazione Vigore"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "mob_1"
+    ],
+    "iconName": "fight_or_flight.png",
+    "icon": "icons/skills/fight_or_flight.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_3r",
+    "name": {
+      "en": "Proficient Pryer",
+      "it": "Abile ficcanaso"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Breaching doors and containers takes less time.",
+      "it": "Sfondare porte e contenitori richiede meno tempo."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Breach Time Reduction",
+      "it": "Riduzione Tempo Sfondamento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "cond_6c"
+    ],
+    "iconName": "proficient_pryer.png",
+    "icon": "icons/skills/proficient_pryer.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_5c",
+    "name": {
+      "en": "A Little Extra",
+      "it": "Una chicca extra"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "Breaching an object generates resources.",
+      "it": "Scassinare un oggetto genera risorse."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Resource Generation",
+      "it": "Generazione Risorse"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "cond_2r"
+    ],
+    "iconName": "a_little_extra.png",
+    "icon": "icons/skills/a_little_extra.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_5l",
+    "name": {
+      "en": "Downed But Determined",
+      "it": "Crollo ma non mollo"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "When you're downed, it takes longer before you collapse.",
+      "it": "Quando subisci un abbattimento, impieghi più tempo per crollare."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Downed Duration",
+      "it": "Durata a Terra"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "cond_7l",
+      "cond_mules_gallop"
+    ],
+    "iconName": "downed_but_determined.png",
+    "icon": "icons/skills/downed_but_determined.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_6c",
+    "name": {
+      "en": "Loaded Arms",
+      "it": "Braccia piene"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Your equipped weapon has less impact on your encumbrance.",
+      "it": "La tua arma equipaggiata ha un impatto minore sul tuo ingombro."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Encumbrance Reduction",
+      "it": "Riduzione Ingombro"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "cond_7l",
+      "cond_mules_gallop"
+    ],
+    "iconName": "loaded_arms.png",
+    "icon": "icons/skills/loaded_arms.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_6l",
+    "name": {
+      "en": "Turtle Crawl",
+      "it": "Passo di tartaruga"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "While downed, you take less damage.",
+      "it": "Durante un abbattimento, subisci meno danni."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Downed Damage Reduction",
+      "it": "Riduzione Danni a Terra"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "surv_stylish_landing"
+    ],
+    "iconName": "turtle_crawl.png",
+    "icon": "icons/skills/turtle_crawl.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_7l",
+    "name": {
+      "en": "Back On Your Feet",
+      "it": "Di nuovo in piedi"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "When you're critically hurt, your health regenerates until a certain limit.",
+      "it": "Quando subisci lesioni gravi, la tua salute si rigenera fino a un certo limite."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Health Regeneration",
+      "it": "Rigenerazione Salute"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "mob_6c",
+      "cond_vault_n_carry"
+    ],
+    "iconName": "back_on_your_feet.png",
+    "icon": "icons/skills/back_on_your_feet.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "mob_1",
+    "name": {
+      "en": "Nimble Climber",
+      "it": "Arrampicata agile"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "You can climb and vault more quickly.",
+      "it": "Puoi arrampicarti e saltare più velocemente."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Climb and Vault Speed",
+      "it": "Velocità Arrampicata e Scavalcamento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "mob_3l"
+    ],
+    "iconName": "nimble_climber.png",
+    "icon": "icons/skills/nimble_climber.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_2l",
+    "name": {
+      "en": "Marathon Runner",
+      "it": "Maratoneta"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "Moving around costs less stamina.",
+      "it": "Spostarsi richiede meno energia."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Stamina Cost Reduction",
+      "it": "Riduzione Consumo Resistenza"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "mob_7l",
+      "mob_7r"
+    ],
+    "iconName": "marathon_runner.png",
+    "icon": "icons/skills/marathon_runner.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_2r",
+    "name": {
+      "en": "Slip and Slide",
+      "it": "Scivolata liscia"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "You can slide further and faster.",
+      "it": "Puoi scivolare più avanti e più velocemente."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Slide Distance",
+      "it": "Distanza Scivolata"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "mob_5l"
+    ],
+    "iconName": "slip_and_slide.png",
+    "icon": "icons/skills/slip_and_slide.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_3l",
+    "name": {
+      "en": "Youthful Lungs",
+      "it": "Polmoni giovani"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Increases your max stamina.",
+      "it": "Aumenta la tua energia massima."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Max Stamina",
+      "it": "Resistenza Massima"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 50,
+      "y": 75
+    },
+    "prerequisiteNodeIds": [],
+    "iconName": "youthful_lungs.png",
+    "icon": "icons/skills/youthful_lungs.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_3r",
+    "name": {
+      "en": "Sturdy Ankles",
+      "it": "Caviglie coriacee"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "You take less fall damage when falling from a non-lethal height.",
+      "it": "Subisci meno danni da caduta quando cadi da altezze non letali."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Fall Damage Reduction",
+      "it": "Riduzione Danni da Caduta"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "surv_3r"
+    ],
+    "iconName": "sturdy_ankles.png",
+    "icon": "icons/skills/sturdy_ankles.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_5c",
+    "name": {
+      "en": "Crawl Before You Walk",
+      "it": "Striscia prima di camminare"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "When you're downed, you crawl faster.",
+      "it": "Durante un abbattimento, strisci più velocemente."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Movement Speed",
+      "it": "Velocità di Movimento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "cond_5l"
+    ],
+    "iconName": "crawl_before_you_walk.png",
+    "icon": "icons/skills/crawl_before_you_walk.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_5l",
+    "name": {
+      "en": "Effortless Roll",
+      "it": "Schivata facile"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "Dodge Rolls cost less stamina.",
+      "it": "Le schivate costano meno energia."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Stamina Cost Reduction",
+      "it": "Riduzione Costo Vigore"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "mob_7l",
+      "mob_7r"
+    ],
+    "iconName": "effortless_roll.png",
+    "icon": "icons/skills/effortless_roll.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_5r",
+    "name": {
+      "en": "Off The Wall",
+      "it": "Gran salto"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "You can Wall Leap further.",
+      "it": "Puoi effettuare un salto a parete più ampio."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Wall Leap Distance",
+      "it": "Distanza Salto dal Muro"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 50,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "mob_right_back_at_it"
+    ],
+    "iconName": "off_the_wall.png",
+    "icon": "icons/skills/off_the_wall.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_6c",
+    "name": {
+      "en": "Vigorous Vaulter",
+      "it": "Scavalchi e non ti stanchi"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Vaulting is no longer slowed down while exhausted.",
+      "it": "Non si rallenta più mentre si scavalca quando si è esausti."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Climb and Vault Speed",
+      "it": "Velocità di Arrampicata e Scavalcamento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "surv_6r"
+    ],
+    "iconName": "vigorous_vaulter.png",
+    "icon": "icons/skills/vigorous_vaulter.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_6r",
+    "name": {
+      "en": "Ready To Roll",
+      "it": "Momento capriola"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "When falling, your timing window to perform a Recovery Roll is increased.",
+      "it": "Quando cadi, l'intervallo di tempo per eseguire una capriola salvifica aumenta."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Recover Roll Window",
+      "it": "Finestra Capriola di Recupero"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "mob_sure_footed_scrambler"
+    ],
+    "iconName": "ready_to_roll.png",
+    "icon": "icons/skills/ready_to_roll.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_7l",
+    "name": {
+      "en": "Vaults on Vaults on Vaults",
+      "it": "Scavalcate affiatate"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Vaulting no longer costs stamina.",
+      "it": "Scavalcare non costa più energia."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Stamina Cost Reduction",
+      "it": "Riduzione Costo Vigore"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "cond_3l",
+      "mob_6r"
+    ],
+    "iconName": "vaults_on_vaults_on_vaults.png",
+    "icon": "icons/skills/vaults_on_vaults_on_vaults.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "mob_7r",
+    "name": {
+      "en": "Vault Spring",
+      "it": "Scatto salterino"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Lets you jump at the end of a vault.",
+      "it": "Ti permette di saltare dopo aver scavalcato."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Vault Jump",
+      "it": "Salto da Scavalcamento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "cond_3l",
+      "mob_6r"
+    ],
+    "iconName": "vault_spring.png",
+    "icon": "icons/skills/vault_spring.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "surv_1",
+    "name": {
+      "en": "Agile Croucher",
+      "it": "Abbassamento agile"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "Your movement speed while crouching is increased.",
+      "it": "La tua velocità di movimento quando ti abbassi è aumentata."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Movement Speed",
+      "it": "Velocità di movimento"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "mob_3r"
+    ],
+    "iconName": "agile_croucher.png",
+    "icon": "icons/skills/agile_croucher.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_2l",
+    "name": {
+      "en": "Looter's Instincts",
+      "it": "Istinto del saccheggio"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "When searching a container, loot is revealed faster.",
+      "it": "Quando ispezioni un contenitore, il bottino viene rivelato più in fretta."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Loot Speed",
+      "it": "Velocità di saccheggio"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "surv_3r"
+    ],
+    "iconName": "looters_instincts.png",
+    "icon": "icons/skills/looters_instincts.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_3l",
+    "name": {
+      "en": "Silent Scavenger",
+      "it": "Scavatore silenzioso"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "You make less noise when looting.",
+      "it": "Fai meno rumore durante le razzie."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Noise Reduction",
+      "it": "Riduzione rumore"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "surv_2l"
+    ],
+    "iconName": "silent_scavenger.png",
+    "icon": "icons/skills/silent_scavenger.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_3r",
+    "name": {
+      "en": "In-Round Crafting",
+      "it": "Creazione durante un turno"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "Unlocks the ability to field-craft items while topside.",
+      "it": "Sblocca la capacità di creare oggetti sul campo quando sei in Superficie."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Field Crafting",
+      "it": "Fabbricazione sul campo"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 75,
+      "y": 75
+    },
+    "prerequisiteNodeIds": [],
+    "iconName": "in_round_crafting.png",
+    "icon": "icons/skills/in_round_crafting.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_5c",
+    "name": {
+      "en": "Traveling Tinkerer",
+      "it": "Armeggiatore viaggiatore"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "Unlocks additional items to field craft.",
+      "it": "Sblocca oggetti aggiuntivi da creare sul campo."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Field Crafting",
+      "it": "Fabbricazione sul campo"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 75,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "surv_7r",
+      "surv_quick_roll"
+    ],
+    "iconName": "traveling_tinkerer.png",
+    "icon": "icons/skills/traveling_tinkerer.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_5l",
+    "name": {
+      "en": "Broad Shoulders",
+      "it": "Spalle larghe"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Increases the maximum weight you can carry.",
+      "it": "Aumenta il peso massimo che puoi trasportare."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Max Inventory",
+      "it": "Inventario massimo"
+    },
+    "knownValue": [
+      "+2 kg per point"
+    ],
+    "position": {
+      "x": 25,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "cond_7l",
+      "cond_mules_gallop"
+    ],
+    "iconName": "broad_shoulders.png",
+    "icon": "icons/skills/broad_shoulders.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_5r",
+    "name": {
+      "en": "Stubborn Mule",
+      "it": "Mulo testardo"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Your stamina regeneration is less affected by being over-encumbered.",
+      "it": "La rigenerazione della tua energia è meno colpita dal sovraccarico."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Stamina Regeneration",
+      "it": "Rigenerazione resistenza"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "cond_1"
+    ],
+    "iconName": "stubborn_mule.png",
+    "icon": "icons/skills/stubborn_mule.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_6l",
+    "name": {
+      "en": "Looter's Luck",
+      "it": "Saccheggio selvaggio"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "While looting, there's a chance to reveal twice as many items at once.",
+      "it": "Durante un saccheggio, hai la possibilità di rivelare il doppio degli oggetti in una volta sola."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Loot Search Speed",
+      "it": "Velocità di Ricerca Bottino"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 75,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "surv_5c"
+    ],
+    "iconName": "looters_luck.png",
+    "icon": "icons/skills/looters_luck.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_6r",
+    "name": {
+      "en": "Three Deep Breaths",
+      "it": "Tre bei respiri"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "After an ability drains your stamina, you recover more quickly.",
+      "it": "Dopo che un'abilità prosciuga la tua energia, recuperi più in fretta."
+    },
+    "maxPoints": 5,
+    "impactedSkill": {
+      "en": "Stamina Regeneration",
+      "it": "Rigenerazione Resistenza"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "cond_1"
+    ],
+    "iconName": "three_deep_breaths.png",
+    "icon": "icons/skills/three_deep_breaths.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_7l",
+    "name": {
+      "en": "Security Breach",
+      "it": "Scassinamento sicuro"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "Lets you breach Security Lockers.",
+      "it": "Ti permette di sfondare gli armadietti di sicurezza."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Security Breach",
+      "it": "Violazione di Sicurezza"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 20,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_5c",
+      "cond_speedy_mule",
+      "cond_3r"
+    ],
+    "iconName": "security_breach.png",
+    "icon": "icons/skills/security_breach.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "surv_7r",
+    "name": {
+      "en": "Minesweeper",
+      "it": "Cacciamine"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "Mines and explosive deployables can be defused when in close proximity",
+      "it": "Le mine e gli esplosivi schierabili possono essere disinnescati quando si trovano nelle vicinanze."
+    },
+    "maxPoints": 1,
+    "impactedSkill": {
+      "en": "Explosive Defuse",
+      "it": "Disinnesco Esplosivi"
+    },
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "surv_1",
+      "surv_3l"
+    ],
+    "iconName": "minesweeper.png",
+    "icon": "icons/skills/minesweeper.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "cond_vault_n_carry",
+    "name": {
+      "en": "Vault 'n' Carry",
+      "it": "Salta e trasporta"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Lets you vault while holding a carryable.",
+      "it": "Ti permette di scavalcare mentre tieni in mano un oggetto trasportabile."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 55
+    },
+    "prerequisiteNodeIds": [
+      "surv_5r"
+    ],
+    "iconName": "vault_n_carry.png",
+    "icon": "icons/skills/vault_n_carry.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_mules_gallop",
+    "name": {
+      "en": "Mule's Gallop",
+      "it": "Galoppo del mulo"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "Lets you sprint while over-encumbered.",
+      "it": "Ti permette di scattare anche quando trasporti un carico eccessivo."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "mob_6c",
+      "cond_vault_n_carry"
+    ],
+    "iconName": "mules_gallop.png",
+    "icon": "icons/skills/mules_gallop.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "cond_speedy_mule",
+    "name": {
+      "en": "Speedy Mule",
+      "it": "Mulo veloce"
+    },
+    "category": "CONDITIONING",
+    "isMajor": false,
+    "description": {
+      "en": "Reduces the speed penalty when severely over-encumbered.",
+      "it": "Riduce la penalità alla velocità quando si è gravemente sovraccarichi."
+    },
+    "maxPoints": 5,
+    "knownValue": [],
+    "position": {
+      "x": 25,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "surv_5l"
+    ],
+    "iconName": "speedy_mule.png",
+    "icon": "icons/skills/speedy_mule.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "cond_bull_rush",
+    "name": {
+      "en": "Bull Rush",
+      "it": "Carica taurina"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "When your weapon is stowed, allows you to knock back players and ARC while sprinting.",
+      "it": "Quando l'arma è riposta, ti permette di respingere giocatori e ARC mentre scatti."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 30,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_5c",
+      "cond_speedy_mule",
+      "cond_3r"
+    ],
+    "iconName": "bull_rush.png",
+    "icon": "icons/skills/bull_rush.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "cond_weapon_bash",
+    "name": {
+      "en": "Weapon Bash",
+      "it": "Colpo con l'arma"
+    },
+    "category": "CONDITIONING",
+    "isMajor": true,
+    "description": {
+      "en": "Lets you perform a melee attack using your equipped weapon.",
+      "it": "Ti permette di sferrare un attacco corpo a corpo usando l'arma equipaggiata."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 25,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_5c",
+      "cond_speedy_mule",
+      "cond_3r"
+    ],
+    "iconName": "weapon_bash.png",
+    "icon": "icons/skills/weapon_bash.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "mob_sure_footed_scrambler",
+    "name": {
+      "en": "Sure-Footed Scrambler",
+      "it": "Arrampicatore saldo"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "While sprinting, increases the time you can scramble up steep slopes.",
+      "it": "Durante lo scatto, aumenta il tempo a disposizione per scalare pendii ripidi."
+    },
+    "maxPoints": 5,
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 65
+    },
+    "prerequisiteNodeIds": [
+      "mob_3l"
+    ],
+    "iconName": "sure_footed_scrambler.png",
+    "icon": "icons/skills/sure_footed_scrambler.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_right_back_at_it",
+    "name": {
+      "en": "Right Back At It",
+      "it": "Di nuovo in azione"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "Reduces the time to get back up after a heavy landing.",
+      "it": "Riduce il tempo necessario per rialzarsi dopo un atterraggio brusco."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 50,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "mob_7l",
+      "mob_7r"
+    ],
+    "iconName": "right_back_at_it.png",
+    "icon": "icons/skills/right_back_at_it.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_swift_start",
+    "name": {
+      "en": "Swift Start",
+      "it": "Partenza rapida"
+    },
+    "category": "MOBILITY",
+    "isMajor": false,
+    "description": {
+      "en": "Increases the duration of the high speed at the start of a sprint.",
+      "it": "Aumenta la durata dell'alta velocità all'inizio di uno scatto."
+    },
+    "maxPoints": 5,
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 25
+    },
+    "prerequisiteNodeIds": [
+      "mob_2l"
+    ],
+    "iconName": "swift_start.png",
+    "icon": "icons/skills/swift_start.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "mob_in_the_flow",
+    "name": {
+      "en": "In The Flow",
+      "it": "Nel flusso"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Chaining together mobility moves while sprinting increases the speed, and reduces the stamina cost.",
+      "it": "Concatenare mosse di mobilità durante lo scatto aumenta la velocità e riduce il costo in energia."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 50,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_swift_start",
+      "mob_5r",
+      "mob_2r"
+    ],
+    "iconName": "in_the_flow.png",
+    "icon": "icons/skills/in_the_flow.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "mob_wall_run",
+    "name": {
+      "en": "Wall Run",
+      "it": "Corsa sul muro"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Sprinting at a wall allows you to run up it for a few steps.",
+      "it": "Se scatti verso un muro, puoi risalirlo per qualche passo."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 45,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_swift_start",
+      "mob_5r",
+      "mob_2r"
+    ],
+    "iconName": "wall_run.png",
+    "icon": "icons/skills/wall_run.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "mob_sprinting_on_fumes",
+    "name": {
+      "en": "Sprinting On Fumes",
+      "it": "Scatto in riserva"
+    },
+    "category": "MOBILITY",
+    "isMajor": true,
+    "description": {
+      "en": "Stamina never fully drains while sprinting. Any action or damage cancels the skill. Recovery time scales with duration.",
+      "it": "L'energia non si esaurisce mai completamente durante lo scatto. Qualsiasi azione o danno subito annulla l'abilità. Il tempo di recupero varia in base alla durata."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 55,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "mob_swift_start",
+      "mob_5r",
+      "mob_2r"
+    ],
+    "iconName": "sprinting_on_fumes.png",
+    "icon": "icons/skills/sprinting_on_fumes.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "surv_quick_roll",
+    "name": {
+      "en": "Quick Roll",
+      "it": "Rotolata rapida"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "A faster version of the Dodge Roll, at reduced stamina cost. Covers a shorter distance.",
+      "it": "Una versione più veloce della schivata, con un costo di energia ridotto. Copre una distanza minore."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 45
+    },
+    "prerequisiteNodeIds": [
+      "surv_1",
+      "surv_3l"
+    ],
+    "iconName": "quick_roll.png",
+    "icon": "icons/skills/quick_roll.png",
+    "minPointsSpent": 10
+  },
+  {
+    "id": "surv_stylish_landing",
+    "name": {
+      "en": "Stylish Landing",
+      "it": "Atterraggio stiloso"
+    },
+    "category": "SURVIVAL",
+    "isMajor": false,
+    "description": {
+      "en": "You can use the Recovery Roll from higher up.",
+      "it": "Puoi usare la capriola salvifica da una maggiore altezza."
+    },
+    "maxPoints": 5,
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 35
+    },
+    "prerequisiteNodeIds": [
+      "surv_7r",
+      "surv_quick_roll"
+    ],
+    "iconName": "stylish_landing.png",
+    "icon": "icons/skills/stylish_landing.png",
+    "minPointsSpent": 0
+  },
+  {
+    "id": "surv_field_repair",
+    "name": {
+      "en": "Field Repair",
+      "it": "Riparazione sul campo"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "Allows you to repair weapons, shields and gadgets up to 30% durability while in a round.",
+      "it": "Ti permette di riparare armi, scudi e gadget fino al 30% della loro tenuta durante un round."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 80,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "cond_6l",
+      "surv_6l",
+      "cond_5c"
+    ],
+    "iconName": "field_repair.png",
+    "icon": "icons/skills/field_repair.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "surv_nomadic_crafting",
+    "name": {
+      "en": "Nomadic Crafting",
+      "it": "Creazione nomade"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "Allows you to field craft a much wider range of items.",
+      "it": "Ti permette di creare sul campo una gamma molto più ampia di oggetti."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 70,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "cond_6l",
+      "surv_6l",
+      "cond_5c"
+    ],
+    "iconName": "nomadic_crafting.png",
+    "icon": "icons/skills/nomadic_crafting.png",
+    "minPointsSpent": 30
+  },
+  {
+    "id": "surv_road_warrior",
+    "name": {
+      "en": "Road Warrior",
+      "it": "Guerriero della strada"
+    },
+    "category": "SURVIVAL",
+    "isMajor": true,
+    "description": {
+      "en": "Increases the amount of ammo and ARC Powercells looted from ARC, and allows you to recycle at full efficiency while in a round.",
+      "it": "Aumenta la quantità di munizioni e cellule ARC ottenute dagli ARC, e ti permette di riciclare con la massima efficienza durante un round."
+    },
+    "maxPoints": 1,
+    "knownValue": [],
+    "position": {
+      "x": 75,
+      "y": 15
+    },
+    "prerequisiteNodeIds": [
+      "cond_6l",
+      "surv_6l",
+      "cond_5c"
+    ],
+    "iconName": "road_warrior.png",
+    "icon": "icons/skills/road_warrior.png",
+    "minPointsSpent": 30
+  }
+]

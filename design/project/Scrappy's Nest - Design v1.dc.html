@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#05080F;color:#F4F6FA;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#F5A600}a:hover{color:#FFB81C}*{box-sizing:border-box}</style>
+</helmet>
+<section style="display:flex;flex-wrap:wrap;gap:56px 64px;width:2420px;padding:64px;align-items:flex-start">
+
+<div style="flex-basis:100%;display:flex;gap:48px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:40px">
+  <div style="width:560px">
+    <div style="font:500 11px 'JetBrains Mono';letter-spacing:.12em;color:#F5A600">TURNO 1 / DIREZIONE VISIVA</div>
+    <h1 style="font:800 44px/1.05 'Urbanist';text-transform:uppercase;margin:8px 0 12px;letter-spacing:-.01em">Scrappy's Nest<br>Companion</h1>
+    <p style="margin:0;color:#8E98AD;font-size:16px;line-height:1.5">Stesso DNA del design book (blu-notte, crema, ambra, Urbanist/Barlow/Mono), ma più calmo: niente anelli conici o gradienti a riposo, raggi più contenuti, il colore serve solo a dire <em>stato</em> e <em>rarità</em>. Il crema è riservato all'oggetto o alla lista in focus.</p>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:22px">
+      <div style="font:800 20px 'Urbanist';text-transform:uppercase">Mobile — in partita</div>
+      <div style="font:500 11px 'JetBrains Mono';color:#F5A600;letter-spacing:.08em;margin:2px 0 12px">PRESA A UNA MANO · SECONDI, NON MINUTI</div>
+      <div style="color:#8E98AD;font-size:14px;line-height:1.55">Azioni rapide ai bordi bassi: contatori ±, tieni-premuto per completare, radar Raid sempre a portata. Una colonna, un solo livello di dettaglio (bottom sheet). Navigazione flottante a pillola.</div>
+    </div>
+    <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:22px">
+      <div style="font:800 20px 'Urbanist';text-transform:uppercase">Desktop — a tavolino</div>
+      <div style="font:500 11px 'JetBrains Mono';color:#F5A600;letter-spacing:.08em;margin:2px 0 12px">PIANIFICARE · CONFRONTARE · ANALIZZARE</div>
+      <div style="color:#8E98AD;font-size:14px;line-height:1.55">Sidebar fissa, elenco + dettaglio affiancati (master/detail), tabelle dense con ordinamento, mappa grande con pannelli. Lo stesso dato, più contesto visibile insieme invece di più tap.</div>
+    </div>
+  </div>
+</div>
+
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD">A — STASH / INVENTARIO · 3 VARIANTI</div>
+
+<div id="1a" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#1a" style="text-decoration:none;color:#F5A600">1a</a> · Stash mobile — griglia</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="padding:20px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:13px;color:#8E98AD;margin-top:4px">214 materiali mancanti · 8 liste attive</div></div>
+        <div style="height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:8px;white-space:nowrap;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:9px;background:#16B856"></span>Profilo 1</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <div style="flex:1;height:44px;border-radius:12px;background:#0E1322;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;padding:0 14px;color:#8E98AD;font-size:15px">Cerca materiale…</div>
+        <div style="display:flex;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.13);overflow:hidden"><div style="width:44px;display:grid;place-items:center;background:rgba(255,255,255,.08);font:700 13px 'JetBrains Mono'">▦</div><div style="width:44px;display:grid;place-items:center;color:#8E98AD;font:700 13px 'JetBrains Mono'">☰</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;overflow:hidden">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><div style="flex:none;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ c.st }}">{{ c.l }}</div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><div style="flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.14)"><div style="width:58%;height:100%;border-radius:9px;background:#1CA3C8"></div></div><span style="font:700 11px 'JetBrains Mono';color:#8E98AD">58% coperto</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px">
+      <sc-for list="{{ stashM }}" as="it" hint-placeholder-count="6"><div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:8px">
+        <div style="position:relative;aspect-ratio:1;border-radius:8px;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center">
+          <div style="position:absolute;inset:0;background:{{ it.grad }}"></div>
+          <span style="position:relative;font:700 15px 'JetBrains Mono';color:rgba(255,255,255,.5)">{{ it.code }}</span>
+          <div style="position:absolute;left:0;bottom:0;width:18px;height:18px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+        <div style="font:700 12px 'JetBrains Mono';color:{{ it.col }};margin-top:1px">{{ it.q }}</div>
+        <div style="height:3px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:5px"><div style="width:{{ it.w }};height:100%;border-radius:9px;background:#1CA3C8"></div></div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:92px;text-align:center;font:500 11px 'JetBrains Mono';color:#8E98AD;letter-spacing:.06em">TIENI PREMUTO SULL'ICONA PER COMPLETARE</div>
+    <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px;align-items:center">
+      <div style="flex:1;height:56px;border-radius:999px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+        <sc-for list="{{ mnavStash }}" as="n" hint-placeholder-count="4"><div style="padding:8px 12px;border-radius:999px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      </div>
+      <div style="width:56px;height:56px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:800 18px 'Urbanist'">◆</div>
+    </div>
+  </div>
+</div>
+
+<div id="1b" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#1b" style="text-decoration:none;color:#F5A600">1b</a> · Stash mobile — lista con stepper</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="padding:20px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:13px;color:#8E98AD;margin-top:4px">Ordina: per lista · per livello</div></div>
+        <div style="display:flex;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.13);overflow:hidden"><div style="width:44px;display:grid;place-items:center;color:#8E98AD;font:700 13px 'JetBrains Mono'">▦</div><div style="width:44px;display:grid;place-items:center;background:rgba(255,255,255,.08);font:700 13px 'JetBrains Mono'">☰</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;overflow:hidden">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><div style="flex:none;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ c.st }}">{{ c.l }}</div></sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px">
+      <sc-for list="{{ rowsM }}" as="it" hint-placeholder-count="7"><div style="display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border-radius:12px;background:{{ it.rowBg }};color:{{ it.rowFg }};border:1px solid rgba(255,255,255,.1)">
+        <div style="position:relative;width:52px;height:52px;flex:none;border-radius:8px;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center">
+          <div style="position:absolute;inset:0;background:{{ it.grad }}"></div>
+          <span style="position:relative;font:700 14px 'JetBrains Mono';color:rgba(255,255,255,.5)">{{ it.code }}</span>
+          <div style="position:absolute;left:0;bottom:0;width:16px;height:16px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+          <div style="font-size:11px;color:{{ it.rowMuted }};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.bench }}</div>
+          <div style="height:3px;border-radius:9px;background:rgba(128,136,150,.35);margin-top:6px"><div style="width:{{ it.w }};height:100%;border-radius:9px;background:#1CA3C8"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px">
+          <div style="width:36px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';color:{{ it.rowMuted }}">−</div>
+          <div style="min-width:42px;text-align:center;font:700 14px 'JetBrains Mono';color:{{ it.colRow }}">{{ it.q }}</div>
+          <div style="width:36px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono'">+</div>
+        </div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px;align-items:center">
+      <div style="flex:1;height:56px;border-radius:999px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+        <sc-for list="{{ mnavStash }}" as="n" hint-placeholder-count="4"><div style="padding:8px 12px;border-radius:999px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      </div>
+      <div style="width:56px;height:56px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:800 18px 'Urbanist'">◆</div>
+    </div>
+  </div>
+</div>
+
+<div id="1c" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#1c" style="text-decoration:none;color:#F5A600">1c</a> · Stash desktop — tabella + dettaglio</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:14px">
+    <div style="width:232px;flex:none;border-right:1px solid rgba(255,255,255,.13);padding:22px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(8,12,22,.72)">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px 18px"><div style="position:relative;width:28px;height:14px;overflow:hidden;flex:none;"><span style="position:absolute;left:0px;top:-14px;width:28px;height:28px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:5px;top:-9px;width:18px;height:18px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:10px;top:-4px;width:8px;height:8px;border-radius:999px;background:#F5A600"></span></div><div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase">Scrappy's<br>Nest</div></div>
+      <sc-for list="{{ navStash }}" as="n" hint-placeholder-count="9"><div style="height:38px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      <div style="margin-top:auto;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:9px;background:#121829;display:grid;place-items:center;font:700 12px 'JetBrains Mono'">P1</div><div><div style="font-size:13px;font-weight:600">Profilo 1</div><div style="font-size:11px;color:#8E98AD">Salvato in locale</div></div></div>
+    </div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="padding:22px 28px 16px;border-bottom:1px solid rgba(255,255,255,.13);display:flex;align-items:center;gap:20px">
+        <div><div style="font:800 28px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:13px;color:#8E98AD;margin-top:4px">214 materiali mancanti · 58% coperto</div></div>
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+          <div style="width:260px;height:40px;border-radius:10px;background:#0E1322;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;padding:0 14px;color:#8E98AD;font-size:14px">Cerca materiale…</div>
+          <div style="height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;color:#8E98AD">Ordina · per lista ▾</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><div style="height:32px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ c.st }}">{{ c.l }}</div></sc-for>
+      </div>
+      <div style="flex:1;display:flex;min-height:0">
+        <div style="flex:1;min-width:0;padding:0 0 0 28px">
+          <div style="display:grid;grid-template-columns:44px 1.5fr 1.2fr 1.3fr 118px;gap:14px;padding:12px 16px 8px 0;font:500 10px 'JetBrains Mono';letter-spacing:.1em;color:#8E98AD"><span></span><span>OGGETTO</span><span>NECESSARIO PER</span><span>PROGRESSO</span><span style="text-align:right">POSSEDUTI</span></div>
+          <sc-for list="{{ stashRows }}" as="it" hint-placeholder-count="9"><div style="display:grid;grid-template-columns:44px 1.5fr 1.2fr 1.3fr 118px;gap:14px;align-items:center;height:54px;padding:0 16px 0 0;border-top:1px solid rgba(255,255,255,.08);border-radius:0;background:{{ it.rowBg2 }};color:{{ it.rowFg }}">
+            <div style="position:relative;width:40px;height:40px;border-radius:7px;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center;margin-left:6px"><div style="position:absolute;inset:0;background:{{ it.grad }}"></div><span style="position:relative;font:700 12px 'JetBrains Mono';color:rgba(255,255,255,.5)">{{ it.code }}</span><div style="position:absolute;left:0;bottom:0;width:13px;height:13px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>
+            <div><div style="font-size:14px;font-weight:700">{{ it.n }}</div><div style="font-size:11px;color:{{ it.rowMuted }}">{{ it.rarity }}</div></div>
+            <div style="font-size:12px;color:{{ it.rowMuted }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.bench }}</div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:5px;border-radius:9px;background:rgba(128,136,150,.35)"><div style="width:{{ it.w }};height:100%;border-radius:9px;background:#1CA3C8"></div></div><span style="font:700 12px 'JetBrains Mono';color:{{ it.colRow }};width:44px;text-align:right">{{ it.q }}</span></div>
+            <div style="display:flex;justify-content:flex-end;gap:6px"><div style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(128,136,150,.45);display:grid;place-items:center;font:700 15px 'JetBrains Mono'">−</div><div style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(128,136,150,.45);display:grid;place-items:center;font:700 15px 'JetBrains Mono'">+</div></div>
+          </div></sc-for>
+        </div>
+        <div style="width:340px;flex:none;margin:16px 24px 24px 24px;align-self:flex-start;background:#EAE0CE;color:#14161D;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)">
+          <div style="padding:20px">
+            <div style="display:inline-flex;border-radius:4px;overflow:hidden;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase"><span style="background:#3E434F;color:#fff;padding:3px 8px">Materiale</span><span style="background:#16B856;color:#08140C;padding:3px 8px">Non comune</span></div>
+            <div style="font:800 24px 'Urbanist';text-transform:uppercase;margin:10px 0 4px">Batteria</div>
+            <div style="font-size:13px;color:#525663">Usata per alimentare moduli e dispositivi. Riciclabile in componenti elettrici.</div>
+            <div style="display:flex;gap:6px;margin-top:12px"><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;border:1.5px solid #14161D">Refiner Lv 2</span><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;border:1.5px solid #14161D">Mercante</span></div>
+          </div>
+          <div style="background:#D8CEBC;padding:16px 20px 20px;border-top:1px solid rgba(20,22,29,.14)">
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663;margin-bottom:10px">FABBISOGNO PER BANCO</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600">
+              <div style="display:flex;justify-content:space-between"><span>Officina Utility · Lv III</span><span style="font:700 13px 'JetBrains Mono'">4</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Stazione di ricerca · Lv II</span><span style="font:700 13px 'JetBrains Mono'">3</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Spedizione 7 · Fase 3</span><span style="font:700 13px 'JetBrains Mono'">3</span></div>
+            </div>
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663;margin:16px 0 8px">ZONE DI LOOT</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(20,22,29,.1)">Elettrico</span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(20,22,29,.1)">Industriale</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px">
+              <div style="height:44px;border-radius:999px;background:#0C111E;color:#F4F6FA;display:grid;place-items:center;font:700 13px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Pianifica nel raid (+5)</div>
+              <div style="height:44px;border-radius:999px;background:#F5A600;color:#111318;display:flex;align-items:center;justify-content:center;gap:8px;font:700 13px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><span style="width:22px;height:22px;border-radius:4px;background:#14161D;color:#F5A600;display:grid;place-items:center;font:800 11px 'JetBrains Mono'">E</span>Segna completato</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD;margin-top:24px">B — BANCHI &amp; LISTE · 2 VARIANTI</div>
+
+<div id="2a" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#2a" style="text-decoration:none;color:#F5A600">2a</a> · Banchi e liste mobile — card a espansione</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="padding:20px 16px 0">
+      <div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Banchi e liste</div>
+      <div style="display:flex;gap:8px;margin-top:14px;overflow:hidden">
+        <sc-for list="{{ listCats }}" as="c" hint-placeholder-count="4"><div style="flex:none;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ c.st }}">{{ c.l }}</div></sc-for>
+      </div>
+    </div>
+    <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:#EAE0CE;color:#14161D;border-radius:14px;overflow:hidden">
+        <div style="padding:14px 14px 12px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font:700 10px 'JetBrains Mono';background:#14161D;color:#EAE0CE;padding:2px 6px;border-radius:4px">#1</span><span style="font:700 10px 'Urbanist';letter-spacing:.08em;text-transform:uppercase;color:#525663">Banco</span><span style="margin-left:auto;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;color:#0E87A8">Pronto a salire</span></div>
+          <div style="font:800 20px 'Urbanist';text-transform:uppercase;margin:6px 0 10px">Officina Utility</div>
+          <div style="display:flex;gap:4px"><div style="flex:1;height:6px;border-radius:9px;background:#0E87A8"></div><div style="flex:1;height:6px;border-radius:9px;background:linear-gradient(90deg,#0E87A8 62%,#C9BFAE 62%)"></div><div style="flex:1;height:6px;border-radius:9px;background:#C9BFAE"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font:700 11px 'JetBrains Mono';color:#525663"><span>LV 2 → 3</span><span>62%</span></div>
+        </div>
+        <div style="background:#D8CEBC;padding:12px 14px;border-top:1px solid rgba(20,22,29,.14)">
+          <div style="font:700 10px 'Barlow';letter-spacing:.08em;color:#525663;margin-bottom:8px">MATERIALI · LIVELLO 3</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+            <sc-for list="{{ benchMats }}" as="it" hint-placeholder-count="4"><div>
+              <div style="position:relative;aspect-ratio:1;border-radius:7px;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center"><div style="position:absolute;inset:0;background:{{ it.grad }}"></div><span style="position:relative;font:700 13px 'JetBrains Mono';color:rgba(255,255,255,.55)">{{ it.code }}</span><div style="position:absolute;left:0;bottom:0;width:14px;height:14px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>
+              <div style="text-align:center;font:700 11px 'JetBrains Mono';margin-top:4px;color:{{ it.colCream }}">{{ it.q }}</div>
+            </div></sc-for>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <div style="flex:1;height:44px;border-radius:999px;background:#0C111E;color:#F4F6FA;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Dettaglio</div>
+            <div style="flex:1.3;height:44px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Sali al Lv 3</div>
+          </div>
+        </div>
+      </div>
+      <sc-for list="{{ listsM }}" as="l" hint-placeholder-count="3"><div style="border-radius:14px;padding:14px;background:rgba(14,19,34,.88);border:1px {{ l.bd }} {{ l.bdc }};opacity:{{ l.op }}">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font:700 10px 'JetBrains Mono';background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px">{{ l.rank }}</span><span style="font:700 10px 'Urbanist';letter-spacing:.08em;text-transform:uppercase;color:#8E98AD">{{ l.type }}</span><span style="margin-left:auto;font:700 11px 'JetBrains Mono';color:{{ l.sc }}">{{ l.status }}</span></div>
+        <div style="font:800 17px 'Urbanist';text-transform:uppercase;margin:6px 0 8px">{{ l.name }}</div>
+        <div style="height:5px;border-radius:9px;background:rgba(255,255,255,.14)"><div style="width:{{ l.p }};height:100%;border-radius:9px;background:#1CA3C8"></div></div>
+        <div style="font-size:12px;color:#8E98AD;margin-top:7px">{{ l.next }}</div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px;align-items:center">
+      <div style="flex:1;height:56px;border-radius:999px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+        <sc-for list="{{ mnavListe }}" as="n" hint-placeholder-count="4"><div style="padding:8px 12px;border-radius:999px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      </div>
+      <div style="width:56px;height:56px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:800 18px 'Urbanist'">◆</div>
+    </div>
+  </div>
+</div>
+
+<div id="2b" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#2b" style="text-decoration:none;color:#F5A600">2b</a> · Banchi e liste desktop — priorità + dettaglio livelli</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:14px">
+    <div style="width:232px;flex:none;border-right:1px solid rgba(255,255,255,.13);padding:22px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(8,12,22,.72)">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px 18px"><div style="position:relative;width:28px;height:14px;overflow:hidden;flex:none;"><span style="position:absolute;left:0px;top:-14px;width:28px;height:28px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:5px;top:-9px;width:18px;height:18px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:10px;top:-4px;width:8px;height:8px;border-radius:999px;background:#F5A600"></span></div><div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase">Scrappy's<br>Nest</div></div>
+      <sc-for list="{{ navListe }}" as="n" hint-placeholder-count="9"><div style="height:38px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+    </div>
+    <div style="width:376px;flex:none;border-right:1px solid rgba(255,255,255,.13);padding:22px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 4px"><div style="font:800 24px 'Urbanist';text-transform:uppercase">Priorità</div><div style="font:500 11px 'JetBrains Mono';color:#8E98AD">TRASCINA PER ORDINARE</div></div>
+      <div style="display:flex;gap:6px;margin-bottom:4px">
+        <sc-for list="{{ listCats }}" as="c" hint-placeholder-count="4"><div style="height:30px;padding:0 11px;border-radius:999px;display:flex;align-items:center;font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ c.st }}">{{ c.l }}</div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#EAE0CE;color:#14161D"><span style="font:700 14px 'JetBrains Mono';color:#525663">⋮⋮</span><div style="flex:1"><div style="font:800 15px 'Urbanist';text-transform:uppercase">Officina Utility</div><div style="height:4px;border-radius:9px;background:#C9BFAE;margin-top:6px"><div style="width:62%;height:100%;border-radius:9px;background:#0E87A8"></div></div></div><span style="font:700 11px 'JetBrains Mono'">2→3</span></div>
+      <sc-for list="{{ lists }}" as="l" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:rgba(14,19,34,.88);border:1px {{ l.bd }} {{ l.bdc }};opacity:{{ l.op }}"><span style="font:700 14px 'JetBrains Mono';color:#8E98AD">⋮⋮</span><div style="flex:1"><div style="font:800 15px 'Urbanist';text-transform:uppercase">{{ l.name }}</div><div style="height:4px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:6px"><div style="width:{{ l.p }};height:100%;border-radius:9px;background:#1CA3C8"></div></div></div><span style="font:700 11px 'JetBrains Mono';color:#8E98AD">{{ l.rank }}</span></div></sc-for>
+    </div>
+    <div style="flex:1;min-width:0;padding:20px 28px;display:flex;flex-direction:column;gap:14px">
+      <div><div style="font:500 11px 'JetBrains Mono';letter-spacing:.1em;color:#F5A600">BANCO · RANK #1</div><div style="font:800 32px 'Urbanist';text-transform:uppercase;line-height:1.1;margin-top:4px">Officina Utility</div></div>
+      <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:20px 24px">
+        <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-bottom:14px">LIVELLI · OBIETTIVO LV 3</div>
+        <div style="display:flex;align-items:center">
+          <sc-for list="{{ levels }}" as="lv" hint-placeholder-count="4"><div style="display:flex;align-items:center;flex:{{ lv.fl }}">
+            <div style="width:44px;height:44px;flex:none;border-radius:999px;display:grid;place-items:center;font:800 15px 'Urbanist';{{ lv.st }}">{{ lv.l }}</div>
+            <div style="flex:1;height:2px;margin:0 8px;background:{{ lv.line }}"></div>
+          </div></sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;font:500 11px 'JetBrains Mono';color:#8E98AD;margin-top:10px"><span>COMPLETATO</span><span>ATTUALE · 2</span><span>OBIETTIVO · 3</span><span></span></div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex:1.5;background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:20px 24px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">MATERIALI AGGREGATI · LV 2 → 3</span><span style="font:700 12px 'JetBrains Mono';color:#29B6F6">62%</span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+            <sc-for list="{{ benchMats }}" as="it" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(18,24,41,.6)">
+              <div style="position:relative;width:46px;height:46px;flex:none;border-radius:8px;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center"><div style="position:absolute;inset:0;background:{{ it.grad }}"></div><span style="position:relative;font:700 13px 'JetBrains Mono';color:rgba(255,255,255,.5)">{{ it.code }}</span><div style="position:absolute;left:0;bottom:0;width:14px;height:14px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>
+              <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div style="flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.14)"><div style="width:{{ it.w }};height:100%;border-radius:9px;background:#1CA3C8"></div></div><span style="font:700 12px 'JetBrains Mono';color:{{ it.col }}">{{ it.q }}</span></div></div>
+            </div></sc-for>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+          <div style="background:#EAE0CE;color:#14161D;border-radius:14px;padding:14px 18px">
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663;margin-bottom:8px">AZIONI DEL LIVELLO 3</div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:14px"><div style="display:flex;gap:10px"><span style="width:16px;height:16px;border-radius:4px;background:#14161D;color:#EAE0CE;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px">✓</span>Installa le stanze dell'Outpost</div><div style="display:flex;gap:10px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #14161D;flex:none;margin-top:2px"></span>Consegna 1 Condensatore</div></div>
+            <div style="margin-top:12px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;background:rgba(20,22,29,.1);display:inline-block">Richiede Outpost Lvl 2</div>
+          </div>
+          <div style="height:48px;border-radius:999px;background:#F5A600;color:#111318;display:flex;align-items:center;justify-content:center;font:700 13px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Sali al livello 3</div>
+          <div style="height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Vedi nello stash</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD;margin-top:24px">C — MAPPE &amp; LOOT · 2 VARIANTI</div>
+
+<div id="3a" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#3a" style="text-decoration:none;color:#F5A600">3a</a> · Mappa mobile — full-bleed + bottom sheet</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0A1020;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px);background-size:32px 32px,32px 32px,auto"></div>
+    <div style="position:absolute;top:300px;left:0;right:0;text-align:center;font:500 11px 'JetBrains Mono';color:rgba(142,152,173,.6);letter-spacing:.1em">[ LAYER MAPPA TATTICA ]</div>
+    <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4"><div style="position:absolute;left:{{ z.x }};top:{{ z.y }};width:{{ z.s }};height:{{ z.s }};margin:-{{ z.h }} 0 0 -{{ z.h }};border-radius:999px;background:{{ z.bg }};border:1px dashed {{ z.bd }}"></div></sc-for>
+    <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6"><div style="position:absolute;left:{{ p.x }};top:{{ p.y }};width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:999px;background:{{ p.c }};border:2px solid #080C16;box-shadow:{{ p.sh }}"></div></sc-for>
+    <div style="position:absolute;top:16px;left:16px;right:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="height:48px;border-radius:12px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-between;padding:0 16px"><span style="font:800 16px 'Urbanist';text-transform:uppercase">Dam Battlegrounds</span><span style="color:#8E98AD;font-size:12px">▾</span></div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ layers }}" as="l" hint-placeholder-count="4"><div style="height:34px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;background:rgba(14,19,34,.92);{{ l.st }}"><span style="width:8px;height:8px;border-radius:2px;background:{{ l.c }}"></span>{{ l.l }}</div></sc-for>
+      </div>
+    </div>
+    <div style="position:absolute;left:12px;right:12px;bottom:92px;background:#EAE0CE;color:#14161D;border-radius:16px;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.5)">
+      <div style="width:36px;height:4px;border-radius:9px;background:rgba(20,22,29,.25);margin:8px auto 0"></div>
+      <div style="padding:10px 16px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 10px 'Urbanist';letter-spacing:.08em;text-transform:uppercase;color:#525663">Punto di interesse · Alta concentrazione</span></div>
+        <div style="font:800 20px 'Urbanist';text-transform:uppercase;margin:4px 0 8px">Magazzino nord</div>
+        <div style="font-size:13px;color:#525663">Utile per i tuoi mancanti:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span style="font:700 12px 'Barlow';padding:4px 10px;border-radius:999px;background:rgba(20,22,29,.1)">Batteria <span style="font-family:'JetBrains Mono'">×5</span></span><span style="font:700 12px 'Barlow';padding:4px 10px;border-radius:999px;background:rgba(20,22,29,.1)">Cavi elettrici <span style="font-family:'JetBrains Mono'">×8</span></span></div>
+        <div style="height:44px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;margin-top:12px">Aggiungi al piano raid</div>
+      </div>
+    </div>
+    <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px;align-items:center">
+      <div style="flex:1;height:56px;border-radius:999px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+        <sc-for list="{{ mnavMappe }}" as="n" hint-placeholder-count="4"><div style="padding:8px 12px;border-radius:999px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      </div>
+      <div style="width:56px;height:56px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:800 18px 'Urbanist'">◆</div>
+    </div>
+  </div>
+</div>
+
+<div id="3b" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#3b" style="text-decoration:none;color:#F5A600">3b</a> · Mappe desktop — mappa con pannelli</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:14px">
+    <div style="width:232px;flex:none;border-right:1px solid rgba(255,255,255,.13);padding:22px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(8,12,22,.72)">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px 18px"><div style="position:relative;width:28px;height:14px;overflow:hidden;flex:none;"><span style="position:absolute;left:0px;top:-14px;width:28px;height:28px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:5px;top:-9px;width:18px;height:18px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:10px;top:-4px;width:8px;height:8px;border-radius:999px;background:#F5A600"></span></div><div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase">Scrappy's<br>Nest</div></div>
+      <sc-for list="{{ navMappe }}" as="n" hint-placeholder-count="9"><div style="height:38px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+    </div>
+    <div style="flex:1;position:relative;background:#0A1020;overflow:hidden">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px);background-size:40px 40px,40px 40px,auto"></div>
+      <div style="position:absolute;top:390px;left:0;right:0;text-align:center;font:500 11px 'JetBrains Mono';color:rgba(142,152,173,.6);letter-spacing:.1em">[ LAYER MAPPA TATTICA · LEAFLET ]</div>
+      <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4"><div style="position:absolute;left:{{ z.x }};top:{{ z.y }};width:{{ z.s2 }};height:{{ z.s2 }};margin:-{{ z.h2 }} 0 0 -{{ z.h2 }};border-radius:999px;background:{{ z.bg }};border:1px dashed {{ z.bd }}"></div></sc-for>
+      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6"><div style="position:absolute;left:{{ p.x }};top:{{ p.y }};width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:999px;background:{{ p.c }};border:2px solid #080C16;box-shadow:{{ p.sh }}"></div></sc-for>
+      <div style="position:absolute;top:20px;left:20px;width:250px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px">
+        <div><div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-bottom:8px">MAPPA</div>
+          <div style="display:flex;flex-direction:column;gap:2px"><sc-for list="{{ maps }}" as="m" hint-placeholder-count="7"><div style="height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-size:13px;font-weight:600;{{ m.st }}">{{ m.l }}</div></sc-for></div></div>
+        <div><div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-bottom:8px">LAYER</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ layers }}" as="l" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:10px;height:10px;border-radius:2px;background:{{ l.c }}"></span>{{ l.full }}<span style="margin-left:auto;width:30px;height:16px;border-radius:9px;background:{{ l.tg }};position:relative"><span style="position:absolute;top:2px;left:{{ l.kn }};width:12px;height:12px;border-radius:9px;background:#F4F6FA"></span></span></div></sc-for></div></div>
+      </div>
+      <div style="position:absolute;top:20px;right:20px;width:320px;display:flex;flex-direction:column;gap:14px">
+        <div style="background:#EAE0CE;color:#14161D;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+          <div style="padding:16px 18px">
+            <div style="font:700 10px 'Urbanist';letter-spacing:.08em;text-transform:uppercase;color:#525663">Punto di interesse · Alta concentrazione</div>
+            <div style="font:800 22px 'Urbanist';text-transform:uppercase;margin:4px 0 6px">Magazzino nord</div>
+            <div style="font-size:13px;color:#525663">Contenitori industriali ed elettrici. Zona ad alto traffico.</div>
+          </div>
+          <div style="background:#D8CEBC;padding:14px 18px 18px;border-top:1px solid rgba(20,22,29,.14)">
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663;margin-bottom:8px">UTILE PER I TUOI MANCANTI</div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600"><div style="display:flex;justify-content:space-between"><span>Batteria</span><span style="font:700 13px 'JetBrains Mono'">×5</span></div><div style="display:flex;justify-content:space-between"><span>Cavi elettrici</span><span style="font:700 13px 'JetBrains Mono'">×8</span></div><div style="display:flex;justify-content:space-between"><span>Condensatore</span><span style="font:700 13px 'JetBrains Mono'">×2</span></div></div>
+            <div style="height:44px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;margin-top:14px">Aggiungi al piano raid</div>
+          </div>
+        </div>
+        <div style="background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">PIANO RAID</span><span style="font:700 12px 'JetBrains Mono';color:#29B6F6">3/7</span></div>
+          <div style="height:4px;border-radius:9px;background:rgba(255,255,255,.14);margin:8px 0 12px"><div style="width:43%;height:100%;border-radius:9px;background:#1CA3C8"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px"><div style="display:flex;gap:10px"><span style="width:16px;height:16px;border-radius:4px;background:#1CA3C8;color:#04141A;display:grid;place-items:center;font-size:11px;flex:none">✓</span><span style="color:#8E98AD;text-decoration:line-through">Tessuto resistente ×10</span></div><div style="display:flex;gap:10px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #8E98AD;flex:none"></span>Batteria ×5</div><div style="display:flex;gap:10px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #8E98AD;flex:none"></span>Cavi elettrici ×8</div></div>
+        </div>
+      </div>
+      <div style="position:absolute;left:20px;bottom:20px;display:flex;gap:16px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 16px;font:700 11px 'JetBrains Mono'"><span style="color:#EF5350">■ ALTA</span><span style="color:#F5A600">■ MEDIA</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD;margin-top:24px">D — PROFILO &amp; PROGRESSI · 2 VARIANTI</div>
+
+<div id="4a" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4a" style="text-decoration:none;color:#F5A600">4a</a> · Profilo mobile — progressi a schede</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="padding:20px 16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:56px;height:56px;border-radius:14px;background:#121829;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font:800 18px 'Urbanist'">P1</div>
+        <div style="flex:1"><div style="font:800 24px 'Urbanist';text-transform:uppercase;line-height:1">Profilo 1</div><div style="font-size:13px;color:#8E98AD;margin-top:3px">Salvato in locale · 3 profili</div></div>
+        <div style="height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Cambia</div>
+      </div>
+      <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">ALBERO DELLE ABILITÀ</span><span style="font:700 12px 'JetBrains Mono'">79 / 84 PA</span></div>
+        <div style="display:flex;justify-content:space-around;margin-top:14px">
+          <sc-for list="{{ branches }}" as="b" hint-placeholder-count="3"><div style="text-align:center"><div style="width:48px;height:48px;border-radius:999px;display:grid;place-items:center;font:800 16px 'Urbanist';margin:0 auto 6px;{{ b.st }}">{{ b.n }}</div><div style="font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;color:{{ b.c }}">{{ b.l }}</div></div></sc-for>
+        </div>
+      </div>
+      <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">COLLEZIONI · 111 / 206</div>
+        <sc-for list="{{ colls }}" as="c" hint-placeholder-count="3"><div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>{{ c.l }}</span><span style="font:700 12px 'JetBrains Mono';color:#8E98AD">{{ c.q }}</span></div><div style="height:5px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:6px"><div style="width:{{ c.w }};height:100%;border-radius:9px;background:{{ c.c }}"></div></div></div></sc-for>
+      </div>
+      <div style="background:#EAE0CE;color:#14161D;border-radius:14px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663">REWARD PASS ATTIVO</span><span style="font:700 12px 'JetBrains Mono'">34 / 60</span></div>
+        <div style="font:800 18px 'Urbanist';text-transform:uppercase;margin:4px 0 10px">Frozen Trail</div>
+        <div style="height:6px;border-radius:9px;background:#C9BFAE"><div style="width:57%;height:100%;border-radius:9px;background:#0E87A8"></div></div>
+      </div>
+      <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">SPEDIZIONE IN CORSO</div><div style="font:800 16px 'Urbanist';text-transform:uppercase;margin-top:3px">Fase 3 di 6 · Assemblaggio</div></div>
+        <div style="display:flex;gap:4px"><span style="width:8px;height:20px;border-radius:2px;background:#1CA3C8"></span><span style="width:8px;height:20px;border-radius:2px;background:#1CA3C8"></span><span style="width:8px;height:20px;border-radius:2px;background:#F5A600"></span><span style="width:8px;height:20px;border-radius:2px;background:rgba(255,255,255,.18)"></span><span style="width:8px;height:20px;border-radius:2px;background:rgba(255,255,255,.18)"></span><span style="width:8px;height:20px;border-radius:2px;background:rgba(255,255,255,.18)"></span></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px;align-items:center">
+      <div style="flex:1;height:56px;border-radius:999px;background:rgba(14,19,34,.92);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+        <sc-for list="{{ mnavProfilo }}" as="n" hint-placeholder-count="4"><div style="padding:8px 12px;border-radius:999px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      </div>
+      <div style="width:56px;height:56px;border-radius:999px;background:#F5A600;color:#111318;display:grid;place-items:center;font:800 18px 'Urbanist'">◆</div>
+    </div>
+  </div>
+</div>
+
+<div id="4b" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4b" style="text-decoration:none;color:#F5A600">4b</a> · Profilo desktop — dashboard progressi</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:14px">
+    <div style="width:232px;flex:none;border-right:1px solid rgba(255,255,255,.13);padding:22px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(8,12,22,.72)">
+      <div style="display:flex;align-items:center;gap:10px;padding:0 6px 18px"><div style="position:relative;width:28px;height:14px;overflow:hidden;flex:none;"><span style="position:absolute;left:0px;top:-14px;width:28px;height:28px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:5px;top:-9px;width:18px;height:18px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:10px;top:-4px;width:8px;height:8px;border-radius:999px;background:#F5A600"></span></div><div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase">Scrappy's<br>Nest</div></div>
+      <sc-for list="{{ navProfilo }}" as="n" hint-placeholder-count="9"><div style="height:38px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+    </div>
+    <div style="flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:16px"><div style="width:52px;height:52px;border-radius:14px;background:#121829;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font:800 17px 'Urbanist'">P1</div><div><div style="font:800 28px 'Urbanist';text-transform:uppercase;line-height:1">Profilo 1 — Progressi</div><div style="font-size:13px;color:#8E98AD;margin-top:4px">Panoramica di tutto ciò che stai tracciando</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 18px"><div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">{{ k.l }}</div><div style="font:700 30px 'JetBrains Mono';margin-top:6px;color:{{ k.c }}">{{ k.v }}</div><div style="font-size:12px;color:#8E98AD;margin-top:2px">{{ k.s }}</div></div></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr 300px;gap:14px;flex:1;min-height:0">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:18px 20px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">ALBERO DELLE ABILITÀ</span><span style="font:700 12px 'JetBrains Mono'">79 / 84 PA · 5 liberi</span></div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><sc-for list="{{ branches }}" as="b" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px"><span style="width:100px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;color:{{ b.c }}">{{ b.l }}</span><div style="flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12)"><div style="width:{{ b.w }};height:100%;border-radius:9px;background:{{ b.c }}"></div></div><span style="font:700 12px 'JetBrains Mono';width:28px;text-align:right">{{ b.n }}</span></div></sc-for></div>
+          </div>
+          <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:18px 20px;flex:1">
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-bottom:12px">SPEDIZIONE · FASE 3 DI 6</div>
+            <div style="display:flex;gap:6px"><sc-for list="{{ phases }}" as="ph" hint-placeholder-count="6"><div style="flex:1"><div style="height:6px;border-radius:9px;background:{{ ph.c }}"></div><div style="font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;color:#8E98AD;margin-top:6px">{{ ph.l }}</div></div></sc-for></div>
+            <div style="font-size:13px;color:#8E98AD;margin-top:14px;line-height:1.5">Finestra di partenza tra <span style="font:700 13px 'JetBrains Mono';color:#F4F6FA">3g 14h</span>. Streak consecutive: <span style="font:700 13px 'JetBrains Mono';color:#F4F6FA">2</span>.</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:18px 20px">
+            <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-bottom:12px">COLLEZIONI · 111 / 206</div>
+            <div style="display:flex;flex-direction:column;gap:14px"><sc-for list="{{ colls }}" as="c" hint-placeholder-count="3"><div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>{{ c.l }}</span><span style="font:700 12px 'JetBrains Mono';color:#8E98AD">{{ c.q }}</span></div><div style="height:5px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:6px"><div style="width:{{ c.w }};height:100%;border-radius:9px;background:{{ c.c }}"></div></div></div></sc-for></div>
+          </div>
+          <div style="background:#EAE0CE;color:#14161D;border-radius:14px;padding:18px 20px;flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663">REWARD PASS ATTIVO</span><span style="font:700 12px 'JetBrains Mono'">34 / 60</span></div>
+            <div style="font:800 22px 'Urbanist';text-transform:uppercase;margin:4px 0 12px">Frozen Trail</div>
+            <div style="height:6px;border-radius:9px;background:#C9BFAE"><div style="width:57%;height:100%;border-radius:9px;background:#0E87A8"></div></div>
+            <div style="font-size:13px;color:#525663;margin-top:12px">Prossima ricompensa — Livello 35 · traccia Premium</div>
+          </div>
+        </div>
+        <div style="background:#0E1322;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+          <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD">PROFILI LOCALI</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ profiles }}" as="p" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;{{ p.st }}"><span style="width:8px;height:8px;border-radius:9px;background:{{ p.c }}"></span><span style="font-size:14px;font-weight:600">{{ p.n }}</span></div></sc-for></div>
+          <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#8E98AD;margin-top:6px">MODULI ATTIVI</div>
+          <div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ modules }}" as="m" hint-placeholder-count="5"><div style="display:flex;align-items:center;font-size:13px">{{ m.l }}<span style="margin-left:auto;width:32px;height:18px;border-radius:9px;background:{{ m.tg }};position:relative"><span style="position:absolute;top:2px;left:{{ m.kn }};width:14px;height:14px;border-radius:9px;background:#F4F6FA"></span></span></div></sc-for></div>
+          <div style="margin-top:auto;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Esporta backup JSON</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = {c:'139,149,165',u:'22,184,86',r:'29,143,225',e:'217,30,133',l:'245,166,0'};
+    const RN = {c:'Comune',u:'Non comune',r:'Raro',e:'Epico',l:'Leggendario'};
+    const mk = (n,code,r,have,need,bench,sel) => ({
+      n,code,rarity:RN[r],bench,q:have+'/'+need,
+      bc:'rgba('+R[r]+',.65)',grad:'linear-gradient(to top, rgba('+R[r]+',.3), transparent 58%)',tri:'rgb('+R[r]+')',
+      w:Math.min(100,have/need*100)+'%',
+      col: have>=need?'#29B6F6':have===0?'#EF5350':'#F4F6FA',
+      colRow: sel?'#0E87A8':(have>=need?'#29B6F6':have===0?'#EF5350':'#F4F6FA'),
+      colCream: have>=need?'#0E87A8':have===0?'#B71C1C':'#14161D',
+      rowBg: sel?'#EAE0CE':'rgba(14,19,34,.88)', rowBg2: sel?'#EAE0CE':'transparent',
+      rowFg: sel?'#14161D':'#F4F6FA', rowMuted: sel?'#525663':'#8E98AD'
+    });
+    const stashRows = [
+      mk('Batteria','BT','u',5,10,'Officina Utility III · +2 altri',true),
+      mk('Tessuto resistente','TR','u',10,10,'Banchetto Basics'),
+      mk('Componenti meccanici avanzati','CM','r',0,2,'Officina Utility III'),
+      mk('Acceleratore magnetico','AM','e',1,2,'Armeria IV'),
+      mk('Condensatore','CD','r',4,6,'Stazione di ricerca II · +1'),
+      mk('Bacche di candela','BC','u',3,5,'Banchetto Basics'),
+      mk('Cavi elettrici','CE','c',12,20,'Officina Utility III'),
+      mk('Plastica rinforzata','PR','c',7,15,'Spedizione 7 · Fase 3'),
+      mk('Rottami metallici','RM','c',38,50,'Armeria IV · +3 altri'),
+    ];
+    const stash = stashRows.map(i => ({...i}));
+    const nav = (act, labels) => labels.map(l => ({l, st: l===act ? 'color:#fff;border:1.5px solid #fff' : 'color:#8E98AD;border:1.5px solid transparent'}));
+    const dNav = ['Stash','Banchi e liste','Raid plan','Collezioni','Skill tree','Reward pass','Spedizioni','Mappe','Catalogo','Impostazioni'];
+    const mNav = ['Stash','Liste','Mappe','Profilo'];
+    const pill = (items, act) => items.map(l => ({l, st: l===act ? 'background:rgba(255,255,255,.1);color:#fff;border:1.5px solid #fff' : 'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)'}));
+    const cats = [{l:'Tutti',st:'background:rgba(255,255,255,.1);color:#fff;border:1.5px solid #fff'},{l:'Mancanti',st:'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)'},{l:'Nel piano',st:'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)'},{l:'Materiali',st:'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)'},{l:'Moduli',st:'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)'}];
+    const L = (rank,type,name,p,status,sc,next,dashed) => ({rank,type,name,p,status,sc,next,bd:dashed?'dashed':'solid',bdc:dashed?'rgba(245,166,0,.4)':'rgba(255,255,255,.13)',op:dashed?.8:1});
+    const lists = [
+      L('#2','Banco','Stazione di ricerca','30%','1 → 2','#8E98AD','Prossimo: 12 materiali · 2 azioni'),
+      L('#3','Spedizione','Spedizione 7','48%','Fase 3/6','#F5A600','Prossima fase: consegna Plastica ×15'),
+      L('#4','Progetto','Banchetto Basics','72%','Quasi pronto','#29B6F6','Mancano 2 Bacche di candela'),
+      L('#5','Personalizzata','Loadout rosso','10%','Inattiva','#F5A600','Disattivata · non conta nello stash',true),
+    ];
+    const listCats = pill(['Tutte','Banchi','Progetti','Spedizioni'],'Tutte');
+    const benchMats = [mk('Batteria','BT','u',5,10,''),mk('Cavi elettrici','CE','c',12,12,''),mk('Condensatore','CD','r',4,6,''),mk('Componenti meccanici avanzati','CM','r',0,2,'')];
+    const lv = (l,st,line,fl) => ({l,st,line,fl});
+    const done='background:#1CA3C8;color:#04141A', cur='background:#EAE0CE;color:#14161D;border:2px solid #fff', tgt='border:2px dashed #F5A600;color:#F5A600', off='border:1.5px solid rgba(255,255,255,.2);color:#8E98AD';
+    const levels = [lv('I',done,'#1CA3C8',1),lv('II',cur,'linear-gradient(90deg,#EAE0CE 0 50%,#F5A600 50% 100%)',1),lv('III',tgt,'rgba(255,255,255,.14)',1),lv('IV',off,'transparent',0.01)];
+    const pins = [
+      {x:'28%',y:'30%',c:'#F5A600',sh:'0 0 0 4px rgba(245,166,0,.25)'},{x:'62%',y:'22%',c:'#EF5350',sh:'0 0 0 4px rgba(239,83,80,.25)'},{x:'48%',y:'44%',c:'#29B6F6',sh:'0 0 0 4px rgba(41,182,246,.25)'},
+      {x:'74%',y:'52%',c:'#F5A600',sh:'0 0 0 4px rgba(245,166,0,.25)'},{x:'22%',y:'56%',c:'#EF5350',sh:'0 0 0 4px rgba(239,83,80,.25)'},{x:'56%',y:'62%',c:'#16B856',sh:'0 0 0 4px rgba(22,184,86,.25)'},
+    ];
+    const zones = [
+      {x:'62%',y:'22%',s:'150px',h:'75px',s2:'260px',h2:'130px',bg:'rgba(239,83,80,.16)',bd:'rgba(239,83,80,.5)'},
+      {x:'28%',y:'30%',s:'120px',h:'60px',s2:'210px',h2:'105px',bg:'rgba(245,166,0,.14)',bd:'rgba(245,166,0,.5)'},
+      {x:'22%',y:'56%',s:'110px',h:'55px',s2:'200px',h2:'100px',bg:'rgba(239,83,80,.14)',bd:'rgba(239,83,80,.5)'},
+      {x:'74%',y:'52%',s:'100px',h:'50px',s2:'180px',h2:'90px',bg:'rgba(245,166,0,.12)',bd:'rgba(245,166,0,.5)'},
+    ];
+    const on = 'rgba(255,255,255,.1);color:#fff;border:1.5px solid #fff', offs = 'color:#8E98AD;border:1.5px solid rgba(255,255,255,.18)';
+    const layers = [
+      {l:'Loot',full:'Zone di loot',c:'#EF5350',st:'color:#fff;border:1.5px solid #fff',tg:'#F5A600',kn:'16px'},
+      {l:'POI',full:'Punti di interesse',c:'#F5A600',st:'color:#fff;border:1.5px solid #fff',tg:'#F5A600',kn:'16px'},
+      {l:'Uscite',full:'Estrazioni',c:'#16B856',st:offs,tg:'rgba(255,255,255,.2)',kn:'2px'},
+      {l:'ARC',full:'Nemici ARC',c:'#29B6F6',st:offs,tg:'rgba(255,255,255,.2)',kn:'2px'},
+    ];
+    const maps = ['Dam Battlegrounds','Spaceport','Buried City','Blue Gate','Stella Montis'].map((l,i)=>({l,st:i===0?'background:rgba(255,255,255,.1);color:#fff':'color:#8E98AD'}));
+    const branches = [
+      {l:'Condizionamento',n:28,w:'78%',c:'#00E65B',st:'background:#00E65B;color:#080C16'},
+      {l:'Mobilità',n:36,w:'100%',c:'#F5B800',st:'background:#F5B800;color:#080C16'},
+      {l:'Sopravvivenza',n:15,w:'42%',c:'#F01E1E',st:'background:#F01E1E;color:#fff'},
+    ].map(b=>({...b,c:b.c==='#F01E1E'?'#FF5A5A':b.c}));
+    const colls = [{l:'Blueprint',q:'62 / 91',w:'68%',c:'#3B82F6'},{l:'Design e arredi',q:'40 / 101',w:'40%',c:'#D91E85'},{l:'Stencil armi',q:'9 / 14',w:'64%',c:'#F5A600'}];
+    const kpis = [
+      {l:'MATERIALI MANCANTI',v:'214',s:'su 8 liste attive',c:'#F4F6FA'},
+      {l:'STASH COPERTO',v:'58%',s:'+6% nell\'ultima sessione',c:'#29B6F6'},
+      {l:'COLLEZIONI',v:'111',s:'su 206 collezionabili',c:'#F4F6FA'},
+      {l:'PUNTI ABILITÀ',v:'79',s:'84 disponibili · 5 liberi',c:'#F5A600'},
+    ];
+    const phases = ['Asm. 1','Asm. 2','Asm. 3','Asm. 4','Dona','Registra'].map((l,i)=>({l,c:i<2?'#1CA3C8':i===2?'#F5A600':'rgba(255,255,255,.16)'}));
+    const profiles = [{n:'Profilo 1',c:'#16B856',st:'background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3)'},{n:'Profilo 2',c:'#8E98AD',st:'border:1px solid rgba(255,255,255,.1)'},{n:'Squadra · condiviso',c:'#8E98AD',st:'border:1px solid rgba(255,255,255,.1)'}];
+    const modules = [['Raid plan',1],['Spedizioni',1],['Reward pass',1],['Role maker',0],['Mappe',1]].map(([l,o])=>({l,tg:o?'#F5A600':'rgba(255,255,255,.2)',kn:o?'16px':'2px'}));
+    return {
+      stashM:stash.slice(0,6),rowsM:stashRows.slice(0,7),listsM:lists.slice(0,3),
+      stash,stashRows,cats,lists,listCats,benchMats,levels,pins,zones,layers,maps,branches,colls,kpis,phases,profiles,modules,
+      navStash:nav('Stash',dNav),navListe:nav('Banchi e liste',dNav),navMappe:nav('Mappe',dNav),navProfilo:nav('Impostazioni',dNav),
+      mnavStash:pill(mNav,'Stash'),mnavListe:pill(mNav,'Liste'),mnavMappe:pill(mNav,'Mappe'),mnavProfilo:pill(mNav,'Profilo'),
+    };
+  }
+}
+</script>
+</body>
+</html>

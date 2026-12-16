@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Urbanist:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#05080F;color:#F4F6FA;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#F5A600}a:hover{color:#FFB81C}*{box-sizing:border-box}</style>
+</helmet>
+<section style="display:flex;flex-wrap:wrap;gap:56px 64px;width:2840px;padding:64px;align-items:flex-start">
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD">V4 · STASH CON DATI E IMMAGINI REALI · CARD OGGETTO = ItemCardFrameV2 A SPIGOLI DRITTI</div>
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+
+<div id="4a" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4a" style="text-decoration:none">4a</a> · Desktop — aggregata, lista</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:4px">
+    <div style="width:220px;flex:none;border-right:1px solid rgba(255,255,255,.1);padding:22px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase;padding:0 10px 20px">Scrappy's<br>Nest</div>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="0"><div style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      <div style="margin-top:auto;height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:#8E98AD"><span style="font:700 13px 'JetBrains Mono'">«</span>Riduci</div>
+    </div>
+    <div style="flex:1;min-width:0;padding:26px 32px 0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="font:800 30px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:14px;color:#8E98AD"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">6</b> liste · <b style="color:#F4F6FA">58%</b> coperto · <b style="color:#29B6F6">3 pronte a salire</b></div></div>
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 14px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Aggregata</div><div style="height:30px;padding:0 14px;display:flex;align-items:center;color:#8E98AD">Per banco</div></div></div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:22px;margin-top:16px;border-bottom:1px solid rgba(255,255,255,.1)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="0"><div style="padding:0 0 10px;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ t.st }}">{{ t.l }}</div></sc-for><div style="margin-left:auto;padding:0 0 8px;font-size:14px;color:#8E98AD;width:200px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:6px">Cerca…</div></div>
+      <div style="flex:1;min-height:0;overflow:hidden;margin:0 -32px">
+        <sc-for list="{{ rowsD }}" as="it" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:14px;height:88px;border-bottom:1px solid rgba(255,255,255,.07);background:{{ it.rowBg }};color:{{ it.rowFg }};opacity:{{ it.op }};padding:0 32px;margin:0">
+          <div style="width:64px;height:64px;flex:none;border:2px solid {{ it.hex }};background:{{ it.bg }};background-color:#0B1020;display:flex;align-items:center;justify-content:center"><img src="{{ it.icon }}" alt="" style="max-width:85%;max-height:85%;object-fit:contain"></div>
+          <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;flex:none;background:url({{ it.cat }}) center / contain no-repeat;opacity:.8"></div><span style="font-size:18px;font-weight:700">{{ it.n }}</span><span style="display:{{ it.tlShow }};flex:none;white-space:nowrap;padding:1px 6px;border:1px solid {{ it.tlc }};font:700 9px 'Urbanist';letter-spacing:.05em;text-transform:uppercase">{{ it.tl }}</span></div><div style="font-size:14px;color:{{ it.mu }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.serve }}</div></div>
+          <div style="width:100px;height:4px;background:{{ it.track }}"><div style="width:{{ it.w }};height:100%;background:#1CA3C8"></div></div>
+          <div style="width:88px;text-align:right;font:500 13px 'JetBrains Mono';color:{{ it.mu }}"><span style="font:700 26px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</span>/{{ it.need }}</div>
+          <div style="display:flex;gap:4px"><div style="width:30px;height:30px;border:1px solid {{ it.bd }};display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-radius:2px">−</div><div style="width:30px;height:30px;border:1px solid {{ it.bd }};display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-radius:2px">+</div></div>
+        </div></sc-for>
+      </div>
+    </div>
+    <div style="width:330px;flex:none;background:#EAE0CE;color:#14161D;display:flex;flex-direction:column">
+      <div style="padding:26px 24px 8px"><div style="display:flex;gap:14px;align-items:center"><div style="width:96px;flex:none"><dc-import name="ItemCard" item="{{ selCard }}" hint-size="96px,96px"></dc-import><div style="margin-top:6px;display:inline-block;padding:2px 8px;border:1px solid #16B856;font:700 10px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;white-space:nowrap">Refiner Lv 1</div></div><div><div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663">MATERIALE RAFFINATO · NON COMUNE</div><div style="font:800 24px/1.05 'Urbanist';text-transform:uppercase;margin-top:4px">Componenti elettrici</div></div></div></div>
+      <div style="padding:14px 24px;background:#D8CEBC;flex:1;margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663">SERVE A</span><span style="font:700 12px 'JetBrains Mono'">9 TOTALI · 3 POSSEDUTI</span></div>
+        <div style="margin-top:4px"><sc-for list="{{ selServe }}" as="s" hint-placeholder-count="0"><div style="display:flex;justify-content:space-between;align-items:center;height:42px;border-bottom:1px solid rgba(20,22,29,.14);font-size:14px;font-weight:600"><span>{{ s.l }}</span><span style="font:700 14px 'JetBrains Mono'">{{ s.n }}</span></div></sc-for></div>
+        <div style="font:700 11px 'Barlow';letter-spacing:.08em;color:#525663;margin:18px 0 6px">FABBRICAZIONE</div>
+        <div style="font-size:14px;font-weight:600">Rifinitore Lv 1 · fabbricabile ora</div>
+        <div style="font-size:13px;color:#525663;margin-top:4px">Valore 640</div>
+      </div>
+      <div style="padding:16px 24px 24px;background:#D8CEBC;display:flex;flex-direction:column;gap:8px">
+        <div style="height:44px;border:1.5px solid #14161D;border-radius:999px;display:grid;place-items:center;font:700 13px 'Urbanist';letter-spacing:.06em;text-transform:uppercase">Pianifica nel raid (+6)</div>
+        <div style="height:48px;background:#F5A600;color:#111318;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 13px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><span style="width:22px;height:22px;background:#14161D;color:#F5A600;display:grid;place-items:center;font:800 11px 'JetBrains Mono';border-radius:3px">E</span>Segna completato</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="4b" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4b" style="text-decoration:none">4b</a> · Desktop — aggregata, griglia (nuova)</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:4px">
+    <div style="width:220px;flex:none;border-right:1px solid rgba(255,255,255,.1);padding:22px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase;padding:0 10px 20px">Scrappy's<br>Nest</div>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="0"><div style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      <div style="margin-top:auto;height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:#8E98AD"><span style="font:700 13px 'JetBrains Mono'">«</span>Riduci</div>
+    </div>
+    <div style="flex:1;min-width:0;padding:26px 32px 0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="font:800 30px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:14px;color:#8E98AD"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">6</b> liste · <b style="color:#F4F6FA">58%</b> coperto</div></div>
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 14px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Aggregata</div><div style="height:30px;padding:0 14px;display:flex;align-items:center;color:#8E98AD">Per banco</div></div></div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:22px;margin-top:16px;border-bottom:1px solid rgba(255,255,255,.1)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="0"><div style="padding:0 0 10px;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ t.st }}">{{ t.l }}</div></sc-for></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));justify-content:start;gap:14px;padding:18px 0;align-content:start;flex:1;overflow:hidden">
+        <sc-for list="{{ gridD }}" as="it" hint-placeholder-count="0"><div style="min-width:0;border:1.5px solid {{ it.hex40 }};background:#0E1322;padding:8px;display:flex;flex-direction:column;gap:6px;opacity:{{ it.op }}">
+          <dc-import name="ItemCard" item="{{ it.card }}" hint-size="100%,130px"></dc-import>
+          <div style="text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+          <div style="text-align:center;font:700 11px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}/{{ it.need }}</div>
+          <div style="display:flex;border:1px solid rgba(255,255,255,.2);height:30px"><div style="width:30px;display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-right:1px solid rgba(255,255,255,.2)">−</div><div style="flex:1;display:grid;place-items:center;font:700 13px 'JetBrains Mono'">{{ it.have }}</div><div style="width:30px;display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-left:1px solid rgba(255,255,255,.2)">+</div></div>
+        </div></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="4c" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4c" style="text-decoration:none">4c</a> · Desktop — per banco</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:4px">
+    <div style="width:220px;flex:none;border-right:1px solid rgba(255,255,255,.1);padding:22px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase;padding:0 10px 20px">Scrappy's<br>Nest</div>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="0"><div style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      <div style="margin-top:auto;height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:#8E98AD"><span style="font:700 13px 'JetBrains Mono'">«</span>Riduci</div>
+    </div>
+    <div style="flex:1;min-width:0;padding:26px 32px 0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="font:800 30px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:14px;color:#8E98AD"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">6</b> liste · <b style="color:#F4F6FA">58%</b> coperto</div></div>
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 14px;display:flex;align-items:center;color:#8E98AD">Aggregata</div><div style="height:30px;padding:0 14px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Per banco</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;flex:1;min-height:0;overflow:hidden">
+        <sc-for list="{{ colsD }}" as="col" hint-placeholder-count="0"><div style="display:flex;flex-direction:column">
+          <sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="0"><div style="padding-top:18px">
+            <div style="display:flex;align-items:baseline;gap:10px"><div style="font:800 17px 'Urbanist';text-transform:uppercase">{{ g.name }}</div><div style="font:700 11px 'JetBrains Mono';color:#8E98AD">{{ g.lv }}</div><div style="margin-left:auto;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:{{ g.sc }}">{{ g.status }}</div></div>
+            <div style="display:flex;gap:3px;margin:7px 0 2px"><sc-for list="{{ g.segs }}" as="sg" hint-placeholder-count="0"><div style="flex:1;height:3px;background:{{ sg.bg }}"></div></sc-for></div>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:12px;height:50px;border-bottom:1px solid rgba(255,255,255,.07);opacity:{{ it.op }}">
+              <div style="width:36px;height:36px;flex:none;border:2px solid {{ it.hex }};background:{{ it.bg }};background-color:#0B1020;display:flex;align-items:center;justify-content:center"><img src="{{ it.icon }}" alt="" style="max-width:85%;max-height:85%;object-fit:contain"></div>
+              <div style="flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+              <div style="width:70px;text-align:right;font:500 12px 'JetBrains Mono';color:#8E98AD"><span style="font:700 19px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</span>/{{ it.need }}</div>
+              <div style="display:flex;gap:4px"><div style="width:28px;height:28px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font:700 14px 'JetBrains Mono';border-radius:2px">−</div><div style="width:28px;height:28px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font:700 14px 'JetBrains Mono';border-radius:2px">+</div></div>
+            </div></sc-for>
+          </div></sc-for>
+        </div></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="4g" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4g" style="text-decoration:none">4g</a> · Desktop — per banco, griglia</div>
+  <div style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:4px">
+    <div style="width:220px;flex:none;border-right:1px solid rgba(255,255,255,.1);padding:22px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase;padding:0 10px 20px">Scrappy's<br>Nest</div>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="0"><div style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+      <div style="margin-top:auto;height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:#8E98AD"><span style="font:700 13px 'JetBrains Mono'">«</span>Riduci</div>
+    </div>
+    <div style="flex:1;min-width:0;padding:26px 32px 0;display:flex;flex-direction:column;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="font:800 30px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="font-size:14px;color:#8E98AD"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">6</b> liste · <b style="color:#F4F6FA">58%</b> coperto</div></div>
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 14px;display:flex;align-items:center;color:#8E98AD">Aggregata</div><div style="height:30px;padding:0 14px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Per banco</div></div></div>
+      </div>
+      <sc-for list="{{ gridGroupsD }}" as="g" hint-placeholder-count="0"><div style="padding-top:20px">
+        <div style="display:flex;align-items:baseline;gap:10px"><div style="font:800 18px 'Urbanist';text-transform:uppercase">{{ g.name }}</div><div style="font:700 11px 'JetBrains Mono';color:#8E98AD">{{ g.lv }}</div><div style="margin-left:14px;display:flex;gap:3px;width:160px;align-self:center"><sc-for list="{{ g.segs }}" as="sg" hint-placeholder-count="0"><div style="flex:1;height:3px;background:{{ sg.bg }}"></div></sc-for></div><div style="margin-left:auto;font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:{{ g.sc }}">{{ g.status }}</div></div>
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px">
+          <sc-for list="{{ g.cells }}" as="it" hint-placeholder-count="0"><div style="min-width:0;border:1.5px solid {{ it.hex40 }};background:#0E1322;padding:8px;display:flex;flex-direction:column;gap:6px;opacity:{{ it.op }}">
+            <dc-import name="ItemCard" item="{{ it.card }}" hint-size="100%,120px"></dc-import>
+            <div style="text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+            <div style="display:flex;border:1px solid rgba(255,255,255,.2);height:30px"><div style="width:30px;display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-right:1px solid rgba(255,255,255,.2)">−</div><div style="flex:1;display:grid;place-items:center;font:500 12px 'JetBrains Mono';color:#8E98AD"><span><b style="font:700 14px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</b>/{{ it.need }}</span></div><div style="width:30px;display:grid;place-items:center;font:700 15px 'JetBrains Mono';border-left:1px solid rgba(255,255,255,.2)">+</div></div>
+          </div></sc-for>
+        </div>
+      </div></sc-for>
+    </div>
+  </div>
+</div>
+
+<div style="flex-basis:100%;font:500 12px 'JetBrains Mono';letter-spacing:.12em;color:#8E98AD;margin-top:16px">STASH · MOBILE</div>
+
+<div id="4d" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4d" style="text-decoration:none">4d</a> · Mobile — aggregata, lista</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;z-index:20;font:700 15px 'Barlow';pointer-events:none"><span>9:41</span><span style="width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;padding:1px"><span style="display:block;width:80%;height:100%;background:currentColor;border-radius:1px"></span></span></div><div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:currentColor;z-index:20;pointer-events:none"></div>
+    <div style="padding:58px 16px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="display:flex;gap:8px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 10px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Aggregata</div><div style="height:30px;padding:0 10px;display:flex;align-items:center;color:#8E98AD">Banco</div></div></div></div>
+      <div style="font-size:13px;color:#8E98AD;margin-top:6px"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">58%</b> coperto · <b style="color:#29B6F6">3 pronte</b></div>
+      <div style="height:3px;background:rgba(255,255,255,.14);margin-top:12px"><div style="width:58%;height:100%;background:#1CA3C8"></div></div>
+      <div style="display:flex;gap:18px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden"><sc-for list="{{ tabsM }}" as="t" hint-placeholder-count="0"><div style="flex:none;padding:0 0 9px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ t.st }}">{{ t.l }}</div></sc-for></div>
+    </div>
+    <div style="padding:0 16px">
+      <sc-for list="{{ rowsM }}" as="it" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:12px;height:70px;border-bottom:1px solid rgba(255,255,255,.07);background:{{ it.rowBg }};color:{{ it.rowFg }};padding:0 16px;margin:0 -16px;opacity:{{ it.op }}">
+        <div style="width:48px;height:48px;flex:none;border:2px solid {{ it.hex }};background:{{ it.bg }};background-color:#0B1020;display:flex;align-items:center;justify-content:center"><img src="{{ it.icon }}" alt="" style="max-width:85%;max-height:85%;object-fit:contain"></div>
+        <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div><div style="font-size:11px;color:{{ it.mu }};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.serveS }}</div></div>
+        <div style="display:flex;align-items:center"><div style="width:34px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';color:{{ it.mu }}">−</div><div style="min-width:52px;text-align:center;font:500 12px 'JetBrains Mono';color:{{ it.mu }}"><span style="font:700 20px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</span>/{{ it.need }}</div><div style="width:34px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono'">+</div></div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:16px;right:96px;bottom:44px;height:64px;background:rgba(14,19,34,.96);border:1px solid rgba(255,255,255,.18);border-radius:32px;display:flex;align-items:center;gap:6px;padding:0 8px"><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;background:#F5A600;color:#111318;border-radius:999px">Nel piano</div><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase">Filtri</div><div style="width:46px;height:46px;display:grid;place-items:center;font:800 18px 'Urbanist'">⋯</div></div>
+    <div style="position:absolute;right:16px;bottom:44px;width:64px;height:64px;border-radius:999px;background:#14161D;border:1.5px solid #14161D;display:grid;place-items:center"><div style="position:relative;width:34px;height:17px;overflow:hidden;flex:none"><span style="position:absolute;left:0;top:-17px;width:34px;height:34px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:6px;top:-11px;width:22px;height:22px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:12px;top:-5px;width:10px;height:10px;border-radius:999px;background:#F5A600"></span></div></div>
+  </div>
+</div>
+
+<div id="4e" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4e" style="text-decoration:none">4e</a> · Mobile — aggregata, griglia</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;z-index:20;font:700 15px 'Barlow';pointer-events:none"><span>9:41</span><span style="width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;padding:1px"><span style="display:block;width:80%;height:100%;background:currentColor;border-radius:1px"></span></span></div><div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:currentColor;z-index:20;pointer-events:none"></div>
+    <div style="padding:58px 16px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="display:flex;gap:8px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 10px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Aggregata</div><div style="height:30px;padding:0 10px;display:flex;align-items:center;color:#8E98AD">Banco</div></div></div></div>
+      <div style="font-size:13px;color:#8E98AD;margin-top:6px"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">58%</b> coperto</div>
+      <div style="height:3px;background:rgba(255,255,255,.14);margin-top:12px"><div style="width:58%;height:100%;background:#1CA3C8"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px">
+      <sc-for list="{{ gridM }}" as="it" hint-placeholder-count="0"><div style="min-width:0;border:1.5px solid {{ it.hex40 }};background:#0E1322;padding:8px;display:flex;flex-direction:column;gap:6px">
+        <dc-import name="ItemCard" item="{{ it.card }}" hint-size="100%,150px"></dc-import>
+        <div style="text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+        <div style="text-align:center;font:700 11px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}/{{ it.need }}</div>
+        <div style="display:flex;border:1px solid rgba(255,255,255,.2);height:44px"><div style="width:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';border-right:1px solid rgba(255,255,255,.2)">−</div><div style="flex:1;display:grid;place-items:center;font:700 15px 'JetBrains Mono'">{{ it.have }}</div><div style="width:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';border-left:1px solid rgba(255,255,255,.2)">+</div></div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:114px;text-align:center;font:500 10px 'JetBrains Mono';letter-spacing:.06em;color:#8E98AD">TIENI PREMUTO SULL'ICONA PER COMPLETARE</div>
+    <div style="position:absolute;left:16px;right:96px;bottom:44px;height:64px;background:rgba(14,19,34,.96);border:1px solid rgba(255,255,255,.18);border-radius:32px;display:flex;align-items:center;gap:6px;padding:0 8px"><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;background:#F5A600;color:#111318;border-radius:999px">Nel piano</div><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase">Filtri</div><div style="width:46px;height:46px;display:grid;place-items:center;font:800 18px 'Urbanist'">⋯</div></div>
+    <div style="position:absolute;right:16px;bottom:44px;width:64px;height:64px;border-radius:999px;background:#14161D;border:1.5px solid #14161D;display:grid;place-items:center"><div style="position:relative;width:34px;height:17px;overflow:hidden;flex:none"><span style="position:absolute;left:0;top:-17px;width:34px;height:34px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:6px;top:-11px;width:22px;height:22px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:12px;top:-5px;width:10px;height:10px;border-radius:999px;background:#F5A600"></span></div></div>
+  </div>
+</div>
+
+<div id="4f" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4f" style="text-decoration:none">4f</a> · Mobile — per banco</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;z-index:20;font:700 15px 'Barlow';pointer-events:none"><span>9:41</span><span style="width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;padding:1px"><span style="display:block;width:80%;height:100%;background:currentColor;border-radius:1px"></span></span></div><div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:currentColor;z-index:20;pointer-events:none"></div>
+    <div style="padding:58px 16px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="display:flex;gap:8px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 10px;display:flex;align-items:center;color:#8E98AD">Aggregata</div><div style="height:30px;padding:0 10px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Banco</div></div></div></div>
+      <div style="font-size:13px;color:#8E98AD;margin-top:6px"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">58%</b> coperto</div>
+    </div>
+    <div style="padding:0 16px">
+      <sc-for list="{{ groupsM }}" as="g" hint-placeholder-count="0"><div style="padding-top:16px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font:800 17px 'Urbanist';text-transform:uppercase">{{ g.name }}</div><div style="font:700 11px 'JetBrains Mono';color:#8E98AD">{{ g.lv }}</div></div>
+        <div style="font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:{{ g.sc }};margin-top:2px">{{ g.status }}</div>
+        <div style="display:flex;gap:3px;margin:7px 0 2px"><sc-for list="{{ g.segs }}" as="sg" hint-placeholder-count="0"><div style="flex:1;height:3px;background:{{ sg.bg }}"></div></sc-for></div>
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:12px;height:60px;border-bottom:1px solid rgba(255,255,255,.07);opacity:{{ it.op }}">
+          <div style="width:64px;height:64px;flex:none;border:2px solid {{ it.hex }};background:{{ it.bg }};background-color:#0B1020;display:flex;align-items:center;justify-content:center"><img src="{{ it.icon }}" alt="" style="max-width:85%;max-height:85%;object-fit:contain"></div>
+          <div style="flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+          <div style="display:flex;align-items:center"><div style="width:34px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';color:#8E98AD">−</div><div style="min-width:50px;text-align:center;font:500 12px 'JetBrains Mono';color:#8E98AD"><span style="font:700 19px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</span>/{{ it.need }}</div><div style="width:34px;height:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono'">+</div></div>
+        </div></sc-for>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:16px;right:96px;bottom:44px;height:64px;background:rgba(14,19,34,.96);border:1px solid rgba(255,255,255,.18);border-radius:32px;display:flex;align-items:center;gap:6px;padding:0 8px"><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;background:#F5A600;color:#111318;border-radius:999px">Nel piano</div><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase">Filtri</div><div style="width:46px;height:46px;display:grid;place-items:center;font:800 18px 'Urbanist'">⋯</div></div>
+    <div style="position:absolute;right:16px;bottom:44px;width:64px;height:64px;border-radius:999px;background:#14161D;border:1.5px solid #14161D;display:grid;place-items:center"><div style="position:relative;width:34px;height:17px;overflow:hidden;flex:none"><span style="position:absolute;left:0;top:-17px;width:34px;height:34px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:6px;top:-11px;width:22px;height:22px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:12px;top:-5px;width:10px;height:10px;border-radius:999px;background:#F5A600"></span></div></div>
+  </div>
+</div>
+<div id="4h" style="display:flex;flex-direction:column;gap:12px">
+  <div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#4h" style="text-decoration:none">4h</a> · Mobile — per banco, griglia</div>
+  <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:28px">
+    <div style="position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;z-index:20;font:700 15px 'Barlow';pointer-events:none"><span>9:41</span><span style="width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;padding:1px"><span style="display:block;width:80%;height:100%;background:currentColor;border-radius:1px"></span></span></div><div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:currentColor;z-index:20;pointer-events:none"></div>
+    <div style="padding:58px 16px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:800 26px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div><div style="display:flex;gap:8px;align-items:center"><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 14px 'JetBrains Mono'"><div style="width:32px;height:30px;display:grid;place-items:center;background:#EAE0CE;color:#14161D">▦</div><div style="width:32px;height:30px;display:grid;place-items:center;color:#8E98AD">☰</div></div><div style="display:flex;border:1px solid rgba(255,255,255,.2);font:700 10px 'Urbanist';letter-spacing:.06em;text-transform:uppercase"><div style="height:30px;padding:0 10px;display:flex;align-items:center;color:#8E98AD">Aggregata</div><div style="height:30px;padding:0 10px;display:flex;align-items:center;background:#EAE0CE;color:#14161D">Banco</div></div></div></div>
+      <div style="font-size:13px;color:#8E98AD;margin-top:6px"><b style="color:#F4F6FA">214</b> mancanti · <b style="color:#F4F6FA">58%</b> coperto</div>
+    </div>
+    <div style="display:flex;gap:20px;margin:14px 0 0;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden">
+      <sc-for list="{{ bancoTabs }}" as="t" hint-placeholder-count="0"><div style="flex:none;display:flex;align-items:baseline;gap:6px;padding:0 0 9px;font:700 11px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ t.st }}">{{ t.l }}<span style="font:700 10px 'JetBrains Mono';color:#EF5350">{{ t.n }}</span></div></sc-for>
+    </div>
+    <div style="padding:0 16px">
+      <sc-for list="{{ gridGroupsM }}" as="g" hint-placeholder-count="0"><div style="padding-top:16px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font:800 17px 'Urbanist';text-transform:uppercase">{{ g.name }}</div><div style="font:700 11px 'JetBrains Mono';color:#8E98AD">{{ g.lv }}</div></div>
+        <div style="font:700 11px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:{{ g.sc }};margin-top:2px">{{ g.status }}</div>
+        <div style="display:flex;gap:3px;margin:7px 0 10px"><sc-for list="{{ g.segs }}" as="sg" hint-placeholder-count="0"><div style="flex:1;height:3px;background:{{ sg.bg }}"></div></sc-for></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <sc-for list="{{ g.cells }}" as="it" hint-placeholder-count="0"><div style="min-width:0;border:1.5px solid {{ it.hex40 }};background:#0E1322;padding:8px;display:flex;flex-direction:column;gap:6px;opacity:{{ it.op }}">
+            <dc-import name="ItemCard" item="{{ it.card }}" hint-size="100%,150px"></dc-import>
+            <div style="text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+            <div style="display:flex;border:1px solid rgba(255,255,255,.2);height:44px"><div style="width:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';border-right:1px solid rgba(255,255,255,.2)">−</div><div style="flex:1;display:grid;place-items:center;font:500 12px 'JetBrains Mono';color:#8E98AD"><span><b style="font:700 16px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</b>/{{ it.need }}</span></div><div style="width:44px;display:grid;place-items:center;font:700 18px 'JetBrains Mono';border-left:1px solid rgba(255,255,255,.2)">+</div></div>
+          </div></sc-for>
+        </div>
+      </div></sc-for>
+    </div>
+    <div style="position:absolute;left:16px;right:96px;bottom:44px;height:64px;background:rgba(14,19,34,.96);border:1px solid rgba(255,255,255,.18);border-radius:32px;display:flex;align-items:center;gap:6px;padding:0 8px"><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;background:#F5A600;color:#111318;border-radius:999px">Nel piano</div><div style="flex:1;height:46px;display:grid;place-items:center;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase">Filtri</div><div style="width:46px;height:46px;display:grid;place-items:center;font:800 18px 'Urbanist'">⋯</div></div>
+    <div style="position:absolute;right:16px;bottom:44px;width:64px;height:64px;border-radius:999px;background:#14161D;border:1.5px solid #14161D;display:grid;place-items:center"><div style="position:relative;width:34px;height:17px;overflow:hidden;flex:none"><span style="position:absolute;left:0;top:-17px;width:34px;height:34px;border-radius:999px;border:2px solid #F4F6FA;box-sizing:border-box"></span><span style="position:absolute;left:6px;top:-11px;width:22px;height:22px;border-radius:999px;border:2px solid rgba(244,246,250,.5);box-sizing:border-box"></span><span style="position:absolute;left:12px;top:-5px;width:10px;height:10px;border-radius:999px;background:#F5A600"></span></div></div>
+  </div>
+</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { m: null };
+  componentDidMount() { this.setState({ m: this.__data() }); }
+  // Dati incorporati (stesso contenuto di v4-data.js): evita l'import dinamico, che nel viewer non si risolve per le pagine non-entry.
+  __data() {
+const H={common:'#6C6C6C',uncommon:'#26BF57',rare:'#00A8F2',epic:'#CC3099',legendary:'#ffc600',amplified:'#f59e0b'};
+const RAR={common:'Comune',uncommon:'Non comune',rare:'Raro',epic:'Epico',legendary:'Leggendario',amplified:'Amplificato'};
+const RAW=`battery|Batteria|uncommon|Topside Material
+durable-cloth|Tessuto resistente|uncommon|Refined Material
+magnetic-accelerator|Acceleratore Magnetico|epic|Refined Material
+candleberries|Baccandele|rare|Nature
+mechanical-components|Componenti meccanici|uncommon|Refined Material
+advanced-mechanical-components|Componenti meccanici avanzati|rare|Refined Material
+electrical-components|Componenti elettrici|uncommon|Refined Material
+advanced-electrical-components|Componenti elettrici avanzati|rare|Refined Material
+metal-parts|Componenti metallici|common|Basic Material
+plastic-parts|Componenti plastici|common|Basic Material
+rubber-parts|Componenti di gomma|common|Basic Material
+fabric|Tessuto|common|Basic Material
+wires|Cavi|uncommon|Topside Material
+arc-motion-core|Nucleo di movimento ARC|rare|Topside Material
+industrial-battery|Batteria industriale|rare|Recyclable
+arc-powercell|Cella di energia ARC|common|Topside Material
+mini-pump|Mini pompa|uncommon|Recyclable
+calculator|Calcolatrice|rare|Topside Material
+planks|Tavole|common|Basic Material
+battered-paperback|Tascabile rovinato|common|Research Item
+sheet-metal|Lamina di metallo|common|Basic Material
+arc-alloy|Lega ARC|uncommon|Topside Material
+chemicals|Sostanze chimiche|common|Basic Material
+crude-explosives|Esplosivi grezzi|uncommon|Refined Material
+damaged-heat-sink|Dissipatore di calore danneggiato|rare|Recyclable
+snitch-scanner|Scanner Snitch|uncommon|Recyclable
+toaster|Tostapane|rare|Recyclable
+fireball-burner|Bruciatore palla di fuoco|uncommon|Recyclable
+steel-cable|Cavo d'acciaio|rare|Recyclable
+cable-stripper|Spella-filo|uncommon|Topside Material
+rusted-gear|Ingranaggio arrugginito|rare|Recyclable
+sentinel-part|Nucleo di fuoco della sentinella|rare|Recyclable
+radial-press|Pressa radiale|epic|Topside Material
+emperor-modulator|Modulatore dell'Imperatore|legendary|Topside Material
+raider-logbook|Diario di bordo del Raider|uncommon|Research Item
+skulker-targeter|Mirino Skulker|uncommon|Recyclable
+rusted-tools|Strumenti arrugginiti|rare|Recyclable
+wasp-driver|Driver di vespa|rare|Recyclable
+camera|Fotocamera base|uncommon|Quick Use
+bantam|Bantam I|uncommon|Weapon
+harmonica|Armonica|uncommon|Quick Use
+grappling-hook|Rampino|uncommon|Quick Use
+stiletto|Stiletto I|uncommon|Weapon
+anvil-iv|Incudine IV|rare|Weapon
+raider-tokens|Raider Tokens|common|Currency
+train-whistle-backpack-attachment|Train Whistle (Attacco zaino)|common|Cosmetic
+steamwright-backpack|Steamwright (Zaino)|common|Cosmetic
+caposta-outfit|Caposta (Outfit)|common|Outfits
+whistle-bundle-backpack-charm|Whistle Bundle (Ciondolo)|common|Cosmetic
+choo-choo-emote|Choo-Choo (Emote)|common|Cosmetic
+advanced-camera-blueprint|Progetto Fotocamera avanzata|legendary|Blueprint|advanced-camera
+angled-grip-ii-recipe|Progetto Impugnatura angolata II|legendary|Blueprint|angled-grip-ii
+anvil-recipe|Progetto Incudine|legendary|Blueprint|anvil
+aphelion-rifle-blueprint|Progetto Aphelion|legendary|Blueprint|aphelion-rifle
+banjo-blueprint|Progetto Banjo|legendary|Blueprint|banjo
+bantam-blueprint|Progetto Bantam|legendary|Blueprint|bantam
+barricade-kit-recipe|Progetto kit barricata|legendary|Blueprint|barricade-kit
+alpine-wardrobe-design|Design guardaroba alpino|epic|Design|alpine-wardrobe
+archive-floor-lamp-design|Design lampada da terra archivio|epic|Design|archive-floor-lamp
+barstool-design|Design sgabello da bar|common|Design|barstool
+battered-aviary-table-design|Design tavolo voliera malconcio|rare|Design|battered-aviary-table
+battered-bureau-sofa-design|Design divano da ufficio malconcio|uncommon|Design|battered-bureau-sofa
+battered-den-bed-design|Design letto tana malconcio|common|Design|battered-den-bed
+bulwark-stencil|Bulwark Stencil|legendary|Stencil
+cerulean-stencil|Cerulean Stencil|rare|Stencil
+dragons-breath-stencil|Dragon's Breath Stencil|legendary|Stencil
+empyrean-stencil|Empyrean Stencil|epic|Stencil
+fortuna-stencil|Fortuna Stencil|epic|Stencil
+garnet-stencil|Garnet Stencil|uncommon|Stencil
+amplification-module-mk-i|Modulo di amplificazione MK. I|amplified|Topside Material
+amplification-module-mk-ii|Modulo di amplificazione MK. II|amplified|Topside Material
+amplification-module-mk-iii|Modulo di amplificazione MK. III|amplified|Topside Material
+amplification-module-mk-iv|Modulo di amplificazione MK. IV|amplified|Topside Material
+fried-motherboard|Scheda madre fritta|rare|Recyclable
+leaper-pulse-unit|Unità a impulso Leaper|epic|Recyclable
+motor|Motore|rare|Recyclable
+arc-circuitry|Circuiti ARC|rare|Topside Material
+bombardier-cell|Cella del bombardiere|epic|Recyclable
+epoxy-bucket|Secchio di resina epossidica|rare|Recyclable
+hand-drill|Trapano manuale|rare|Topside Material
+laser-level|Livella laser|epic|Topside Material
+insulation-roll|Rotolo isolante|epic|Recyclable
+differential-microphone|Microfono differenziale|rare|Recyclable
+exodus-technical-handbook|Manuale tecnico dell'Esodo|rare|Research Item
+bully-fragmenter|Frammentatore Bully|epic|Recyclable
+thermal-shaker|Agitatore termico|epic|Recyclable
+arc-data-module|Modulo dati ARC|epic|Research Item
+frigate-inductor|Induttore di Fregata|legendary|Topside Material`;
+const ITEMS={};
+RAW.split('\n').forEach(l=>{const [id,name,rarity,type,file]=l.split('|');ITEMS[id]={id,name,rarity,type,file:file||id}});
+const CAT={'Basic Material':'material','Refined Material':'material','Topside Material':'material','Recyclable':'material','Nature':'nature','Research Item':'research-item','Blueprint':'blueprint','Design':'design','Stencil':'stencil','Weapon':'weapon','Quick Use':'utility','Cosmetic':'outfit','Outfits':'outfit','Currency':'misc'};
+const AMP='linear-gradient(to top, #F08524 0% 8%, #B46624 8% 16%, #894F26 16% 24%, #693E25 24% 32%, #563427 32%, #1C1A25 100%)';
+const GRID="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M11 0h2v8h-2zM11 16h2v8h-2zM0 11h8v2H0zM16 11h8v2h-8z" fill="rgb(133 149 177 / 0.18)"/><path d="M11 8h2v3h3v2h-3v3h-2v-3H8v-3h3z" fill="rgb(133 149 177 / 0.58)"/></svg>')+"\")";
+const hexOf=(r)=>H[r]||H.common;
+const bgOf=(it)=>{const hex=hexOf(it.rarity);if(it.rarity==='amplified')return AMP;if(it.type==='Blueprint')return 'url(public/blueprint-bg.jpg) center / cover no-repeat, #0a0f1e';if(it.type==='Design')return `radial-gradient(circle at 0% 100%, ${hex}45 0%, transparent 82%), ${GRID} center / 24px 24px repeat, #182336`;return `radial-gradient(circle at 0% 100%, ${hex}40 0%, transparent 85%)`};
+const get=(id)=>ITEMS[id];
+const card=(id,o={})=>{const it=ITEMS[id];const hex=hexOf(it.rarity);return {id,name:it.name,hex,rarity:it.rarity,rarLabel:RAR[it.rarity],type:it.type,
+  icon:'public/icons/items/'+it.file+'.webp',cat:'public/icons/categories/'+(CAT[it.type]||'misc')+'.webp',bg:bgOf(it),
+  arc:(it.rarity==='amplified'||it.type==='Blueprint')?'none':'block',qty:o.qty||'',tl:o.tl||'',tlShow:o.tl?'block':'none',tlc:o.tlc||'#16B856',
+  doneShow:o.done?'flex':'none'}};
+const S=(id,have,need,serve,o={})=>({id,have,need,serve,done:have>=need,...o});
+const STASH=[
+  S('snitch-scanner',1,6,[['Postazione di Funzionalità · Lv 2',6]],{tl:'Refiner',tlc:'#16B856'}),
+  S('radial-press',0,3,[['Banco delle armi · Lv 4',3]]),
+  S('magnetic-accelerator',1,3,[['Banco delle armi · Lv 4',3]],{tl:'Refiner Lv 3',tlc:'#f59e0b'}),
+  S('emperor-modulator',0,1,[['Banco delle armi · Lv 4',1]]),
+  S('electrical-components',3,9,[['Postazione di Funzionalità · Lv 2',5],['Scorte di crafting',4]],{tl:'Refiner Lv 1',tlc:'#16B856'}),
+  S('arc-motion-core',2,5,[['Rifinitore · Lv 2',5]]),
+  S('fireball-burner',5,8,[['Rifinitore · Lv 2',8]]),
+  S('cable-stripper',0,3,[['Avamposto · Lv 2',3]]),
+  S('sheet-metal',12,20,[['Avamposto · Lv 2',20]]),
+  S('steel-cable',1,3,[['Avamposto · Lv 2',3]]),
+  S('battered-paperback',2,5,[['Stazione di ricerca · Lv 1',5]]),
+  S('battery',5,10,[['Scorte di crafting',10]],{tl:'Mercante',tlc:'#0ea5e9'}),
+  S('metal-parts',38,60,[['Scorte di crafting',60]]),
+  S('plastic-parts',7,15,[['Scorte di crafting',15]]),
+  S('damaged-heat-sink',2,2,[['Postazione di Funzionalità · Lv 2',2]]),
+  S('toaster',3,3,[['Rifinitore · Lv 2',3]]),
+  S('planks',35,35,[['Stazione di ricerca · Lv 1',35]]),
+  S('mini-pump',3,3,[['Stazione di ricerca · Lv 1',3]])];
+const GROUPS=[
+  {name:'Postazione di Funzionalità',lv:'LV 1 → 2',status:'Mancano 9',sc:'#F4F6FA',segs:[2,1,0],items:[['damaged-heat-sink',2,2],['electrical-components',3,5],['snitch-scanner',1,6]]},
+  {name:'Banco delle armi',lv:'LV 3 → 4',status:'Richiede Avamposto Lv 4',sc:'#f59e0b',segs:[2,2,1],items:[['radial-press',0,3],['magnetic-accelerator',1,3],['emperor-modulator',0,1]]},
+  {name:'Rifinitore',lv:'LV 1 → 2',status:'Mancano 8',sc:'#F4F6FA',segs:[2,1,0],items:[['toaster',3,3],['arc-motion-core',2,5],['fireball-burner',5,8]]},
+  {name:'Avamposto',lv:'LV 1 → 2',status:'Mancano 21',sc:'#F4F6FA',segs:[2,1,0],items:[['steel-cable',1,3],['sheet-metal',12,20],['cable-stripper',0,3]]},
+  {name:'Stazione di ricerca',lv:'LV 0 → 1',status:'Mancano 3',sc:'#F4F6FA',segs:[1,0,0,0],items:[['planks',35,35],['battered-paperback',2,5],['mini-pump',3,3]]},
+  {name:'Scorte di crafting',lv:'LISTA PERSONALIZZATA',status:'Mancano 87',sc:'#F4F6FA',segs:[1],items:[['electrical-components',3,4],['battery',5,10],['metal-parts',38,60],['plastic-parts',7,15]]}];
+const col=(h,n)=>h>=n?'#29B6F6':h===0?'#EF5350':'#F4F6FA';
+const segBg=(v)=>v===2?'#1CA3C8':v===1?'linear-gradient(90deg,#1CA3C8 55%,rgba(255,255,255,.16) 55%)':'rgba(255,255,255,.16)';
+
+    return { RAR, ITEMS, hexOf, bgOf, get, card, STASH, GROUPS, col, segBg };
+  }
+  renderVals() {
+    const m = this.state.m;
+    const on = 'background:rgba(255,255,255,.06);color:#fff;border:1.5px solid #fff', off = 'color:#8E98AD;border:1.5px solid transparent';
+    const nav = ['Stash','Banchi e liste','Raid plan','Collezioni','Skill tree','Reward pass','Spedizioni','Mappe','Catalogo','Impostazioni'].map(l => ({ l, st: l === 'Stash' ? on : off }));
+    const tab = (ls) => ls.map((l, i) => ({ l, st: i === 0 ? 'color:#fff;border-bottom:2px solid #F5A600;margin-bottom:-1px' : 'color:#8E98AD' }));
+    const base = { nav, tabs: tab(['Tutti','Mancanti','Nel piano','Pronti da consegnare']), tabsM: tab(['Tutti','Mancanti','Nel piano','Pronti']), rowsD: [], rowsM: [], gridD: [], gridM: [], colsD: [], groupsM: [], selCard: {}, selServe: [], gridGroupsD: [], gridGroupsM: [], bancoTabs: [], ready: false };
+    if (!m) return base;
+    const mkRow = (s, i, sel) => {
+      const it = m.get(s.id), c = m.card(s.id, { qty: '×' + s.need, tl: s.tl, tlc: s.tlc, done: s.done });
+      return { n: it.name, cat: c.cat, hex: c.hex, hex40: c.hex + '66', bg: c.bg, icon: c.icon, card: c, tl: s.tl || '', tlShow: s.tl ? 'block' : 'none', tlc: s.tlc || '#16B856',
+        have: s.have, need: s.need, col: sel ? '#0E87A8' : m.col(s.have, s.need), w: Math.min(100, s.have / s.need * 100) + '%',
+        serve: s.serve.map(x => x[0] + ' ' + x[1]).join(' · '), serveS: s.serve.map(x => x[0].split(' · ')[0] + ' ' + x[1]).join(' · '),
+        op: s.done ? .45 : 1, rowBg: sel ? '#EAE0CE' : 'transparent', rowFg: sel ? '#14161D' : '#F4F6FA', mu: sel ? '#525663' : '#8E98AD',
+        track: sel ? '#C9BFAE' : 'rgba(255,255,255,.14)', bd: sel ? 'rgba(20,22,29,.4)' : 'rgba(255,255,255,.2)' };
+    };
+    const SEL = 4;
+    const all = m.STASH.map((s, i) => mkRow(s, i, i === SEL));
+    const flat = m.STASH.map((s, i) => mkRow(s, i, false));
+    const grp = (g) => ({ name: g.name, lv: g.lv, status: g.status, sc: g.sc, segs: g.segs.map(v => ({ bg: m.segBg(v) })),
+      items: g.items.map(([id, h, n]) => { const it = m.get(id), c = m.card(id, {}); return { n: it.name, hex: c.hex, bg: c.bg, icon: c.icon, have: h, need: n, col: m.col(h, n), op: h >= n ? .45 : 1 }; }) });
+    const G = m.GROUPS.map(grp);
+    const cell = (id, h, n) => { const c = m.card(id, { qty: '×' + n, done: h >= n }); return { n: m.get(id).name, card: c, hex40: c.hex + '66', have: h, need: n, col: m.col(h, n), op: h >= n ? .45 : 1 }; };
+    const GG = m.GROUPS.map(g => ({ name: g.name, lv: g.lv, status: g.status, sc: g.sc, segs: g.segs.map(v => ({ bg: m.segBg(v) })), cells: g.items.map(([id, h, n]) => cell(id, h, n)) }));
+    return { ...base, ready: true, gridGroupsD: GG.slice(0, 3), gridGroupsM: [GG[0]],
+      bancoTabs: ['Tutti', 'Funzionalità', 'Armi', 'Rifinitore', 'Avamposto', 'Ricerca', 'Scorte'].map((l, i) => ({ l, n: i === 0 ? '' : m.GROUPS[i - 1].items.reduce((a, [, h, n]) => a + Math.max(0, n - h), 0) || '', st: i === 1 ? 'color:#fff;border-bottom:2px solid #F5A600;margin-bottom:-1px' : 'color:#8E98AD' })), rowsD: all.slice(0, 10), rowsM: [all[0], all[1], all[2], all[3], all[4], all[5]].map((r, i) => i === 4 ? r : { ...r, rowBg: 'transparent', rowFg: '#F4F6FA', mu: '#8E98AD', col: m.col(r.have, r.need) }),
+      gridD: flat.slice(0, 12), gridM: flat.slice(4, 8), colsD: [{ groups: [G[0], G[1], G[2]] }, { groups: [G[3], G[4], G[5]] }], groupsM: [G[0], G[2]],
+      selCard: m.card('electrical-components', { qty: '×9' }),
+      selServe: [{ l: 'Postazione di Funzionalità · Lv 2', n: 5 }, { l: 'Scorte di crafting', n: 4 }] };
+  }
+}
+</script>
+</body>
+</html>

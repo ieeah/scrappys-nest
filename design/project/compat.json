@@ -1,0 +1,90 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Arc Benches Design System",
+  "entry": "Scrappy's Nest - v4 Nuove pagine.dc.html",
+  "pages": [
+    {
+      "path": "Scrappy's Nest - v4 Nuove pagine.dc.html",
+      "title": "Scrappy's Nest - v4 Nuove pagine",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Prototipo.dc.html",
+      "title": "Scrappy's Nest - Prototipo",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - v4 Stash.dc.html",
+      "title": "Scrappy's Nest - v4 Stash",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - v4 Skill tree.dc.html",
+      "title": "Scrappy's Nest - v4 Skill tree",
+      "kind": "page"
+    },
+    {
+      "path": "ItemCard.dc.html",
+      "title": "ItemCard",
+      "kind": "component"
+    },
+    {
+      "path": "Scrappy's Nest - Design v3 Crema.dc.html",
+      "title": "Scrappy's Nest - Design v3 Crema",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Design v3 Chiaro.dc.html",
+      "title": "Scrappy's Nest - Design v3 Chiaro",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Design v3.dc.html",
+      "title": "Scrappy's Nest - Design v3",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Test Stash per banco.dc.html",
+      "title": "Scrappy's Nest - Test Stash per banco",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Design v2.dc.html",
+      "title": "Scrappy's Nest - Design v2",
+      "kind": "page"
+    },
+    {
+      "path": "Scrappy's Nest - Design v1.dc.html",
+      "title": "Scrappy's Nest - Design v1",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/arc-raiders-design-book.html",
+      "title": "ARC Raiders × Scrappy's Nest — Design Book",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend 1a1b12dd776d)",
+  "createdAt": "2026-11-25T20:00:35.507Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/57c4d70f-f2d7-412f-8bdd-8cf2091644eb",
+    "projectId": "57c4d70f-f2d7-412f-8bdd-8cf2091644eb",
+    "exportedAt": "2026-11-25T20:00:35.507Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 10,
+      "ok": 10,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

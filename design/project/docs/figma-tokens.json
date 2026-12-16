@@ -1,0 +1,436 @@
+{
+  "color": {
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "#080C16"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#0E1322"
+      },
+      "slot": {
+        "$type": "color",
+        "$value": "#121829"
+      },
+      "map-bg": {
+        "$type": "color",
+        "$value": "#0A1020"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F4F6FA"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#8E98AD"
+      },
+      "hairline": {
+        "$type": "color",
+        "$value": "#FFFFFF14"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#FFFFFF2E"
+      },
+      "focus-bg": {
+        "$type": "color",
+        "$value": "#EAE0CE"
+      },
+      "focus-inset": {
+        "$type": "color",
+        "$value": "#D8CEBC"
+      },
+      "focus-track": {
+        "$type": "color",
+        "$value": "#C9BFAE"
+      },
+      "focus-text": {
+        "$type": "color",
+        "$value": "#14161D"
+      },
+      "focus-muted": {
+        "$type": "color",
+        "$value": "#525663"
+      },
+      "ready": {
+        "$type": "color",
+        "$value": "#29B6F6"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#EF5350"
+      },
+      "amber-text": {
+        "$type": "color",
+        "$value": "#F5A600"
+      }
+    },
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "#F4F5F8"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "slot": {
+        "$type": "color",
+        "$value": "#EEF0F4"
+      },
+      "map-bg": {
+        "$type": "color",
+        "$value": "#E6EAF0"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#14161D"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#566074"
+      },
+      "hairline": {
+        "$type": "color",
+        "$value": "#14161D14"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#14161D2E"
+      },
+      "focus-bg": {
+        "$type": "color",
+        "$value": "#EAE0CE"
+      },
+      "focus-inset": {
+        "$type": "color",
+        "$value": "#D8CEBC"
+      },
+      "focus-track": {
+        "$type": "color",
+        "$value": "#C9BFAE"
+      },
+      "focus-text": {
+        "$type": "color",
+        "$value": "#14161D"
+      },
+      "focus-muted": {
+        "$type": "color",
+        "$value": "#525663"
+      },
+      "ready": {
+        "$type": "color",
+        "$value": "#0B7FA3"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#C62828"
+      },
+      "amber-text": {
+        "$type": "color",
+        "$value": "#8A5A00"
+      }
+    },
+    "cream": {
+      "bg": {
+        "$type": "color",
+        "$value": "#EAE0CE"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#F3EAD8"
+      },
+      "slot": {
+        "$type": "color",
+        "$value": "#DDD3C0"
+      },
+      "map-bg": {
+        "$type": "color",
+        "$value": "#E3D9C5"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#14161D"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#525663"
+      },
+      "hairline": {
+        "$type": "color",
+        "$value": "#14161D14"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#14161D2E"
+      },
+      "focus-bg": {
+        "$type": "color",
+        "$value": "#101830"
+      },
+      "focus-inset": {
+        "$type": "color",
+        "$value": "#0A1022"
+      },
+      "focus-track": {
+        "$type": "color",
+        "$value": "#2C3652"
+      },
+      "focus-text": {
+        "$type": "color",
+        "$value": "#F4F6FA"
+      },
+      "focus-muted": {
+        "$type": "color",
+        "$value": "#8E98AD"
+      },
+      "ready": {
+        "$type": "color",
+        "$value": "#0A6B87"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#B71C1C"
+      },
+      "amber-text": {
+        "$type": "color",
+        "$value": "#7A4F00"
+      },
+      "ready-on-focus": {
+        "$type": "color",
+        "$value": "#29B6F6"
+      },
+      "danger-on-focus": {
+        "$type": "color",
+        "$value": "#EF5350"
+      }
+    },
+    "common": {
+      "cta": {
+        "$type": "color",
+        "$value": "#F5A600"
+      },
+      "cta-text": {
+        "$type": "color",
+        "$value": "#111318"
+      },
+      "progress": {
+        "$type": "color",
+        "$value": "#1CA3C8"
+      },
+      "progress-text": {
+        "$type": "color",
+        "$value": "#04141A"
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "#C4BCB0"
+      },
+      "disabled-text": {
+        "$type": "color",
+        "$value": "#6B6A68"
+      },
+      "hub-bg": {
+        "$type": "color",
+        "$value": "#14161D"
+      },
+      "hub-mark": {
+        "$type": "color",
+        "$value": "#F4F6FA"
+      },
+      "rarity": {
+        "common": {
+          "$type": "color",
+          "$value": "#8B95A5"
+        },
+        "uncommon": {
+          "$type": "color",
+          "$value": "#16B856"
+        },
+        "rare": {
+          "$type": "color",
+          "$value": "#1D8FE1"
+        },
+        "epic": {
+          "$type": "color",
+          "$value": "#D91E85"
+        },
+        "legendary": {
+          "$type": "color",
+          "$value": "#F5A600"
+        },
+        "amplified": {
+          "$type": "color",
+          "$value": "#FF6B00"
+        },
+        "blueprint": {
+          "$type": "color",
+          "$value": "#1D4ED8"
+        }
+      },
+      "branch": {
+        "conditioning": {
+          "$type": "color",
+          "$value": "#00E65B"
+        },
+        "mobility": {
+          "$type": "color",
+          "$value": "#F5B800"
+        },
+        "survival": {
+          "$type": "color",
+          "$value": "#FF5A5A"
+        }
+      },
+      "branch-light-cream": {
+        "conditioning": {
+          "$type": "color",
+          "$value": "#0B8F43"
+        },
+        "mobility": {
+          "$type": "color",
+          "$value": "#A87200"
+        },
+        "survival": {
+          "$type": "color",
+          "$value": "#C62828"
+        }
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "dock": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "999px"
+    }
+  },
+  "size": {
+    "touch-min": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "hub": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "dock-h": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "sidebar": {
+      "$type": "dimension",
+      "$value": "220px"
+    },
+    "rail": {
+      "$type": "dimension",
+      "$value": "68px"
+    },
+    "detail-col": {
+      "$type": "dimension",
+      "$value": "330px"
+    },
+    "drawer": {
+      "$type": "dimension",
+      "$value": "380px"
+    },
+    "card-min": {
+      "$type": "dimension",
+      "$value": "150px"
+    },
+    "safe-top": {
+      "$type": "dimension",
+      "$value": "47px"
+    },
+    "safe-bottom": {
+      "$type": "dimension",
+      "$value": "34px"
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "Urbanist"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "Barlow"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "JetBrains Mono"
+      }
+    },
+    "style": {
+      "page-title-mobile": {
+        "family": "Urbanist",
+        "weight": 800,
+        "size": 26,
+        "case": "upper",
+        "tracking": "-0.01em"
+      },
+      "page-title-desktop": {
+        "family": "Urbanist",
+        "weight": 800,
+        "size": 30,
+        "case": "upper"
+      },
+      "row-title": {
+        "family": "Urbanist",
+        "weight": 800,
+        "size": "15-18",
+        "case": "upper"
+      },
+      "label-ui": {
+        "family": "Urbanist",
+        "weight": 700,
+        "size": "11-13",
+        "case": "upper",
+        "tracking": "0.06em"
+      },
+      "body": {
+        "family": "Barlow",
+        "weight": "500-700",
+        "size": "14-16"
+      },
+      "section-label": {
+        "family": "Barlow",
+        "weight": 700,
+        "size": 11,
+        "tracking": "0.08em"
+      },
+      "num-have": {
+        "family": "JetBrains Mono",
+        "weight": 700,
+        "size": "20-24"
+      },
+      "num-need": {
+        "family": "JetBrains Mono",
+        "weight": 500,
+        "size": "13-14"
+      }
+    }
+  },
+  "breakpoints": {
+    "desktop": "1200px",
+    "tablet": "760px",
+    "mobile": "<760px"
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#05080F;color:#F4F6FA;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#F5A600}a:hover{color:#FFB81C}*{box-sizing:border-box}</style>
+</helmet>
+<section style="display:flex;flex-direction:column;gap:12px;padding:64px;width:1408px">
+<div style="font:700 12px 'JetBrains Mono';color:#F5A600"><a href="#t1" style="text-decoration:none">t1</a> · Test — Stash desktop come lista della spesa per banco</div>
+<div id="t1" style="width:1280px;height:800px;display:flex;overflow:hidden;background:#080C16;border:1px solid rgba(255,255,255,.13);border-radius:6px">
+  <div style="width:220px;flex:none;border-right:1px solid rgba(255,255,255,.1);padding:22px 12px;display:flex;flex-direction:column;gap:2px">
+    <div style="font:800 15px/1.05 'Urbanist';text-transform:uppercase;padding:0 10px 20px">Scrappy's<br>Nest</div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10"><div style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ n.st }}">{{ n.l }}</div></sc-for>
+  </div>
+  <div style="flex:1;min-width:0;padding:26px 36px 0;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:baseline;gap:20px">
+      <div style="font:800 30px 'Urbanist';text-transform:uppercase;line-height:1">Stash</div>
+      <div style="font-size:14px;color:#8E98AD"><span style="color:#F4F6FA;font-weight:700">214</span> mancanti · <span style="color:#F4F6FA;font-weight:700">8</span> liste · <span style="color:#F4F6FA;font-weight:700">58%</span> coperto · <span style="color:#29B6F6;font-weight:700">2 pronte a salire</span></div>
+      <div style="margin-left:auto;font-size:14px;color:#8E98AD;border-bottom:1px solid rgba(255,255,255,.25);padding:0 0 4px;width:200px">Cerca…</div>
+    </div>
+    <div style="display:flex;gap:22px;margin-top:18px;border-bottom:1px solid rgba(255,255,255,.1)">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><div style="padding:0 0 10px;font:700 12px 'Urbanist';letter-spacing:.06em;text-transform:uppercase;{{ t.st }}">{{ t.l }}</div></sc-for>
+      <div style="margin-left:auto;padding:0 0 10px;font:500 11px 'JetBrains Mono';color:#8E98AD;letter-spacing:.06em">ORDINE: PRIORITÀ LISTA</div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;padding-top:6px;flex:1;min-height:0">
+      <sc-for list="{{ cols }}" as="col" hint-placeholder-count="2"><div style="display:flex;flex-direction:column">
+        <sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="3"><div style="padding-top:20px">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <div style="font:800 18px 'Urbanist';text-transform:uppercase">{{ g.name }}</div>
+            <div style="font:700 12px 'JetBrains Mono';color:#8E98AD">{{ g.lv }}</div>
+            <div style="margin-left:auto;font:700 12px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;color:{{ g.sc }}">{{ g.status }}</div>
+          </div>
+          <div style="display:flex;gap:3px;margin:8px 0 4px"><sc-for list="{{ g.segs }}" as="sg" hint-placeholder-count="3"><div style="flex:1;height:3px;background:{{ sg.bg }}"></div></sc-for></div>
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid rgba(255,255,255,.07);opacity:{{ it.op }}">
+            <div style="position:relative;width:34px;height:34px;flex:none;background:#121829;border:1px solid {{ it.bc }};overflow:hidden;display:grid;place-items:center"><div style="position:absolute;inset:0;background:{{ it.grad }}"></div><span style="position:relative;font:700 11px 'JetBrains Mono';color:rgba(255,255,255,.45)">{{ it.code }}</span><div style="position:absolute;left:0;bottom:0;width:11px;height:11px;background:{{ it.tri }};clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>
+            <div style="flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.n }}</div>
+            <div style="font:700 11px 'JetBrains Mono';color:#8E98AD;width:64px;text-align:right">{{ it.also }}</div>
+            <div style="width:78px;text-align:right;font:500 13px 'JetBrains Mono';color:#8E98AD"><span style="font:700 20px 'JetBrains Mono';color:{{ it.col }}">{{ it.have }}</span>/{{ it.need }}</div>
+            <div style="display:flex;gap:4px"><div style="width:30px;height:30px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font:700 14px 'JetBrains Mono';border-radius:4px">−</div><div style="width:30px;height:30px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font:700 14px 'JetBrains Mono';border-radius:4px">+</div></div>
+          </div></sc-for>
+        </div></sc-for>
+      </div></sc-for>
+    </div>
+  </div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R={c:'139,149,165',u:'22,184,86',r:'29,143,225',e:'217,30,133'};
+    const mk=(n,code,r,have,need,also)=>({n,code,have,need,also:also||'',bc:'rgba('+R[r]+',.65)',grad:'linear-gradient(to top, rgba('+R[r]+',.3), transparent 58%)',tri:'rgb('+R[r]+')',col:have>=need?'#29B6F6':have===0?'#EF5350':'#F4F6FA',op:have>=need?.45:1});
+    const segs=(a)=>a.map(v=>({bg:v===2?'#1CA3C8':v===1?'linear-gradient(90deg,#1CA3C8 55%,rgba(255,255,255,.16) 55%)':'rgba(255,255,255,.16)'}));
+    const g=(name,lv,status,sc,sg,items)=>({name,lv,status,sc,segs:segs(sg),items});
+    const A=[
+      g('Officina Utility','LV 2 → 3','Mancano 12','#F4F6FA',[2,1,0],[mk('Componenti meccanici avanzati','CM','r',0,2),mk('Batteria','BT','u',5,10,'+2 liste'),mk('Condensatore','CD','r',4,6),mk('Cavi elettrici','CE','c',12,12)]),
+      g('Stazione di ricerca','LV 1 → 2','Pronta a salire','#29B6F6',[1,0,0],[mk('Condensatore','CD','r',2,2,'+1 lista'),mk('Plastica rinforzata','PR','c',15,15),mk('Cavi elettrici','CE','c',8,8)]),
+    ];
+    const B=[
+      g('Armeria','LV 3 → 4','Mancano 31','#F4F6FA',[2,2,1],[mk('Acceleratore magnetico','AM','e',1,2),mk('Rottami metallici','RM','c',38,50,'+3 liste'),mk('Batteria','BT','u',0,5)]),
+      g('Spedizione 7','FASE 3 / 6','Consegna in corso','#F5A600',[2,2,1],[mk('Plastica rinforzata','PR','c',7,15),mk('Tessuto resistente','TR','u',10,10)]),
+      g('Banchetto Basics','PROGETTO','Mancano 2','#F4F6FA',[2,2,1],[mk('Bacche di candela','BC','u',3,5),mk('Tessuto resistente','TR','u',10,10)]),
+    ];
+    const on='background:rgba(255,255,255,.06);color:#fff;border:1.5px solid #fff', off='color:#8E98AD;border:1.5px solid transparent';
+    return {
+      cols:[{groups:A},{groups:B}],
+      nav:['Stash','Banchi e liste','Raid plan','Collezioni','Skill tree','Reward pass','Spedizioni','Mappe','Catalogo','Impostazioni'].map(l=>({l,st:l==='Stash'?on:off})),
+      tabs:[['Tutti',1],['Mancanti',0],['Nel piano',0],['Pronti da consegnare',0]].map(([l,a])=>({l,st:a?'color:#fff;border-bottom:2px solid #F5A600;margin-bottom:-1px':'color:#8E98AD'})),
+    };
+  }
+}
+</script>
+</body>
+</html>

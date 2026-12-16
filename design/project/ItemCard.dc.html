@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;display:flex;flex-direction:column;width:100%;aspect-ratio:1;border:2px solid {{ item.hex }};overflow:hidden;box-sizing:border-box;background:#0B1020">
+  <div style="position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:{{ item.bg }}">
+    <div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:28%;aspect-ratio:1;display:{{ item.arc }};background:{{ item.hex }};opacity:.95;clip-path:polygon(0 0,0 100%,100% 100%)"></div>
+    <div style="position:relative;width:100%;height:100%;padding:10%;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="{{ item.icon }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>
+    <div style="position:absolute;top:6px;left:6px;display:{{ item.tlShow }};padding:2px 6px;background:rgba(8,12,22,.88);border:1px solid {{ item.tlc }};color:#F4F6FA;font:700 9px 'Urbanist';letter-spacing:.05em;text-transform:uppercase;white-space:nowrap">{{ item.tl }}</div>
+    <div style="position:absolute;inset:0;display:{{ item.doneShow }};align-items:center;justify-content:center;background:rgba(34,197,94,.12)"><div style="width:30px;height:30px;border-radius:999px;background:#fff;color:#16A34A;display:grid;place-items:center;font:800 17px 'Urbanist'">✓</div></div>
+  </div>
+  <div style="flex:none;height:clamp(18px,24%,34px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(4px,6%,10px)"><img src="{{ item.cat }}" alt="" style="height:65%;width:auto"><span style="font:800 10px 'JetBrains Mono';color:#fff">{{ item.qty }}</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:160,&quot;height&quot;:160}}"></script>
+</body>
+</html>

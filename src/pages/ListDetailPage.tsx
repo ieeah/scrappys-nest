@@ -63,6 +63,10 @@ const ListDetailBody = ({ list, onBack }: { list: List; onBack: () => void }) =>
     const found = allLists.find(l => l.id === listId);
     return found ? getListName(found, language) : listId;
   };
+  const isRequiredListExpired = (listId: string) => {
+    const found = allLists.find(l => l.id === listId);
+    return found ? isListExpired(found) : false;
+  };
   const guard = useLevelGuard({
     current,
     levelBlocker: (level) => levelBlocker(list, current, level, store.currentLevels, listNameOf),
@@ -139,7 +143,8 @@ const ListDetailBody = ({ list, onBack }: { list: List; onBack: () => void }) =>
 
               {(lvl.requires?.length ?? 0) > 0 && (
                 <RequirementChips
-                  requirements={describeRequirements(lvl.requires, store.currentLevels, listNameOf)}
+                  requirements={describeRequirements(lvl.requires, store.currentLevels, listNameOf, isRequiredListExpired)}
+                  onComplete={store.completeRequirement}
                   className={cn(lvl.requirementItemIds.length > 0 && 'mb-2.5')}
                 />
               )}

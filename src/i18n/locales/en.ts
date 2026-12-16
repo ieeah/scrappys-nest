@@ -694,6 +694,12 @@ export const en: LocaleSchema = {
     cascadeDescription: 'The progress of the levels they leave (actions and deliveries) is reset; materials already deducted do not go back to the inventory.',
     cascadeConfirm: 'Lower',
     effect: '{name} from Lvl {from} to Lvl {to}',
+    markCompleted: 'Mark {name} Lvl {level} as completed',
+    expiredHint: '{name} has expired and can no longer be completed here. If you already completed it in game, you can declare it completed.',
+    completeTitle: 'Declare the prerequisite completed?',
+    completeMessage: '{name} will be raised to Lvl {level}, as if you had already completed it.',
+    completeDescription: 'No materials are deducted from the inventory. To undo, lower that list\'s level by hand.',
+    completeConfirm: 'Mark completed',
   },
   rewardPass: {
     title: 'Reward Pass',

@@ -5,6 +5,7 @@ import type {
   ActionStep,
   CompletedRewardPass,
   ExpeditionList,
+  LevelRequirement,
   List,
   ListLevel,
   PassList,
@@ -145,6 +146,8 @@ export type AppState = ProgressState & SkillTreeState & {
   /** Checkbox actions completion — key: `${listId}|${level}|${actionId}` */
   checkedActions: Record<string, boolean>;
   toggleAction: (listId: string, level: number, actionId: string) => void;
+  /** Porta una lista scaduta al livello richiesto da un prerequisito (senza detrarre materiali), per sbloccare i livelli che lo richiedono (#186). */
+  completeRequirement: (requirement: LevelRequirement) => void;
   setLevelActionsBatch: (listId: string, level: number, actionIds: string[], checked: boolean) => void;
   setTieredActionStep: (listId: string, level: number, tieredActionId: string, steps: ActionStep[], stepIndex: number) => void;
 

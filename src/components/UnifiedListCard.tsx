@@ -6,7 +6,7 @@ import type { ItemInfo, List } from '@/types';
 import { getBaseLevel, hasDeductionConflict, isActionWindowOpen, calculateListProgress, isProject, isCustom } from '@/lib/lists';
 import { ListProgressBar } from '@/components/ListProgressBar';
 import type { LevelBlocker } from '@/lib/levelRequirements';
-import { RequirementChips } from '@/components/RequirementChips';
+import { RequirementChips, type RequirementChipItem } from '@/components/RequirementChips';
 import { useLevelGuard } from '@/hooks/useLevelGuard';
 import { isListExpired, formatTimeRemaining } from '@/lib/expiration';
 import { cn } from '@/lib/cn';
@@ -156,7 +156,9 @@ type UnifiedListCardProps = {
   onEdit?: () => void;
   onDelete?: () => void;
   /** Requisiti su altre liste del livello successivo, con lo stato attuale (#87). */
-  nextLevelRequirements?: { name: string; level: number; met: boolean }[];
+  nextLevelRequirements?: RequirementChipItem[];
+  /** Dichiara completato un requisito del livello successivo su una lista scaduta (#186). */
+  onCompleteRequirement?: (requirement: { listId: string; level: number }) => void;
   /** Cosa impedisce di salire a un livello (requisito su un'altra lista non soddisfatto). */
   levelBlocker?: (level: number) => LevelBlocker | null;
   /** Liste che scenderebbero a catena abbassando questa al livello indicato. */
@@ -186,6 +188,7 @@ export const UnifiedListCard = ({
   onEdit,
   onDelete,
   nextLevelRequirements = [],
+  onCompleteRequirement,
   levelBlocker,
   cascadeFor,
 }: UnifiedListCardProps) => {
@@ -321,7 +324,11 @@ export const UnifiedListCard = ({
         </div>
       )}
       {!isMaxed && nextLevelRequirements.length > 0 && (
-        <RequirementChips requirements={nextLevelRequirements} className="pt-2 border-t border-gray-100 dark:border-gray-800" />
+        <RequirementChips
+          requirements={nextLevelRequirements}
+          onComplete={onCompleteRequirement}
+          className="pt-2 border-t border-gray-100 dark:border-gray-800"
+        />
       )}
       {!isMaxed && (nextLevelData?.requirementItemIds.length ?? 0) > 0 && (
         <div className={cn('pt-2 border-t border-gray-100 dark:border-gray-800', inactiveDimClass)}>

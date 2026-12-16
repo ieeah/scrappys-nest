@@ -5,6 +5,7 @@ import {
   levelsAbove,
 } from '@/store/gameData';
 import { currentLevelOf, getBaseLevel, getCascadeLowering, isActionWindowOpen, levelActionKeys, maxReachableLevel, unmetRequirements } from '@/lib/lists';
+import { isListExpired } from '@/lib/expiration';
 
 export type ProgressSlice = Pick<AppState,
   'currentLevels' | 'targetLevels' | 'activeModules' | 'checkedActions' | 'filterHideCompleted' | 'listOrder' |
@@ -13,7 +14,7 @@ export type ProgressSlice = Pick<AppState,
   'ownedStencils' | 'filterHideOwnedStencils' |
   'collectionsViewMode' |
   'setModuleCurrentLevel' | 'toggleTargetLevel' | 'toggleModuleActive' | 'setFilterHideCompleted' |
-  'setListOrder' | 'toggleAction' | 'setLevelActionsBatch' | 'setTieredActionStep' | 'upgradeModule' | 'resetProgress' |
+  'setListOrder' | 'toggleAction' | 'completeRequirement' | 'setLevelActionsBatch' | 'setTieredActionStep' | 'upgradeModule' | 'resetProgress' |
   'toggleBlueprintOwned' | 'setBlueprintOwned' | 'setFilterHideOwnedBlueprints' |
   'toggleDesignOwned' | 'setDesignOwned' | 'setFilterHideOwnedDesigns' |
   'toggleStencilOwned' | 'setStencilOwned' | 'setFilterHideOwnedStencils' |
@@ -124,6 +125,16 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     if (isOutOfActionWindow(s, listId, level)) return;
     const key = `${listId}|${level}|${actionId}`;
     set({ checkedActions: { ...s.checkedActions, [key]: !s.checkedActions[key] } });
+  },
+
+  completeRequirement: (requirement) => {
+    const s = get();
+    const required = s.getAllLists().find(l => l.id === requirement.listId);
+    // Solo per liste scadute (#186): non si possono più far salire dall'app, ma il giocatore le ha già completate in gioco.
+    if (!required || !isListExpired(required)) return;
+    // Avanza davvero la lista richiesta, senza detrarre materiali; resta com'è se è già oltre.
+    const level = Math.max(currentLevelOf(required, s.currentLevels), requirement.level);
+    s.setModuleCurrentLevel(required.id, level, false);
   },
 
   setLevelActionsBatch: (listId, level, actionIds, checked) => {

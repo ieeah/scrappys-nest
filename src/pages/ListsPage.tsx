@@ -92,6 +92,7 @@ export const ListsPage = ({ onOpenDetail, action, onActionHandled }: ListsPagePr
   const upgradeModule = useAppStore(s => s.upgradeModule);
   const toggleTargetLevel = useAppStore(s => s.toggleTargetLevel);
   const toggleAction = useAppStore(s => s.toggleAction);
+  const completeRequirement = useAppStore(s => s.completeRequirement);
   const deleteCustomList = useAppStore(s => s.deleteCustomList);
   const buildExportData = useAppStore(s => s.buildExportData);
   const importMultiProfile = useAppStore(s => s.importMultiProfile);
@@ -320,6 +321,11 @@ export const ListsPage = ({ onOpenDetail, action, onActionHandled }: ListsPagePr
     return found ? getListName(found, language) : listId;
   };
 
+  const isRequiredListExpired = (listId: string) => {
+    const found = allLists.find(l => l.id === listId);
+    return found ? isListExpired(found) : false;
+  };
+
   const sharedCardProps = (list: List) => {
     const current = currentLevelOf(list, currentLevels);
     return {
@@ -328,7 +334,9 @@ export const ListsPage = ({ onOpenDetail, action, onActionHandled }: ListsPagePr
       list.levels.find(l => l.level === current + 1)?.requires,
       currentLevels,
       listNameOf,
+      isRequiredListExpired,
     ),
+    onCompleteRequirement: completeRequirement,
     levelBlocker: (level: number) => levelBlocker(list, current, level, currentLevels, listNameOf),
     cascadeFor: (level: number) => cascadeEffects(allLists, currentLevels, list.id, level, listNameOf),
     current,

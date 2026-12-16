@@ -256,17 +256,34 @@ export function cascadeEffects(
   }));
 }
 
+/** Requisito di un livello con lo stato attuale. */
+export type RequirementStatus = {
+  /** Lista richiesta, il suo nome e il livello che deve raggiungere. */
+  listId: string;
+  name: string;
+  level: number;
+  met: boolean;
+  /** Si può dichiarare completato (#186): non è soddisfatto e la lista richiesta è scaduta, quindi non si può più far salire altrove. */
+  completable: boolean;
+};
+
 /** Requisiti di un livello con lo stato attuale (soddisfatto o no) e il nome della lista richiesta. */
 export function describeRequirements(
   requires: LevelRequirement[] | undefined,
   currentLevels: Record<string, number>,
   nameOf: (listId: string) => string,
-): { name: string; level: number; met: boolean }[] {
-  return (requires ?? []).map((req) => ({
-    name: nameOf(req.listId),
-    level: req.level,
-    met: (currentLevels[req.listId] ?? 0) >= req.level,
-  }));
+  isExpired?: (listId: string) => boolean,
+): RequirementStatus[] {
+  return (requires ?? []).map((req) => {
+    const met = (currentLevels[req.listId] ?? 0) >= req.level;
+    return {
+      listId: req.listId,
+      name: nameOf(req.listId),
+      level: req.level,
+      met,
+      completable: !met && Boolean(isExpired?.(req.listId)),
+    };
+  });
 }
 
 export type ListProgressSegment = {

@@ -21,6 +21,7 @@ export {
   calculateLevelRequirementsPercent,
   calculateListProgress,
   type CascadeStep,
+  type RequirementStatus,
   type ListProgressSegment,
   type ListProgress,
 } from '@/engine/lists';

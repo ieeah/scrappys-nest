@@ -91,3 +91,59 @@ describe('requirements between lists in the store (#87)', () => {
     expect(state().currentLevels[RES]).toBe(0);
   });
 });
+
+describe('completing the requirement on an expired list (#186)', () => {
+  const EXP = 'custom:exp';
+  const DEP = 'custom:dep';
+  const expired: CustomList = { ...mk(EXP, 3), expirationDate: '2020-01-01T00:00:00Z' };
+  const dep = mk(DEP, 2, (n) => [{ listId: EXP, level: n + 1 }]); // Lvl N richiede exp Lvl N+1
+
+  beforeEach(() => {
+    mockLocalStorage.clear();
+    useAppStore.setState({
+      customLists: [expired, dep, out, res],
+      currentLevels: { [EXP]: 0, [DEP]: 0, [OUT]: 0, [RES]: 0 },
+      targetLevels: { [EXP]: [1, 2, 3], [DEP]: [1, 2], [OUT]: [1, 2, 3], [RES]: [1, 2, 3] },
+      activeModules: { [EXP]: true, [DEP]: true, [OUT]: true, [RES]: true },
+      checkedActions: {},
+      inventory: { 'metal-parts': 100 },
+    });
+  });
+
+  it('raises the expired list to the required level without deducting materials, and unlocks the dependent', () => {
+    state().setModuleCurrentLevel(DEP, 1);
+    expect(state().currentLevels[DEP]).toBe(0);
+    state().completeRequirement({ listId: EXP, level: 2 });
+    expect(state().currentLevels[EXP]).toBe(2);
+    expect(state().inventory['metal-parts']).toBe(100);
+    state().setModuleCurrentLevel(DEP, 1);
+    expect(state().currentLevels[DEP]).toBe(1);
+  });
+
+  it('lowering the dependent back to 0 does not undo the prerequisite', () => {
+    state().completeRequirement({ listId: EXP, level: 2 });
+    state().setModuleCurrentLevel(DEP, 1);
+    state().setModuleCurrentLevel(DEP, 0);
+    expect(state().currentLevels[EXP]).toBe(2);
+  });
+
+  it('never lowers a list already beyond the required level', () => {
+    state().setModuleCurrentLevel(EXP, 3);
+    state().completeRequirement({ listId: EXP, level: 2 });
+    expect(state().currentLevels[EXP]).toBe(3);
+  });
+
+  it('is ignored for a list that is not expired or unknown', () => {
+    state().completeRequirement({ listId: OUT, level: 2 });
+    state().completeRequirement({ listId: 'custom:missing', level: 1 });
+    expect(state().currentLevels[OUT]).toBe(0);
+  });
+
+  it('keeps the usual cascade when the expired list is later lowered by hand', () => {
+    state().completeRequirement({ listId: EXP, level: 2 });
+    state().setModuleCurrentLevel(DEP, 2);
+    expect(state().currentLevels[DEP]).toBe(1);
+    state().setModuleCurrentLevel(EXP, 1);
+    expect(state().currentLevels[DEP]).toBe(0);
+  });
+});

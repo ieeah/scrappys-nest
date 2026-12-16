@@ -691,7 +691,13 @@ export const it = {
     "cascadeMessage": "Questo livello è richiesto da altre liste, che scenderanno a loro volta: {effects}.",
     "cascadeDescription": "I progressi dei livelli che lasciano (azioni e consegne) verranno azzerati; i materiali già sottratti non tornano nell'inventario.",
     "cascadeConfirm": "Abbassa",
-    "effect": "{name} da Lvl {from} a Lvl {to}"
+    "effect": "{name} da Lvl {from} a Lvl {to}",
+    "markCompleted": "Segna {name} Lvl {level} come completato",
+    "expiredHint": "{name} è scaduta e non si può più completare qui. Se l'hai già completata in gioco, puoi dichiararla completata.",
+    "completeTitle": "Dichiarare completato il prerequisito?",
+    "completeMessage": "{name} verrà portata al Lvl {level}, come se l'avessi già completata.",
+    "completeDescription": "Nessun materiale viene sottratto dall'inventario. Per annullare, abbassa a mano il livello di quella lista.",
+    "completeConfirm": "Segna completato"
   },
   "rewardPass": {
     "title": "Reward Pass",

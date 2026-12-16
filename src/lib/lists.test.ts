@@ -5,6 +5,7 @@ import {
   getBaseLevel, getCascadeLowering, isQuest, isWorkbench, levelActionKeys, maxReachableLevel, parseActionKey,
   pruneOutOfWindowChecks, unmetRequirements, withListType, calculateListProgress,
 } from './lists';
+import { describeRequirements } from './levelRequirements';
 
 const levels = [{ level: 1, requirementItemIds: [] }];
 const base = { id: 'x', name: 'X', maxLevel: 1, levels };
@@ -223,6 +224,19 @@ describe('requirements between lists (#87)', () => {
     expect(getCascadeLowering(all, { retreat: 2, outpost: 3, research: 1, gun: 2 }, 'outpost', 2)).toEqual([]);
     // Outpost può scendere o salire con Research Station a 0: il vincolo è a senso unico
     expect(getCascadeLowering(all, { retreat: 2, outpost: 3, research: 0, gun: 2 }, 'research', 0)).toEqual([]);
+  });
+});
+
+describe('describeRequirements and expired required lists (#186)', () => {
+  const requires = [{ listId: 'old', level: 2 }];
+  const names = (id: string) => id;
+
+  it('a requirement is completable only if unmet and the required list is expired', () => {
+    expect(describeRequirements(requires, { old: 0 }, names, (id) => id === 'old')[0])
+      .toEqual({ listId: 'old', name: 'old', level: 2, met: false, completable: true });
+    expect(describeRequirements(requires, { old: 0 }, names, () => false)[0]).toMatchObject({ met: false, completable: false });
+    expect(describeRequirements(requires, { old: 2 }, names, () => true)[0]).toMatchObject({ met: true, completable: false });
+    expect(describeRequirements(requires, { old: 0 }, names)[0]).toMatchObject({ completable: false });
   });
 });
 

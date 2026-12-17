@@ -13,7 +13,19 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 
-export type SyncJobPhase = 'idle' | 'running' | 'completed' | 'failed' | 'success' | 'validation_failed';
+export type SyncJobPhase = 'idle' | 'running' | 'completed' | 'partial' | 'failed' | 'success' | 'validation_failed';
+
+export type SyncFailedStep = {
+  script: string;
+  label: string;
+  message: string;
+};
+
+export type SyncStepSummary = {
+  total: number;
+  succeeded: number;
+  failed: SyncFailedStep[];
+};
 
 export interface SyncLogEntry {
   index: number;
@@ -28,6 +40,8 @@ export interface ValidationIssue {
   message: string;
   file?: string;
   id?: string;
+  entityId?: string;
+  field?: string;
   [key: string]: unknown;
 }
 
@@ -53,6 +67,7 @@ export interface SyncStatusResponse {
   totalLogs: number;
   validation: ValidationReport | null;
   modifiedFiles: string[];
+  stepSummary: SyncStepSummary | null;
 }
 
 export interface ShelfEntry {
@@ -93,6 +108,25 @@ export interface SemanticDiffResponse {
   truncated: boolean;
 }
 
+export type FileDiffSummaryItem = {
+  file: string;
+  format: 'object' | 'array' | 'raw';
+  added: number;
+  removed: number;
+  modified: number;
+  addedEntries: DiffEntry[];
+};
+
+export type GlobalDiffSummaryResponse = {
+  totals: {
+    added: number;
+    removed: number;
+    modified: number;
+    files: number;
+  };
+  files: FileDiffSummaryItem[];
+};
+
 export function parseValidationJson(raw: string): ValidationReport | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
@@ -112,6 +146,53 @@ export function parseValidationJson(raw: string): ValidationReport | null {
   } catch {
     return null;
   }
+}
+
+export function parseSyncStepSummaryFromOutput(raw: string): SyncStepSummary | null {
+  const prefix = '__SYNC_SUMMARY__ ';
+  const lines = raw.split(/\r?\n/);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i].trim();
+    if (!line.startsWith(prefix)) continue;
+    try {
+      const parsed = JSON.parse(line.slice(prefix.length)) as Partial<SyncStepSummary>;
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        typeof parsed.total !== 'number' ||
+        typeof parsed.succeeded !== 'number' ||
+        !Array.isArray(parsed.failed)
+      ) {
+        return null;
+      }
+      const failed: SyncFailedStep[] = parsed.failed
+        .filter((f): f is SyncFailedStep =>
+          Boolean(f) &&
+          typeof f === 'object' &&
+          typeof f.script === 'string' &&
+          typeof f.label === 'string' &&
+          typeof f.message === 'string',
+        );
+      return { total: parsed.total, succeeded: parsed.succeeded, failed };
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+export function resolvePostSyncPhase(
+  code: number | null,
+  stepSummary: SyncStepSummary | null,
+  validation: ValidationReport | null,
+): SyncJobPhase {
+  if (stepSummary && stepSummary.failed.length > 0) {
+    return stepSummary.succeeded > 0 ? 'partial' : 'failed';
+  }
+  if (code !== 0) {
+    return 'failed';
+  }
+  return (validation?.summary.errorCount ?? 0) > 0 ? 'validation_failed' : 'completed';
 }
 
 export function parseGitStatusPorcelain(raw: string): string[] {
@@ -345,6 +426,7 @@ export class SyncJobManager {
   private logs: SyncLogEntry[] = [];
   private validation: ValidationReport | null = null;
   private modifiedFiles: string[] = [];
+  private stepSummary: SyncStepSummary | null = null;
   private initializedFromDisk = false;
 
   private appendLog(stream: SyncLogEntry['stream'], text: string) {
@@ -352,6 +434,7 @@ export class SyncJobManager {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       if (i === lines.length - 1 && line === '') continue;
+      if (line.startsWith('__SYNC_SUMMARY__ ')) continue;
       this.logs.push({
         index: this.logs.length,
         timestamp: Date.now(),
@@ -381,6 +464,7 @@ export class SyncJobManager {
       totalLogs: this.logs.length,
       validation: this.validation,
       modifiedFiles: [...this.modifiedFiles],
+      stepSummary: this.stepSummary,
     };
   }
 
@@ -404,6 +488,7 @@ export class SyncJobManager {
     this.logs = [];
     this.validation = null;
     this.modifiedFiles = [];
+    this.stepSummary = null;
 
     this.appendLog('system', `Avvio sync (${refresh ? '--refresh' : 'cache locale'})...`);
 
@@ -411,9 +496,12 @@ export class SyncJobManager {
     if (refresh) args.push('--refresh');
 
     const child = spawn('node', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+    let rawStdout = '';
 
     child.stdout?.on('data', (chunk: Buffer | string) => {
-      this.appendLog('stdout', chunk.toString());
+      const text = chunk.toString();
+      rawStdout += text;
+      this.appendLog('stdout', text);
     });
     child.stderr?.on('data', (chunk: Buffer | string) => {
       this.appendLog('stderr', chunk.toString());
@@ -446,11 +534,20 @@ export class SyncJobManager {
         this.appendLog('system', `Errore controllo git status: ${err instanceof Error ? err.message : String(err)}`);
       }
 
-      if (code === 0) {
-        this.phase = 'completed';
+      this.stepSummary = parseSyncStepSummaryFromOutput(rawStdout);
+      this.phase = resolvePostSyncPhase(code, this.stepSummary, this.validation);
+
+      if (this.phase === 'completed') {
         this.appendLog('system', 'Sincronizzazione completata.');
+      } else if (this.phase === 'validation_failed') {
+        const errCount = this.validation?.summary.errorCount ?? 0;
+        this.appendLog('system', `Sincronizzazione completata con ${errCount} errori di validazione.`);
+      } else if (this.phase === 'partial' && this.stepSummary) {
+        this.appendLog(
+          'system',
+          `Sincronizzazione parziale: ${this.stepSummary.succeeded}/${this.stepSummary.total} step riusciti.`,
+        );
       } else {
-        this.phase = 'failed';
         this.error = `fetch-all.mjs terminato con codice ${code ?? 'sconosciuto'}`;
         this.appendLog('system', this.error);
       }
@@ -472,6 +569,7 @@ export class SyncJobManager {
         return { status: 'error', message: checkoutRes.stderr.trim() || `git checkout fallito (code ${checkoutRes.code})` };
       }
       this.modifiedFiles = [];
+      await this.refreshState(root);
       this.appendLog('system', `Rollback eseguito su ${toRevert.length} file in src/data/.`);
       return { status: 'ok', reverted: toRevert };
     } catch (err) {
@@ -483,7 +581,15 @@ export class SyncJobManager {
     try {
       const valRes = await runCommandCapture('node', ['scripts/validate-dataset.mjs', '--json'], root);
       const parsed = parseValidationJson(valRes.stdout);
-      if (parsed) this.validation = parsed;
+      if (parsed) {
+        this.validation = parsed;
+        const errCount = parsed.summary.errorCount;
+        if (this.phase === 'validation_failed' && errCount === 0) {
+          this.phase = 'completed';
+        } else if ((this.phase === 'completed' || this.phase === 'success') && errCount > 0) {
+          this.phase = 'validation_failed';
+        }
+      }
     } catch (err) {
       this.appendLog('system', `Errore validazione: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -492,6 +598,74 @@ export class SyncJobManager {
       this.modifiedFiles = parseGitStatusPorcelain(gitRes.stdout);
     } catch (err) {
       this.appendLog('system', `Errore controllo git status: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  async getGlobalDiffSummary(root: string): Promise<GlobalDiffSummaryResponse> {
+    const gitRes = await runCommandCapture('git', ['status', '--porcelain', '--', 'src/data/'], root);
+    const filesList = gitRes.code === 0 ? parseGitStatusPorcelain(gitRes.stdout) : this.modifiedFiles;
+    const files: FileDiffSummaryItem[] = [];
+    let totalAdded = 0;
+    let totalRemoved = 0;
+    let totalModified = 0;
+
+    for (const file of filesList) {
+      const diffRes = await this.getDiff(root, file, 50);
+      if (diffRes.status !== 'ok') continue;
+      const { format, summary, entries } = diffRes.diff;
+      totalAdded += summary.totalAdded;
+      totalRemoved += summary.totalRemoved;
+      totalModified += summary.totalModified;
+      files.push({
+        file,
+        format,
+        added: summary.totalAdded,
+        removed: summary.totalRemoved,
+        modified: summary.totalModified,
+        addedEntries: entries.added,
+      });
+    }
+
+    return {
+      totals: {
+        added: totalAdded,
+        removed: totalRemoved,
+        modified: totalModified,
+        files: files.length,
+      },
+      files,
+    };
+  }
+
+  async getEntry(
+    root: string,
+    relPath: string,
+    id: string,
+  ): Promise<{ status: 'ok'; file: string; id: string; value: unknown } | { status: 'bad_request' | 'error'; message: string }> {
+    if (!id) return { status: 'bad_request', message: 'Parametro id mancante.' };
+    const check = validateDataFilePath(root, relPath);
+    if (!check.ok) return { status: 'bad_request', message: check.message };
+
+    try {
+      const currRaw = await fs.readFile(check.absPath, 'utf-8');
+      const currParsed: unknown = JSON.parse(currRaw);
+      if (isPlainObject(currParsed)) {
+        const map = unwrapObjectMap(currParsed);
+        if (!Object.prototype.hasOwnProperty.call(map, id)) {
+          return { status: 'bad_request', message: `Entry "${id}" non trovata in ${check.relPath}.` };
+        }
+        return { status: 'ok', file: check.relPath, id, value: map[id] };
+      }
+      if (isIdRecordArray(currParsed)) {
+        const found = currParsed.find((item) => String(item.id) === id);
+        if (!found) {
+          return { status: 'bad_request', message: `Entry "${id}" non trovata in ${check.relPath}.` };
+        }
+        return { status: 'ok', file: check.relPath, id, value: found };
+      }
+      return { status: 'bad_request', message: 'Formato file non supportato.' };
+    } catch (err) {
+      return { status: 'error', message: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -687,6 +861,15 @@ export class SyncJobManager {
     if (this.phase === 'running') {
       return { status: 'conflict', message: 'Impossibile rivalidare mentre un job è in esecuzione.' };
     }
+    await runCommandCapture(
+      'node',
+      [
+        '--input-type=module',
+        '-e',
+        "import { applyShelfFilter } from './scripts/lib/shelf-filter.mjs'; applyShelfFilter({ rootDir: '.', shelfPath: 'scripts/sync-shelf.json' });",
+      ],
+      root,
+    );
     await this.refreshState(root);
     this.phase = (this.validation?.summary.errorCount ?? 0) === 0 ? 'success' : 'validation_failed';
     this.appendLog('system', `Rivalidazione completata (${this.phase}).`);
@@ -934,6 +1117,20 @@ export function devSyncPlugin(): Plugin {
         if (req.method === 'POST' && subPath === 'rollback') {
           const result = await manager.rollback(root);
           if (result.status === 'conflict') return send(res, 409, { status: 'error', message: result.message });
+          if (result.status === 'error') return send(res, 500, result);
+          return send(res, 200, result);
+        }
+
+        if (req.method === 'GET' && subPath === 'diff-summary') {
+          const result = await manager.getGlobalDiffSummary(root);
+          return send(res, 200, result);
+        }
+
+        if (req.method === 'GET' && subPath === 'entry') {
+          const fileParam = urlObj.searchParams.get('file') ?? '';
+          const idParam = urlObj.searchParams.get('id') ?? '';
+          const result = await manager.getEntry(root, fileParam, idParam);
+          if (result.status === 'bad_request') return send(res, 400, { status: 'error', message: result.message });
           if (result.status === 'error') return send(res, 500, result);
           return send(res, 200, result);
         }

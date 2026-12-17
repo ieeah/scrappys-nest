@@ -14,7 +14,9 @@ import {
   SyncJobManager,
   computeSemanticDiff,
   parseGitStatusPorcelain,
+  parseSyncStepSummaryFromOutput,
   parseValidationJson,
+  resolvePostSyncPhase,
   validateDataFilePath,
 } from './dev-sync.ts';
 
@@ -323,5 +325,83 @@ describe('SyncJobManager granular entry operations', () => {
     }
 
     await fs.rm(tmpRoot, { recursive: true, force: true });
+  });
+});
+
+describe('parseSyncStepSummaryFromOutput & resolvePostSyncPhase', () => {
+  it('parses __SYNC_SUMMARY__ marker from pipeline stdout', () => {
+    const raw = [
+      'some log line',
+      '__SYNC_SUMMARY__ {"total":8,"succeeded":7,"failed":[{"script":"fetch-skills.mjs","label":"3. Skill Tree","message":"exit 1"}]}',
+    ].join('\n');
+
+    const parsed = parseSyncStepSummaryFromOutput(raw);
+    expect(parsed).toEqual({
+      total: 8,
+      succeeded: 7,
+      failed: [{ script: 'fetch-skills.mjs', label: '3. Skill Tree', message: 'exit 1' }],
+    });
+  });
+
+  it('resolves partial, validation_failed, completed and failed phases consistently', () => {
+    const okValidation = { errors: [], warnings: [], summary: { errorCount: 0, warningCount: 0, byRule: {} } };
+    const errValidation = {
+      errors: [{ rule: 'VAL-FK-001', message: 'missing' }],
+      warnings: [],
+      summary: { errorCount: 1, warningCount: 0, byRule: { 'VAL-FK-001': 1 } },
+    };
+
+    expect(resolvePostSyncPhase(0, { total: 8, succeeded: 8, failed: [] }, okValidation)).toBe('completed');
+    expect(resolvePostSyncPhase(0, { total: 8, succeeded: 8, failed: [] }, errValidation)).toBe('validation_failed');
+    expect(
+      resolvePostSyncPhase(
+        1,
+        { total: 8, succeeded: 7, failed: [{ script: 'a.mjs', label: 'A', message: 'fail' }] },
+        okValidation,
+      ),
+    ).toBe('partial');
+    expect(
+      resolvePostSyncPhase(
+        1,
+        { total: 8, succeeded: 0, failed: [{ script: 'a.mjs', label: 'A', message: 'fail' }] },
+        okValidation,
+      ),
+    ).toBe('failed');
+    expect(resolvePostSyncPhase(1, null, okValidation)).toBe('failed');
+  });
+
+  it('reads a single entry via getEntry for both object map and array files', async () => {
+    const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'dev-sync-entry-'));
+    try {
+      const dataDir = path.join(tmpRoot, 'src', 'data');
+      await fs.mkdir(dataDir, { recursive: true });
+      await fs.writeFile(
+        path.join(dataDir, 'items.json'),
+        JSON.stringify({ 'test-item': { id: 'test-item', name: 'Test' } }),
+      );
+      await fs.writeFile(
+        path.join(dataDir, 'quests-source.json'),
+        JSON.stringify([{ id: 'q-1', title: 'Quest 1' }]),
+      );
+
+      const manager = new SyncJobManager();
+      const objRes = await manager.getEntry(tmpRoot, 'src/data/items.json', 'test-item');
+      expect(objRes).toEqual({
+        status: 'ok',
+        file: 'src/data/items.json',
+        id: 'test-item',
+        value: { id: 'test-item', name: 'Test' },
+      });
+
+      const arrRes = await manager.getEntry(tmpRoot, 'src/data/quests-source.json', 'q-1');
+      expect(arrRes).toEqual({
+        status: 'ok',
+        file: 'src/data/quests-source.json',
+        id: 'q-1',
+        value: { id: 'q-1', title: 'Quest 1' },
+      });
+    } finally {
+      await fs.rm(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

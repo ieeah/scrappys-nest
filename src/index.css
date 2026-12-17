@@ -32,6 +32,59 @@
   -webkit-corner-smoothing: 100%;
 }
 
+/* ── Hover Border Flow: bordo con gradiente conico in movimento al hover ──
+   Uso: aggiungi `hover-border-flow` a qualsiasi elemento; colore via `[--border-flow-color:#ffd008]`.
+   Il bordo è un pseudo-elemento mascherato, quindi non sposta il layout e segue `border-radius`. */
+@property --border-flow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@utility hover-border-flow {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--border-flow-angle),
+      transparent 0deg,
+      var(--border-flow-color, #ffd008) 60deg,
+      transparent 120deg,
+      transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+    animation: hover-border-flow-spin 1.8s linear infinite;
+  }
+}
+
+@keyframes hover-border-flow-spin {
+  to { --border-flow-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-border-flow:hover::before,
+  .hover-border-flow:focus-visible::before {
+    animation: none;
+  }
+}
+
 /* ── Concentric Geometry Variables ── */
 @utility card-concentric-28 {
   --card-radius: 28px;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * CLI per la generazione dello script SQL Postgres idempotente (`seed.sql`).
- * Uso: node scripts/generate-seed.mjs [--out <path>] [--no-pois] [--data-dir <path>]
+ * Uso: node scripts/generate-seed.mjs [--out <path>] [--no-pois] [--force] [--data-dir <path>]
  */
 
 import fs from 'node:fs';
@@ -11,6 +11,7 @@ import { generateSeedSql } from './lib/seed-generator.mjs';
 
 const args = process.argv.slice(2);
 const includePois = !args.includes('--no-pois');
+const force = args.includes('--force');
 
 const getArgValue = (flag) => {
   const idx = args.indexOf(flag);
@@ -38,7 +39,7 @@ const aliases = fs.existsSync(aliasesPath)
   : {};
 
 try {
-  const { sql, stats } = generateSeedSql(dataset, { aliases, includePois });
+  const { sql, stats } = generateSeedSql(dataset, { aliases, includePois, skipValidation: force });
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, sql, 'utf-8');
 

@@ -254,21 +254,28 @@ function extractCraftBenchInfo(recipe) {
  * Esegue preventivamente `validateDataset(dataset)` e lancia un errore se `errorCount > 0`.
  *
  * @param {Record<string, any>} dataset
- * @param {{ aliases?: Record<string, any>, includePois?: boolean, batchSize?: number }} [options]
+ * @param {{ aliases?: Record<string, any>, includePois?: boolean, batchSize?: number, skipValidation?: boolean }} [options]
  * @returns {{ sql: string, stats: Record<string, number> }}
  */
 export function generateSeedSql(dataset, options = {}) {
-  const { aliases = {}, includePois = true, batchSize = DEFAULT_BATCH_SIZE } = options;
+  const {
+    aliases = {},
+    includePois = true,
+    batchSize = DEFAULT_BATCH_SIZE,
+    skipValidation = false,
+  } = options;
 
-  const validation = validateDataset(dataset);
-  if (validation.summary.errorCount > 0) {
-    const firstFew = validation.errors
-      .slice(0, 5)
-      .map((e) => `[${e.rule}] ${e.file}: ${e.message}`)
-      .join('; ');
-    throw new Error(
-      `Dataset validation failed with ${validation.summary.errorCount} error(s): ${firstFew}`
-    );
+  if (!skipValidation) {
+    const validation = validateDataset(dataset);
+    if (validation.summary.errorCount > 0) {
+      const firstFew = validation.errors
+        .slice(0, 5)
+        .map((e) => `[${e.rule}] ${e.file}: ${e.message}`)
+        .join('; ');
+      throw new Error(
+        `Dataset validation failed with ${validation.summary.errorCount} error(s): ${firstFew}`
+      );
+    }
   }
 
   const lines = [

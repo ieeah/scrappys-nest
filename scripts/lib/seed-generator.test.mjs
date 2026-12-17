@@ -217,6 +217,15 @@ describe('seed-generator', () => {
     expect(() => generateSeedSql(broken)).toThrow(/Dataset validation failed/);
   });
 
+  it('allows generation with skipValidation: true even when validation has errors', () => {
+    const broken = makeMinimalValidDataset();
+    broken.workbenches.items[0].levels[0].requirementItemIds[0].itemId = 'non-existent-item';
+
+    const { sql } = generateSeedSql(broken, { skipValidation: true });
+    expect(sql).toContain('BEGIN;');
+    expect(sql).toContain('COMMIT;');
+  });
+
   it('emits idempotent transaction in topological order L0 -> L4', () => {
     const dataset = makeMinimalValidDataset();
     const { sql, stats } = generateSeedSql(dataset);

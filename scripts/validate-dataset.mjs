@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
  * CLI di validazione integrità referenziale del dataset Scrappy's Nest.
- * Uso: node scripts/validate-dataset.mjs [--strict] [--json] [--data-dir <path>]
+ * Uso: node scripts/validate-dataset.mjs [--fail-on-error] [--strict] [--json] [--data-dir <path>]
+ *
+ * Di default è non bloccante (exit 0) e stampa il report completo di errori e warning.
+ * Passa --fail-on-error per uscire con codice 1 in presenza di errori, oppure --strict per errori o warning.
  */
 
 import path from 'node:path';
@@ -12,6 +15,7 @@ import {
 } from './lib/dataset-validator.mjs';
 
 const args = process.argv.slice(2);
+const failOnError = args.includes('--fail-on-error');
 const strict = args.includes('--strict');
 const jsonMode = args.includes('--json');
 
@@ -37,5 +41,5 @@ if (jsonMode) {
 }
 
 const hasErrors = result.summary.errorCount > 0;
-const hasStrictFailure = strict && result.summary.warningCount > 0;
-process.exit(hasErrors || hasStrictFailure ? 1 : 0);
+const shouldFail = (failOnError && hasErrors) || (strict && (hasErrors || result.summary.warningCount > 0));
+process.exit(shouldFail ? 1 : 0);

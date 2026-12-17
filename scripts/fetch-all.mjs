@@ -10,17 +10,20 @@
  *   6. fetch-category-icons.mjs   -> Icone di categoria da MediaWiki API
  *
  * Uso:
- *   node scripts/fetch-all.mjs           # esegue usando la cache locale esistente
- *   node scripts/fetch-all.mjs --refresh # forza il download fresco da tutte le API upstream
+ *   node scripts/fetch-all.mjs              # esegue usando la cache locale esistente (continua su errore)
+ *   node scripts/fetch-all.mjs --refresh    # forza il download fresco da tutte le API upstream
+ *   node scripts/fetch-all.mjs --fail-fast  # interrompe subito la pipeline al primo step fallito
  */
 import { fork } from 'child_process';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { applyShelfFilter } from './lib/shelf-filter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const REFRESH = process.argv.includes('--refresh');
+const FAIL_FAST = process.argv.includes('--fail-fast');
 
 const PIPELINE = [
   { script: 'fetch-items.mjs', label: '1. Catalogo Oggetti & Icone (MetaForge)', supportsRefresh: true },
@@ -69,15 +72,62 @@ async function main() {
   console.log(`############################################################`);
   console.log(`Modalità: ${REFRESH ? 'NETWORK REFRESH (--refresh)' : 'CACHE LOCALE'}\n`);
 
+  const failedSteps = [];
+
   for (const step of PIPELINE) {
-    await runScript(step);
+    if (step.script === 'validate-dataset.mjs') {
+      const shelfRes = applyShelfFilter({
+        rootDir: join(__dirname, '..'),
+        shelfPath: join(__dirname, 'sync-shelf.json'),
+      });
+      if (shelfRes.excluded > 0 || shelfRes.restored > 0) {
+        console.log(
+          `\n📦 Filtro Scaffale applicato su ${shelfRes.filesModified} file: ${shelfRes.excluded} esclusi, ${shelfRes.restored} mantenuti a HEAD.\n`,
+        );
+      }
+    }
+    try {
+      await runScript(step);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      failedSteps.push({ step, message });
+      console.error(`\n✖ Fallito: ${step.label} — ${message}`);
+      if (FAIL_FAST) {
+        throw err;
+      }
+      console.error(`  Continuo con gli step successivi...\n`);
+    }
   }
 
+  const summary = {
+    total: PIPELINE.length,
+    succeeded: PIPELINE.length - failedSteps.length,
+    failed: failedSteps.map((f) => ({
+      script: f.step.script,
+      label: f.step.label,
+      message: f.message,
+    })),
+  };
+
   const totalElapsed = ((Date.now() - overallStart) / 1000).toFixed(1);
-  console.log(`\n############################################################`);
-  console.log(`# ✔ PIPELINE COMPLETATA CON SUCCESSO IN ${totalElapsed}s              #`);
-  console.log(`# Tutti i file in src/data/ sono aggiornati e sincronizzati.#`);
-  console.log(`############################################################\n`);
+  if (failedSteps.length === 0) {
+    console.log(`\n############################################################`);
+    console.log(`# ✔ PIPELINE COMPLETATA CON SUCCESSO IN ${totalElapsed}s              #`);
+    console.log(`# Tutti i file in src/data/ sono aggiornati e sincronizzati.#`);
+    console.log(`############################################################\n`);
+    console.log(`__SYNC_SUMMARY__ ${JSON.stringify(summary)}`);
+    return;
+  }
+
+  const okCount = PIPELINE.length - failedSteps.length;
+  console.error(`\n############################################################`);
+  console.error(`# ⚠ PIPELINE COMPLETATA CON ERRORI IN ${totalElapsed}s (${okCount}/${PIPELINE.length} ok)`);
+  for (const f of failedSteps) {
+    console.error(`#   - ${f.step.label}: ${f.message}`);
+  }
+  console.error(`############################################################\n`);
+  console.log(`__SYNC_SUMMARY__ ${JSON.stringify(summary)}`);
+  process.exit(1);
 }
 
 main().catch(err => {

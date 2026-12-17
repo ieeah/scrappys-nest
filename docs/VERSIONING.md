@@ -7,7 +7,7 @@ Il contenuto testuale del cosa-è-cambiato per versione non vive qui — per que
 
 ## Versione corrente
 
-**0.6.9** ("Engine Freeze"), determinata da `package.json` (Feature & Data Freeze completato per Era 1).
+**0.7.0** ("Guida di Speranza"), determinata da `package.json`.
 
 > **Nota su v0.3.0**: Include consolidamento architetturale (validazione Zod, persistence boundary, WASM lockfile check, performance content-visibility), Role Maker, Tracker Blueprints, Pagina Impostazioni & Gestione Globale, Viste/Densità Stash, Supporto Tablet e la pipeline MetaForge con Studio Overrides.
 
@@ -203,6 +203,20 @@ Changelog: [changelog/0.6.9.md](../changelog/0.6.9.md)
 - [x] Estrazione e isolamento di `src/engine/` (`materials.ts`, `crafting.ts`, `expeditions.ts`, `skills.ts`, `quests.ts`).
 - [x] Suite di test unitari completa per ciascun modulo dell'engine (obiettivo: 100% pass e zero accoppiamento UI).
 - [x] Congelamento del codice (*Feature & Data Freeze*), dismissione strumenti Dev non necessari e preparazione alla transizione di repository.
+
+---
+
+## 0.7.0 "Guida di Speranza" — Evento Fiamme Tremolanti, Raid Plan & Tooling — Raggiunta (Questo Repo)
+Obiettivo: consolidare la pianificazione raid multi-sorgente, gli eventi *Fiamme Tremolanti*, la navigazione mobile nei Drawer/modali, la pipeline dati con validazione e seed Postgres (Era 2) e i materiali di design `v4` per il nuovo portale.
+Changelog: [changelog/0.7.0.md](../changelog/0.7.0.md)
+- [x] #180 [Progetti Evento Fiamme Tremolanti (Parte 1 & 2) e Reward Pass dedicato](https://github.com/ieeah/scrappys-nest/issues/180)
+- [x] #183 [Rimozione `dolabra` da `item-variants.json`](https://github.com/ieeah/scrappys-nest/issues/183)
+- [x] #184 [Navigazione interna al Drawer per ricompense stackate nei Reward Pass](https://github.com/ieeah/scrappys-nest/issues/184)
+- [x] #186 [Completamento prerequisiti su liste scadute](https://github.com/ieeah/scrappys-nest/issues/186)
+- [x] #187 [Pianificazione Raid — Azioni dallo Stash](https://github.com/ieeah/scrappys-nest/issues/187)
+- [x] #188 [Pianificazione Raid — Oggetti e azioni da banchi, progetti e liste](https://github.com/ieeah/scrappys-nest/issues/188)
+- [x] #189 [Skill Tree — Modale nodo multiplo compatta e scorrevole su mobile](https://github.com/ieeah/scrappys-nest/issues/189)
+- *Spostate su Milestone #18 (Nuovo Progetto Next.js & Supabase):* #4, #115, #121, #122, #141. *Chiusa (`not_planned`):* #60.
 
 ---
 

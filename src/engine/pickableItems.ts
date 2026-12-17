@@ -188,7 +188,7 @@ export function getItemPoolTier(
   if (context !== 'reward' && isVariantItem(item.id, variantsData) && !isBaseItem(item.id, variantsData)) return null;
   // Al contrario, nelle ricompense si ottiene sempre un livello o variante specifica (es. Anvil IV);
   // il Base Item astratto/aggregatore non è un oggetto di gioco ottenibile ed è quindi escluso
-  // (a meno che non sia anche una variante reale, come dolabra/canto/rascal/bantam/stiletto).
+  // (a meno che non sia anche una variante reale, come canto/rascal/bantam/stiletto).
   if (context === 'reward' && isBaseItem(item.id, variantsData) && !isVariantItem(item.id, variantsData)) return null;
 
   const config = CONTEXT_POOLS[context];

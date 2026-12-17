@@ -471,25 +471,6 @@
       ],
       "blueprintItemId": "bobcat-i-recipe"
     },
-    "dolabra": {
-      "id": "dolabra",
-      "name": "Dolabra",
-      "item_type": "Weapon",
-      "subcategory": "Shotgun",
-      "rarity": "Legendary",
-      "icon": "icons/items/dolabra.webp",
-      "description": "An experimental weapon that can either fire a wide short range blast, or be focused to fire a tight medium range beam of heat.",
-      "translations": {
-        "it": {
-          "name": "Dolabra",
-          "description": "Un'arma sperimentale che può sparare un'ampia scarica a corto raggio o essere focalizzata per sparare un raggio di calore concentrato a medio raggio."
-        }
-      },
-      "variantItemIds": [
-        "dolabra"
-      ],
-      "blueprintItemId": "dolabra-blueprint"
-    },
     "ferro": {
       "id": "ferro",
       "name": "Ferro",

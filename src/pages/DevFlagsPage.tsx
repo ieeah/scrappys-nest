@@ -147,7 +147,7 @@ export function DevFlagsPage({ onBack }: DevFlagsPageProps) {
         />
       }
       sidebar={
-        <div className="p-4 space-y-5 text-xs text-gray-600 dark:text-gray-400">
+        <div className="space-y-5 text-xs text-gray-600 dark:text-gray-400">
           {/* Statistiche Riassuntive */}
           <div className="grid grid-cols-2 gap-2">
             <StatCard value={activeCount} label="Flag Attivi" color="emerald" />

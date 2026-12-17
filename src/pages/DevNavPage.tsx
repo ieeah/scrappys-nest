@@ -349,7 +349,7 @@ export function DevNavPage({ onBack }: DevNavPageProps) {
         />
       }
       sidebar={
-        <div className="p-4 text-xs text-gray-500 dark:text-gray-400 space-y-2">
+        <div className="text-xs text-gray-500 dark:text-gray-400 space-y-2">
           <p className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1">
             <ChevronRight size={13} /> Come funziona
           </p>

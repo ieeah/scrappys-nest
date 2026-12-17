@@ -223,7 +223,7 @@ export function DevStudioLayout({
           <>
             <aside
               style={{ width: `${layoutPrefs.sidebarWidth}px` }}
-              className="h-full overflow-hidden flex flex-col bg-white dark:bg-gray-900 shrink-0"
+              className="h-full overflow-hidden flex flex-col bg-white dark:bg-gray-900 shrink-0 p-4"
             >
               {sidebar}
             </aside>

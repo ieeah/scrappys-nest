@@ -791,7 +791,7 @@ export function DevListsPage({ onBack }: DevListsPageProps) {
       sidebar={
         <div className="flex flex-col h-full">
           {/* Filter Tabs */}
-          <div className="p-3 border-b border-gray-200 dark:border-gray-800 space-y-2">
+          <div className="pb-3 border-b border-gray-200 dark:border-gray-800 space-y-2">
             <div className="flex gap-1 overflow-x-auto pb-1">
               {(
                 [

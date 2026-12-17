@@ -386,7 +386,7 @@ export function DevBaseItemsPage({ onBack }: DevBaseItemsPageProps) {
         />
       }
       sidebar={
-        <div className="flex flex-col h-full p-4 space-y-3">
+        <div className="flex flex-col h-full space-y-3">
           <DevSearchFilterBar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}

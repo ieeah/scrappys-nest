@@ -705,7 +705,7 @@ export const DevOverridesPage = ({
       }
       sidebar={
         <>
-          <div className="shrink-0 p-3 border-b border-gray-100 dark:border-gray-800 space-y-2">
+          <div className="shrink-0 pb-3 border-b border-gray-100 dark:border-gray-800 space-y-2">
             <DevSearchFilterBar
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}

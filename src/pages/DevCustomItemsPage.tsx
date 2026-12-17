@@ -231,7 +231,7 @@ export function DevCustomItemsPage({ onBack }: DevCustomItemsPageProps) {
         />
       }
       sidebar={
-        <div className="p-4 space-y-4 text-xs">
+        <div className="space-y-4 text-xs">
           <DevSearchFilterBar
             searchQuery={search}
             onSearchChange={setSearch}
